@@ -221,7 +221,7 @@ export function ProductSearch({
             )}
 
             <div className="mt-6 text-center">
-              <Link href="/shop" className="btn-primary">
+              <Link href="/katalog" className="btn-primary">
                 Muat Semua Produk
               </Link>
             </div>

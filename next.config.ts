@@ -23,6 +23,16 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "8mb",
     },
   },
+  async redirects() {
+    return [
+      // URL lama tetap hidup agar ranking/backlink tidak hilang.
+      {
+        source: "/shop",
+        destination: "/katalog",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -82,10 +82,10 @@ export async function Footer() {
               </li>
               <li>
                 <Link
-                  href="/shop"
+                  href="/katalog"
                   className="text-sm text-muted transition-colors hover:text-accent"
                 >
-                  Shop
+                  Katalog
                 </Link>
               </li>
               {pages.map((page) => (

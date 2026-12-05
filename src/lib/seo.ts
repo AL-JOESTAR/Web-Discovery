@@ -153,7 +153,7 @@ export function productJsonLd(affiliate: AffiliateLink): JsonLd {
     "@context": "https://schema.org",
     "@type": "Product",
     name: affiliate.nama,
-    url: affiliate.url || `${url}/shop`,
+    url: affiliate.url || `${url}/katalog`,
     offers,
   };
   if (affiliate.gambar) {

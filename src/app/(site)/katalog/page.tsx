@@ -11,17 +11,17 @@ export async function generateMetadata(): Promise<Metadata> {
   ]);
   const site = settings?.site;
   const shop = landing.shop;
-  const title = shop?.title ?? "Shop";
+  const title = shop?.title ?? "Katalog";
   const description = shop?.description ?? site?.description;
   return {
     title,
     description,
-    alternates: { canonical: `${getSiteUrl()}/shop` },
-    openGraph: { type: "website", url: `${getSiteUrl()}/shop` },
+    alternates: { canonical: `${getSiteUrl()}/katalog` },
+    openGraph: { type: "website", url: `${getSiteUrl()}/katalog` },
   };
 }
 
-export default async function ShopPage() {
+export default async function KatalogPage() {
   const [products, landing, settings] = await Promise.all([
     getAffiliateProducts(),
     getLandingContent(),
@@ -40,16 +40,16 @@ export default async function ShopPage() {
       </div>
       {jsonLdItems([
         pageJsonLd(
-          shop?.title ?? "Shop",
+          shop?.title ?? "Katalog",
           shop?.description ?? site?.description ?? "",
-          "/shop"
+          "/katalog"
         ),
         breadcrumbJsonLd([
           { name: "Beranda", path: "/" },
-          { name: "Shop", path: "/shop" },
+          { name: "Katalog", path: "/katalog" },
         ]),
         ...(products.length > 0
-          ? [itemListJsonLd(products.slice(0, 20).map(productJsonLd), "Shop")]
+          ? [itemListJsonLd(products.slice(0, 20).map(productJsonLd), "Katalog")]
           : []),
       ]).map((ld) => (
         <script

@@ -24,7 +24,7 @@ export async function Navbar() {
           )}
         </Link>
 
-        <Link href="/shop" className="btn-shop">
+        <Link href="/katalog" className="btn-shop">
           Belanja Sekarang
           <svg
             xmlns="http://www.w3.org/2000/svg"
