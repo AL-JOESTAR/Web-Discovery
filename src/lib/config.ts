@@ -1,13 +1,13 @@
 import type { LandingContent, ThemeSettings } from "@/lib/types";
 
 export const DEFAULT_THEME: ThemeSettings = {
-  accent: "#b8452c",
-  background: "#faf9f7",
-  foreground: "#1c1917",
+  accent: "#b5532f",
+  background: "#faf8f5",
+  foreground: "#1a1a1a",
   surface: "#ffffff",
-  muted: "#78716c",
-  line: "#e7e5e4",
-  sectionDark: "#0c0a09",
+  muted: "#6b6b6b",
+  line: "#e5e0d8",
+  sectionDark: "#141414",
 };
 
 export const TAGS = {

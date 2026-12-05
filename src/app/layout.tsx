@@ -1,16 +1,18 @@
-import { Geist } from "next/font/google";
+import { Inter } from "next/font/google";
 import { Playfair_Display } from "next/font/google";
 import { getThemeSettings } from "@/lib/db";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const playfair = Playfair_Display({
-  variable: "--font-serif",
+  variable: "--font-playfair",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export default async function RootLayout({
@@ -22,7 +24,7 @@ export default async function RootLayout({
   return (
     <html
       lang="id"
-      className={`${geistSans.variable} ${playfair.variable} h-full antialiased motion-safe:scroll-smooth`}
+      className={`${inter.variable} ${playfair.variable} h-full antialiased motion-safe:scroll-smooth`}
     >
       <head>
         <style>{`:root{--accent:${theme.accent};--background:${theme.background};--foreground:${theme.foreground};--surface:${theme.surface};--muted:${theme.muted};--line:${theme.line};--section-dark:${theme.sectionDark}}`}</style>

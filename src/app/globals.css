@@ -5,12 +5,31 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-accent-container: var(--accent-container);
+  --color-on-accent-container: var(--on-accent-container);
   --color-surface: var(--surface);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-low: var(--surface-container-low);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-outline: var(--outline);
   --color-section-dark: var(--section-dark);
-  --font-sans: var(--font-geist-sans);
-  --font-serif: var(--font-serif);
+  --color-inverse-muted: var(--inverse-muted);
+  --color-warning: var(--warning);
+  --color-on-warning: var(--on-warning);
+
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+  --font-display: var(--font-playfair);
+  --font-headline: var(--font-playfair);
+  --font-title: var(--font-inter);
+  --font-body: var(--font-inter);
+  --font-label: var(--font-inter);
+
+  --spacing-nav: 72px;
+  --spacing-tap: 44px;
 }
 
 /* Warna brand marketplace untuk badge.
@@ -25,23 +44,113 @@
   --color-brand-zalora: #18181b;
   --color-brand-amazon: #ff9900;
   --color-brand-ink: #0c0a09;
+
+  /* Skala radius dari design system Stitch "Laras". Nama semantik agar
+     rounded-sm/md/lg bawaan tidak berubah untuk halaman lama. */
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+
+  /* Skala tipografi Stitch. Format v4: --text-*--line-height/letter-spacing/font-weight. */
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 62px;
+  --text-display-lg--letter-spacing: -1px;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 700;
+  --text-display-md: 44px;
+  --text-display-md--line-height: 50px;
+  --text-display-md--letter-spacing: -0.75px;
+  --text-display-md--font-weight: 600;
+  --text-display-md-mobile: 28px;
+  --text-display-md-mobile--line-height: 34px;
+  --text-display-md-mobile--letter-spacing: -0.25px;
+  --text-display-md-mobile--font-weight: 600;
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 600;
+  --text-headline-lg-mobile: 24px;
+  --text-headline-lg-mobile--line-height: 30px;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
+  --text-headline-lg-mobile--font-weight: 600;
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 34px;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 600;
+  --text-headline-sm: 22px;
+  --text-headline-sm--line-height: 28px;
+  --text-headline-sm--letter-spacing: 0px;
+  --text-headline-sm--font-weight: 600;
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: -0.1px;
+  --text-title-lg--font-weight: 600;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+  --text-title-sm: 14px;
+  --text-title-sm--line-height: 20px;
+  --text-title-sm--letter-spacing: 0px;
+  --text-title-sm--font-weight: 600;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 26px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 22px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.25px;
+  --text-label-lg--font-weight: 600;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.4px;
+  --text-label-md--font-weight: 500;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.8px;
+  --text-label-sm--font-weight: 600;
 }
 
 :root {
-  --background: #faf9f7;
-  --foreground: #1c1917;
-  --accent: #b8452c;
+  --background: #faf8f5;
+  --foreground: #1a1a1a;
+  --accent: #b5532f;
   --surface: #ffffff;
-  --muted: #78716c;
-  --line: #e7e5e4;
-  --section-dark: #0c0a09;
+  --muted: #6b6b6b;
+  --line: #e5e0d8;
+  --section-dark: #141414;
+
+  /* Token turunan hanya memakai 7 token tema di atas, supaya ikut berubah
+     saat admin mengganti tema. */
+  --accent-hover: color-mix(in srgb, var(--accent) 85%, var(--foreground));
+  --accent-container: color-mix(in srgb, var(--background) 90%, var(--accent));
+  --on-accent-container: color-mix(in srgb, var(--foreground) 68%, var(--accent));
+  --surface-container: color-mix(in srgb, var(--background) 95%, var(--foreground));
+  --surface-container-low: color-mix(in srgb, var(--background) 97.5%, var(--foreground));
+
+  --on-accent: #ffffff;
+  --outline: #8c857b;
+  --inverse-muted: #a8a39b;
+  --warning: #9a6700;
+  --on-warning: #ffffff;
 }
 
 @layer base {
   body {
     background: var(--background);
     color: var(--foreground);
-    font-family: var(--font-geist-sans), system-ui, sans-serif;
+    font-family: var(--font-inter), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -82,25 +191,25 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold text-white shadow-sm shadow-accent/25 transition-all bg-accent hover:opacity-90 hover:shadow-md hover:shadow-accent/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2;
+    @apply inline-flex min-h-tap items-center justify-center rounded-control bg-accent px-6 py-2.5 text-label-lg font-semibold text-on-accent transition-colors duration-150 ease-out hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-60;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center rounded-full border border-stone-300 px-6 py-3 text-sm font-semibold text-stone-800 transition-all hover:border-stone-900 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2;
+    @apply inline-flex min-h-tap items-center justify-center rounded-control border border-line bg-transparent px-6 py-2.5 text-label-lg font-semibold text-foreground transition-colors duration-150 ease-out hover:border-foreground hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-60;
   }
 
   .btn-ghost-dark {
-    @apply inline-flex items-center justify-center rounded-full border border-white/35 px-6 py-3 text-sm font-semibold text-white transition-all hover:border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50;
+    @apply inline-flex min-h-tap items-center justify-center rounded-control border border-white/35 bg-transparent px-6 py-2.5 text-label-lg font-semibold text-white transition-colors duration-150 ease-out hover:border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 disabled:pointer-events-none disabled:opacity-60;
   }
 
   .btn-shop {
-    @apply inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent to-amber-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-accent/30 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2;
+    @apply inline-flex min-h-tap items-center gap-2 rounded-control bg-accent px-5 py-2.5 text-label-lg font-semibold text-on-accent transition-colors duration-150 ease-out hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background;
   }
 
   .input,
   .textarea,
   .select {
-    @apply w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 outline-none transition-colors placeholder:text-stone-400 focus:border-accent focus:ring-2 focus:ring-accent/20;
+    @apply w-full rounded-control border border-line bg-surface px-3.5 py-2.5 text-body-sm text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .label {
@@ -108,7 +217,7 @@
   }
 
   .card {
-    @apply overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-sm shadow-stone-900/5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/10;
+    @apply overflow-hidden rounded-card border border-line bg-surface transition-colors duration-200 ease-out hover:border-foreground;
   }
 }
 
