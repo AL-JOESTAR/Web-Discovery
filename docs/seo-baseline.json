@@ -1,0 +1,1407 @@
+{
+  "base": "http://localhost:3100",
+  "capturedAt": "2026-12-05T14:49:44.036Z",
+  "paths": [
+    "/",
+    "/blog",
+    "/blog?halaman=2",
+    "/blog/celana-cargo-cara-memilih-model-bahan-dan-ukuran-tepat",
+    "/blog/celana-chino-pengertian-jenis-dan-tips-memilih-yang-tepat",
+    "/blog/celana-chino-cocok-dipadukan-dengan-baju-apa-ini-panduannya",
+    "/kategori",
+    "/kategori/celana",
+    "/katalog",
+    "/tentang-kami"
+  ],
+  "pages": {
+    "/": {
+      "status": 200,
+      "title": "Fitzura Fashion",
+      "description": "Eksplorasi fashion, temukan caramu berekspresi.",
+      "canonical": "",
+      "robots": "index, follow",
+      "og": {
+        "og:title": "Fitzura Fashion",
+        "og:description": "Eksplorasi fashion, temukan caramu berekspresi.",
+        "og:url": "http://localhost:3000",
+        "og:site_name": "Fitzura Fashion",
+        "og:locale": "id_ID",
+        "og:type": "website"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Fitzura Fashion",
+        "twitter:description": "Eksplorasi fashion, temukan caramu berekspresi."
+      },
+      "jsonLdCount": 1,
+      "jsonLdHashes": [
+        "a98b385fd04046a3"
+      ],
+      "h1Count": 1,
+      "outline": [
+        "h1: Temukan Gayamu",
+        "h2: Rekomendasi Produk",
+        "h3: BELIEVEDIAGEMSAE - Jaket Hanbok Cheongsam",
+        "h3: X Urband Absolute Jacket Leather Sintetis Baseball",
+        "h3: X Urband Absolute Jaket Varsity",
+        "h3: EDINAL WORKSHIRT ZIPPER \"SLB\" KEMEJA BOXY PRIA WANITA",
+        "h3: EDINAL Jaket Work boxy polos depan belakang",
+        "h3: Kemeja Pendek Boxy | Stripe | White | Timeless Circle.",
+        "h3: X Urband Absolute Jaket Kulit Sintetis",
+        "h3: Kemeja Pendek Stripe | Unbrokeen | Boxy | Brainsgland",
+        "h2: Artikel Terkini",
+        "h3: Outfit Merayakan Natal: Padu Padan Rapi untuk Ibadah dan Kumpul",
+        "h3: Outfit untuk Tahun Baru: Cara Memadukan Sesuai Acara",
+        "h3: 7 Jenis Potongan Celana Pria dan Perbedaannya",
+        "h3: Sneakers untuk Formal: Batas, Ciri, dan Cara Memadukannya",
+        "h3: Cargo Cocok untuk Formal? Ini Batas dan Cara Tampil Rapi",
+        "h2: Tentang Kami",
+        "h2: Kenapa Memilih Kami",
+        "h2: Berlangganan Newsletter"
+      ],
+      "wordCount": 503,
+      "internalLinks": 12,
+      "relLinks": [
+        {
+          "href": "https://s.shopee.co.id/2qV4PcSTK8?share_channel_code=1",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/30oUbz3KTS?share_channel_code=1",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/5VVpaNlntz?exp_info=tt_pV35L5W9",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/6fhmykO1k7?share_channel_code=1",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/7faKAHDs37?share_channel_code=1",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/7ptkMhG7B2?share_channel_code=1",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/8V9R9qnpcf?exp_info=tt_pV35L5W9",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/qk01ymTet?share_channel_code=1",
+          "rel": "noopener noreferrer"
+        }
+      ],
+      "imageCount": 13,
+      "images": [
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1790217267616-ay452i.png",
+          "alt": "",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-81ztk-mrb5hvtyyy9s93@resize_w900_nl.webp",
+          "alt": "BELIEVEDIAGEMSAE - Jaket Hanbok Cheongsam",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-7r98x-lwz7i50h23q3d5.webp",
+          "alt": "X Urband Absolute Jacket Leather Sintetis Baseball",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-7r98v-lxae70y1403u40.webp",
+          "alt": "X Urband Absolute Jaket Varsity",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-8224x-mhfwcc7kfrbd68@resize_w900_nl.webp",
+          "alt": "EDINAL WORKSHIRT ZIPPER &quot;SLB&quot; KEMEJA BOXY PRIA WANITA",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-7ra0p-mc0wlvwt8l6h98@resize_w900_nl.webp",
+          "alt": "EDINAL Jaket Work boxy polos depan belakang",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-8224y-mhqfus359dz826.webp",
+          "alt": "Kemeja Pendek Boxy | Stripe | White | Timeless Circle.",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-7r98p-lr5ley4ax1tp7f.webphttps://down-id.img.susercontent.com/file/id-11134207-7r98p-lr5ley4ax1tp7f.webp",
+          "alt": "X Urband Absolute Jaket Kulit Sintetis",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-8224w-mhzqicen7if77b@resize_w900_nl.webp",
+          "alt": "Kemeja Pendek Stripe | Unbrokeen | Boxy | Brainsgland",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1796339012039-56gmn3.jpg",
+          "alt": "Outfit Merayakan Natal: Padu Padan Rapi untuk Ibadah dan Kumpul",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1796338393001-3jfhap.jpg",
+          "alt": "Outfit untuk Tahun Baru: Cara Memadukan Sesuai Acara",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1796307817291-tsodmr.jpg",
+          "alt": "7 Jenis Potongan Celana Pria dan Perbedaannya",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1796307896884-qg49wv.jpg",
+          "alt": "Sneakers untuk Formal: Batas, Ciri, dan Cara Memadukannya",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        }
+      ]
+    },
+    "/blog": {
+      "status": 200,
+      "title": "Blog | Fitzura Fashion",
+      "description": "Eksplorasi fashion, temukan caramu berekspresi.",
+      "canonical": "http://localhost:3000/blog",
+      "robots": "index, follow",
+      "og": {
+        "og:title": "Blog | Fitzura Fashion",
+        "og:description": "Eksplorasi fashion, temukan caramu berekspresi.",
+        "og:url": "http://localhost:3000/blog",
+        "og:type": "website"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Fitzura Fashion",
+        "twitter:description": "Eksplorasi fashion, temukan caramu berekspresi."
+      },
+      "jsonLdCount": 1,
+      "jsonLdHashes": [
+        "a98b385fd04046a3"
+      ],
+      "h1Count": 1,
+      "outline": [
+        "h1: Semua Artikel",
+        "h3: Outfit Merayakan Natal: Padu Padan Rapi untuk Ibadah dan Kumpul",
+        "h3: Outfit untuk Tahun Baru: Cara Memadukan Sesuai Acara",
+        "h3: 7 Jenis Potongan Celana Pria dan Perbedaannya",
+        "h3: Sneakers untuk Formal: Batas, Ciri, dan Cara Memadukannya",
+        "h3: Cargo Cocok untuk Formal? Ini Batas dan Cara Tampil Rapi",
+        "h3: Bahan Celana Cargo: Panduan Memilih Kain yang Tepat",
+        "h3: Celana Mid Waist: Panduan Memilih dan Memadukannya",
+        "h3: Baju untuk Orang Kurus: Cara Memilih Potongan dan Bahan",
+        "h3: Sneakers dan Celana Cargo: Panduan Padu Padan yang Nyaman"
+      ],
+      "wordCount": 362,
+      "internalLinks": 16,
+      "relLinks": [],
+      "imageCount": 6,
+      "images": [
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1796339012039-56gmn3.jpg",
+          "alt": "Outfit Merayakan Natal: Padu Padan Rapi untuk Ibadah dan Kumpul",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1796338393001-3jfhap.jpg",
+          "alt": "Outfit untuk Tahun Baru: Cara Memadukan Sesuai Acara",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1796307817291-tsodmr.jpg",
+          "alt": "7 Jenis Potongan Celana Pria dan Perbedaannya",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1796307896884-qg49wv.jpg",
+          "alt": "Sneakers untuk Formal: Batas, Ciri, dan Cara Memadukannya",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1793458997933-hr83tc.jpg",
+          "alt": "Baju untuk Orang Kurus: Cara Memilih Potongan dan Bahan",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1792590272748-mg8dmf.jpg",
+          "alt": "Sneakers dan Celana Cargo: Panduan Padu Padan yang Nyaman",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        }
+      ]
+    },
+    "/blog?halaman=2": {
+      "status": 200,
+      "title": "Blog | Fitzura Fashion",
+      "description": "Eksplorasi fashion, temukan caramu berekspresi.",
+      "canonical": "http://localhost:3000/blog",
+      "robots": "index, follow",
+      "og": {
+        "og:title": "Blog | Fitzura Fashion",
+        "og:description": "Eksplorasi fashion, temukan caramu berekspresi.",
+        "og:url": "http://localhost:3000/blog",
+        "og:type": "website"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Fitzura Fashion",
+        "twitter:description": "Eksplorasi fashion, temukan caramu berekspresi."
+      },
+      "jsonLdCount": 1,
+      "jsonLdHashes": [
+        "a98b385fd04046a3"
+      ],
+      "h1Count": 1,
+      "outline": [
+        "h1: Semua Artikel",
+        "h3: Kemeja Tangan Pendek: Cara Memilih Bahan dan Potongan",
+        "h3: Hoodie Zipper: Cara Memilih Bahan, Ukuran, dan Gaya",
+        "h3: Work Jaket: Cara Memilih Model, Bahan, dan Paduan Gaya",
+        "h3: Tipe Celana: Panduan Memilih Sesuai Potongan, Bahan, dan Acara",
+        "h3: Cargo Highwaist Cocok Buat Apa? Ini Panduan Gaya dan Acara",
+        "h3: Jaket Kulit: Panduan Memilih Bahan, Potongan, dan Perawatan",
+        "h3: Sneakers untuk Casual: Panduan Bahan, Ukuran, dan Padu Padan",
+        "h3: Sepatu Gemuk Fatboy: Tips Memilih, Padu Padan, Dan Rawat",
+        "h3: Kemeja dan Sneakers: Padu Padan Gaya Kasual yang Rapi"
+      ],
+      "wordCount": 362,
+      "internalLinks": 16,
+      "relLinks": [],
+      "imageCount": 9,
+      "images": [
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1792536231403-286w9i.jpg",
+          "alt": "Kemeja Tangan Pendek: Cara Memilih Bahan dan Potongan",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1790689150731-pnunkc.jpg",
+          "alt": "Hoodie Zipper: Cara Memilih Bahan, Ukuran, dan Gaya",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-7ra0p-mc0wlvwt8l6h98@resize_w900_nl.webp",
+          "alt": "Work Jaket: Cara Memilih Model, Bahan, dan Paduan Gaya",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1792164899387-4fyd8k.jpg",
+          "alt": "Tipe Celana: Panduan Memilih Sesuai Potongan, Bahan, dan Acara",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1792164390129-sjemj7.jpg",
+          "alt": "Cargo Highwaist Cocok Buat Apa? Ini Panduan Gaya dan Acara",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1792078427078-f5cw51.jpg",
+          "alt": "Jaket Kulit: Panduan Memilih Bahan, Potongan, dan Perawatan",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1791876088000-hpld2c.jpg",
+          "alt": "Sneakers untuk Casual: Panduan Bahan, Ukuran, dan Padu Padan",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1791814950906-pnb3gn.jpg",
+          "alt": "Sepatu Gemuk Fatboy: Tips Memilih, Padu Padan, Dan Rawat",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1791814318502-ldzgkh.jpg",
+          "alt": "Kemeja dan Sneakers: Padu Padan Gaya Kasual yang Rapi",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        }
+      ]
+    },
+    "/blog/celana-cargo-cara-memilih-model-bahan-dan-ukuran-tepat": {
+      "status": 200,
+      "title": "Celana Cargo: Cara Memilih Model, Bahan, dan Ukuran Tepat | Fitzura Fashion",
+      "description": "Pelajari cara memilih celana cargo yang pas di badan, bahan yang nyaman, serta cara memadukannya untuk gaya kasual maupun semi formal.",
+      "canonical": "http://localhost:3000/blog/celana-cargo-cara-memilih-model-bahan-dan-ukuran-tepat",
+      "robots": "index, follow",
+      "og": {
+        "og:title": "Celana Cargo: Cara Memilih Model, Bahan, dan Ukuran Tepat",
+        "og:description": "Pelajari cara memilih celana cargo yang pas di badan, bahan yang nyaman, serta cara memadukannya untuk gaya kasual maupun semi formal.",
+        "og:url": "http://localhost:3000/blog/celana-cargo-cara-memilih-model-bahan-dan-ukuran-tepat",
+        "og:site_name": "Fitzura Fashion",
+        "og:image": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789280759059-cz0psk.jpg",
+        "og:type": "article"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Celana Cargo: Cara Memilih Model, Bahan, dan Ukuran Tepat",
+        "twitter:description": "Pelajari cara memilih celana cargo yang pas di badan, bahan yang nyaman, serta cara memadukannya untuk gaya kasual maupun semi formal.",
+        "twitter:image": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789280759059-cz0psk.jpg"
+      },
+      "jsonLdCount": 3,
+      "jsonLdHashes": [
+        "56c0eea0c527e51d",
+        "7abb089ea74982c6",
+        "a98b385fd04046a3"
+      ],
+      "h1Count": 1,
+      "outline": [
+        "h1: Celana Cargo: Cara Memilih Model, Bahan, dan Ukuran Tepat",
+        "h2: Mengenal Karakteristik Celana Cargo",
+        "h2: Memilih Bahan Celana Cargo Sesuai Kebutuhan",
+        "h2: Menentukan Potongan dan Fit Celana Cargo",
+        "h2: Cara Membaca Ukuran Celana Cargo Saat Belanja Online",
+        "h2: Memadukan Celana Cargo untuk Berbagai Gaya",
+        "h2: Kesalahan Umum saat Memilih atau Memakai Celana Cargo",
+        "h2: Merawat Celana Cargo agar Tahan Lama",
+        "h3: Apakah celana cargo cocok dipakai untuk acara semi formal?",
+        "h3: Berapa banyak saku yang idealnya dimiliki celana cargo?",
+        "h3: Apakah celana cargo pria dan wanita memiliki perbedaan signifikan?",
+        "h3: Bahan apa yang paling nyaman untuk cuaca panas?",
+        "h2: Sumber & referensi",
+        "h2: Rekomendasi Produk",
+        "h3: Celana Cargo Panjang Hightwaist",
+        "h3: Celana Cargo Panjang Pria Slimfit",
+        "h3: BELIEVEDIAGEMSAE - Jaket Hanbok Cheongsam",
+        "h3: X Urband Absolute Jacket Leather Sintetis Baseball",
+        "h2: Artikel Terkait",
+        "h3: 7 Jenis Potongan Celana Pria dan Perbedaannya",
+        "h3: Cargo Cocok untuk Formal? Ini Batas dan Cara Tampil Rapi",
+        "h3: Bahan Celana Cargo: Panduan Memilih Kain yang Tepat"
+      ],
+      "wordCount": 1634,
+      "internalLinks": 6,
+      "relLinks": [
+        {
+          "href": "https://s.shopee.co.id/1gIb4hAykA?exp_info=tt_pV35L5W9",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/3qN5ecKyyC?exp_info=tt_pV35L5W9",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/7faKAHDs37?share_channel_code=1",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/8V9R9qnpcf?exp_info=tt_pV35L5W9",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://www.kemenperin.go.id/",
+          "rel": "noopener noreferrer nofollow"
+        }
+      ],
+      "imageCount": 6,
+      "images": [
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789280759059-cz0psk.jpg",
+          "alt": "Celana Cargo: Cara Memilih Model, Bahan, dan Ukuran Tepat",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-8224w-mjak5bwe6olc4c@resize_w900_nl.webp",
+          "alt": "Celana Cargo Panjang Hightwaist",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-7rbk1-m9q9qu3ch4or65@resize_w900_nl.webp",
+          "alt": "Celana Cargo Panjang Pria Slimfit",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-81ztk-mrb5hvtyyy9s93@resize_w900_nl.webp",
+          "alt": "BELIEVEDIAGEMSAE - Jaket Hanbok Cheongsam",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-7r98x-lwz7i50h23q3d5.webp",
+          "alt": "X Urband Absolute Jacket Leather Sintetis Baseball",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1796307817291-tsodmr.jpg",
+          "alt": "7 Jenis Potongan Celana Pria dan Perbedaannya",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        }
+      ]
+    },
+    "/blog/celana-chino-pengertian-jenis-dan-tips-memilih-yang-tepat": {
+      "status": 200,
+      "title": "Celana Chino: Jenis dan Cara Memilih yang Tepat untuk Anda | Fitzura Fashion",
+      "description": "Kenali karakteristik celana chino, jenis potongannya, serta cara memilih yang sesuai kebutuhan agar tampilan tetap rapi dan nyaman dipakai.",
+      "canonical": "http://localhost:3000/blog/celana-chino-pengertian-jenis-dan-tips-memilih-yang-tepat",
+      "robots": "index, follow",
+      "og": {
+        "og:title": "Celana Chino: Jenis dan Cara Memilih yang Tepat untuk Anda",
+        "og:description": "Kenali karakteristik celana chino, jenis potongannya, serta cara memilih yang sesuai kebutuhan agar tampilan tetap rapi dan nyaman dipakai.",
+        "og:url": "http://localhost:3000/blog/celana-chino-pengertian-jenis-dan-tips-memilih-yang-tepat",
+        "og:site_name": "Fitzura Fashion",
+        "og:image": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789441853013-94wyua.jpg",
+        "og:type": "article"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Celana Chino: Jenis dan Cara Memilih yang Tepat untuk Anda",
+        "twitter:description": "Kenali karakteristik celana chino, jenis potongannya, serta cara memilih yang sesuai kebutuhan agar tampilan tetap rapi dan nyaman dipakai.",
+        "twitter:image": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789441853013-94wyua.jpg"
+      },
+      "jsonLdCount": 3,
+      "jsonLdHashes": [
+        "58c72e8080342053",
+        "a98b385fd04046a3",
+        "d314f3abb497f8a8"
+      ],
+      "h1Count": 1,
+      "outline": [
+        "h1: Celana Chino: Jenis dan Cara Memilih yang Tepat untuk Anda",
+        "h2: Karakteristik Celana Chino yang Perlu Anda Pahami",
+        "h2: Jenis Potongan Celana Chino yang Umum Ditemukan",
+        "h2: Memilih Bahan Chino Sesuai Aktivitas",
+        "h2: Cara Membaca Ukuran Celana Chino Saat Belanja Online",
+        "h2: Memadukan Celana Chino untuk Berbagai Suasana",
+        "h3: Apakah celana chino cocok dipakai untuk acara semi formal?",
+        "h3: Apakah celana chino baggy cocok untuk semua bentuk tubuh?",
+        "h3: Bagaimana cara mengetahui kualitas jahitan chino saat membeli online?",
+        "h2: Sumber & referensi",
+        "h2: Rekomendasi Produk",
+        "h3: Chino Loose Pants",
+        "h3: Celana Chinos Panjang Loose Baggy",
+        "h3: Celana Chino Panjang Reguler",
+        "h3: BELIEVEDIAGEMSAE - Jaket Hanbok Cheongsam",
+        "h2: Artikel Terkait",
+        "h3: 7 Jenis Potongan Celana Pria dan Perbedaannya",
+        "h3: Cargo Cocok untuk Formal? Ini Batas dan Cara Tampil Rapi",
+        "h3: Bahan Celana Cargo: Panduan Memilih Kain yang Tepat"
+      ],
+      "wordCount": 1197,
+      "internalLinks": 6,
+      "relLinks": [
+        {
+          "href": "https://s.shopee.co.id/1Lfm8C31v6?exp_info=tt_pV35L5W9",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/1Lfm8C31v6?exp_info=tt_pV35L5W9",
+          "rel": "noopener noreferrer nofollow"
+        },
+        {
+          "href": "https://s.shopee.co.id/5VVL5tdV5n?share_channel_code=1",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/5VVL5tdV5n?share_channel_code=1",
+          "rel": "noopener noreferrer nofollow"
+        },
+        {
+          "href": "https://s.shopee.co.id/7faKAHDs37?share_channel_code=1",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/LnFegnExs?share_channel_code=1",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://www.businessoffashion.com/",
+          "rel": "noopener noreferrer nofollow"
+        }
+      ],
+      "imageCount": 6,
+      "images": [
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789441853013-94wyua.jpg",
+          "alt": "Celana Chino: Jenis dan Cara Memilih yang Tepat untuk Anda",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-82251-mg2gxd8v4npne7@resize_w900_nl.webp",
+          "alt": "Chino Loose Pants",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-7rasj-m0o7htqwmp878d@resize_w900_nl.webp",
+          "alt": "Celana Chinos Panjang Loose Baggy",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-822wp-mlcf13ttavpg3c@resize_w900_nl.webp",
+          "alt": "Celana Chino Panjang Reguler",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-81ztk-mrb5hvtyyy9s93@resize_w900_nl.webp",
+          "alt": "BELIEVEDIAGEMSAE - Jaket Hanbok Cheongsam",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1796307817291-tsodmr.jpg",
+          "alt": "7 Jenis Potongan Celana Pria dan Perbedaannya",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        }
+      ]
+    },
+    "/blog/celana-chino-cocok-dipadukan-dengan-baju-apa-ini-panduannya": {
+      "status": 200,
+      "title": "Celana Chino Cocok dengan Baju Apa? Ini Panduannya | Fitzura Fashion",
+      "description": "Bingung celana chino cocok dipadukan dengan baju apa? Simak panduan memilih atasan, warna, dan gaya agar tampilan tetap serasi dan nyaman.",
+      "canonical": "http://localhost:3000/blog/celana-chino-cocok-dipadukan-dengan-baju-apa-ini-panduannya",
+      "robots": "index, follow",
+      "og": {
+        "og:title": "Celana Chino Cocok dengan Baju Apa? Ini Panduannya",
+        "og:description": "Bingung celana chino cocok dipadukan dengan baju apa? Simak panduan memilih atasan, warna, dan gaya agar tampilan tetap serasi dan nyaman.",
+        "og:url": "http://localhost:3000/blog/celana-chino-cocok-dipadukan-dengan-baju-apa-ini-panduannya",
+        "og:site_name": "Fitzura Fashion",
+        "og:image": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789447525441-ujy5qm.jpg",
+        "og:type": "article"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Celana Chino Cocok dengan Baju Apa? Ini Panduannya",
+        "twitter:description": "Bingung celana chino cocok dipadukan dengan baju apa? Simak panduan memilih atasan, warna, dan gaya agar tampilan tetap serasi dan nyaman.",
+        "twitter:image": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789447525441-ujy5qm.jpg"
+      },
+      "jsonLdCount": 3,
+      "jsonLdHashes": [
+        "523d01a8d17dba6d",
+        "7cc03513924be308",
+        "a98b385fd04046a3"
+      ],
+      "h1Count": 1,
+      "outline": [
+        "h1: Celana Chino Cocok dengan Baju Apa? Ini Panduannya",
+        "h2: Memadukan Celana Chino dengan Kaos untuk Gaya Kasual",
+        "h2: Memadukan Celana Chino dengan Kemeja untuk Tampilan Semi Formal",
+        "h2: Memadukan Celana Chino dengan Atasan Rajut atau Kaos Berkerah",
+        "h2: Menyesuaikan Warna Atasan dengan Warna Celana Chino",
+        "h2: Kesalahan Umum saat Memadukan Celana Chino",
+        "h3: Apakah celana chino bisa dipadukan dengan kaos oversized?",
+        "h3: Warna atasan apa yang paling aman dipadukan dengan celana chino khaki?",
+        "h3: Apakah celana chino cocok dipadukan dengan jaket atau outer?",
+        "h2: Sumber & referensi",
+        "h2: Rekomendasi Produk",
+        "h3: Celana Chinos Panjang Loose Baggy",
+        "h3: Celana Chino Panjang Reguler",
+        "h3: Chino Loose Pants",
+        "h3: BELIEVEDIAGEMSAE - Jaket Hanbok Cheongsam",
+        "h2: Artikel Terkait",
+        "h3: 7 Jenis Potongan Celana Pria dan Perbedaannya",
+        "h3: Cargo Cocok untuk Formal? Ini Batas dan Cara Tampil Rapi",
+        "h3: Bahan Celana Cargo: Panduan Memilih Kain yang Tepat"
+      ],
+      "wordCount": 1164,
+      "internalLinks": 6,
+      "relLinks": [
+        {
+          "href": "https://s.shopee.co.id/1Lfm8C31v6?exp_info=tt_pV35L5W9",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/1Lfm8C31v6?exp_info=tt_pV35L5W9",
+          "rel": "noopener noreferrer nofollow"
+        },
+        {
+          "href": "https://s.shopee.co.id/5VVL5tdV5n?share_channel_code=1",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/5VVL5tdV5n?share_channel_code=1",
+          "rel": "noopener noreferrer nofollow"
+        },
+        {
+          "href": "https://s.shopee.co.id/7faKAHDs37?share_channel_code=1",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/LnFegnExs?share_channel_code=1",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://www.businessoffashion.com/",
+          "rel": "noopener noreferrer nofollow"
+        }
+      ],
+      "imageCount": 6,
+      "images": [
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789447525441-ujy5qm.jpg",
+          "alt": "Celana Chino Cocok dengan Baju Apa? Ini Panduannya",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-7rasj-m0o7htqwmp878d@resize_w900_nl.webp",
+          "alt": "Celana Chinos Panjang Loose Baggy",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-822wp-mlcf13ttavpg3c@resize_w900_nl.webp",
+          "alt": "Celana Chino Panjang Reguler",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-82251-mg2gxd8v4npne7@resize_w900_nl.webp",
+          "alt": "Chino Loose Pants",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-81ztk-mrb5hvtyyy9s93@resize_w900_nl.webp",
+          "alt": "BELIEVEDIAGEMSAE - Jaket Hanbok Cheongsam",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1796307817291-tsodmr.jpg",
+          "alt": "7 Jenis Potongan Celana Pria dan Perbedaannya",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        }
+      ]
+    },
+    "/kategori": {
+      "status": 200,
+      "title": "Kategori | Fitzura Fashion",
+      "description": "Jelajahi kategori artikel fashion dan gaya hidup.",
+      "canonical": "http://localhost:3000/kategori",
+      "robots": "index, follow",
+      "og": {
+        "og:title": "Kategori | Fitzura Fashion",
+        "og:description": "Jelajahi kategori artikel fashion dan gaya hidup.",
+        "og:url": "http://localhost:3000/kategori",
+        "og:type": "website"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Fitzura Fashion",
+        "twitter:description": "Eksplorasi fashion, temukan caramu berekspresi."
+      },
+      "jsonLdCount": 1,
+      "jsonLdHashes": [
+        "a98b385fd04046a3"
+      ],
+      "h1Count": 1,
+      "outline": [
+        "h1: Jelajahi Berdasarkan Topik",
+        "h2: Atasan",
+        "h2: Celana",
+        "h2: Outfit Pria",
+        "h2: Sepatu"
+      ],
+      "wordCount": 125,
+      "internalLinks": 4,
+      "relLinks": [],
+      "imageCount": 0,
+      "images": []
+    },
+    "/kategori/celana": {
+      "status": 200,
+      "title": "Celana - Panduan, Tren & Tips Memilih Celana | Fitzura Fashion",
+      "description": "Temukan panduan lengkap soal celana: cara memilih celana sesuai bentuk tubuh, tren model celana terbaru, dan tips memadukannya.",
+      "canonical": "http://localhost:3000/kategori/celana",
+      "robots": "index, follow",
+      "og": {
+        "og:title": "Celana - Panduan, Tren &amp; Tips Memilih Celana",
+        "og:description": "Temukan panduan lengkap soal celana: cara memilih celana sesuai bentuk tubuh, tren model celana terbaru, dan tips memadukannya.",
+        "og:url": "http://localhost:3000/kategori/celana"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Fitzura Fashion",
+        "twitter:description": "Eksplorasi fashion, temukan caramu berekspresi."
+      },
+      "jsonLdCount": 3,
+      "jsonLdHashes": [
+        "286d3a2aa988b6af",
+        "3fb999f2e49d0bfa",
+        "a98b385fd04046a3"
+      ],
+      "h1Count": 1,
+      "outline": [
+        "h1: Celana",
+        "h3: 7 Jenis Potongan Celana Pria dan Perbedaannya",
+        "h3: Cargo Cocok untuk Formal? Ini Batas dan Cara Tampil Rapi",
+        "h3: Bahan Celana Cargo: Panduan Memilih Kain yang Tepat",
+        "h3: Celana Mid Waist: Panduan Memilih dan Memadukannya",
+        "h3: Tipe Celana: Panduan Memilih Sesuai Potongan, Bahan, dan Acara",
+        "h3: Cargo Highwaist Cocok Buat Apa? Ini Panduan Gaya dan Acara",
+        "h3: Cara Memilih Celana Cargo: Panduan Bahan, Ukuran, Model",
+        "h3: Cara Memilih Kemeja: Bahan, Potongan, Ukuran, dan Acara",
+        "h3: Celana Low Waist: Cara Memilih Fit yang Pas Sesuai Tubuh",
+        "h3: Jenis Celana High Waist: Potongan, Bahan, dan Pilihannya",
+        "h3: Apa Itu Celana High Waist? Pengertian dan Cara Pakai",
+        "h3: Cara Memilih Celana Chino Sesuai Bentuk Tubuh Pria",
+        "h3: Slim Fit vs Regular Fit Pria, Apa Bedanya? Ini Faktanya",
+        "h3: Bedanya Celana High Waist dan Low Waist Pria di Sini",
+        "h3: Cara Mencuci Celana Cargo agar Warna dan Bentuk Awet",
+        "h3: Perbedaan Celana Slim Fit, Regular, dan Relaxed Pria",
+        "h3: Celana Jeans vs Celana Cargo Pria, Apa Perbedaannya?",
+        "h3: Celana Chino vs Jeans Pria, Mana yang Lebih Fleksibel?",
+        "h3: Celana Chino Cocok dengan Baju Apa? Ini Panduannya",
+        "h3: Celana Chino: Jenis dan Cara Memilih yang Tepat untuk Anda",
+        "h3: Celana Cargo vs Celana Chino Pria, Mana yang Lebih Casual?",
+        "h3: Celana Cargo Pria untuk Nongkrong, Ini Model yang Stylish",
+        "h3: Rekomendasi Celana Cargo Pria Harga 100 Ribuan",
+        "h3: Celana Cargo Pria yang Cocok untuk Outfit Casual",
+        "h3: Mix and Match Celana Cargo yang Benar, Ini Panduannya",
+        "h3: Cara Memadukan Celana Cargo agar Tampil Proporsional",
+        "h3: 6 Jenis Celana Cargo dan Perbedaan Karakteristiknya",
+        "h3: Celana Cargo: Cara Memilih Model, Bahan, dan Ukuran Tepat"
+      ],
+      "wordCount": 1070,
+      "internalLinks": 30,
+      "relLinks": [],
+      "imageCount": 25,
+      "images": [
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1796307817291-tsodmr.jpg",
+          "alt": "7 Jenis Potongan Celana Pria dan Perbedaannya",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1792164899387-4fyd8k.jpg",
+          "alt": "Tipe Celana: Panduan Memilih Sesuai Potongan, Bahan, dan Acara",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1792164390129-sjemj7.jpg",
+          "alt": "Cargo Highwaist Cocok Buat Apa? Ini Panduan Gaya dan Acara",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1790668594047-a5jsct.jpg",
+          "alt": "Cara Memilih Celana Cargo: Panduan Bahan, Ukuran, Model",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1790239164795-jurw7d.jpg",
+          "alt": "Cara Memilih Kemeja: Bahan, Potongan, Ukuran, dan Acara",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1790214216132-u36sia.jpg",
+          "alt": "Celana Low Waist: Cara Memilih Fit yang Pas Sesuai Tubuh",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1790203500294-0kdfnn.jpg",
+          "alt": "Jenis Celana High Waist: Potongan, Bahan, dan Pilihannya",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1790133783636-xxl5h4.jpg",
+          "alt": "Apa Itu Celana High Waist? Pengertian dan Cara Pakai",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789718598066-phhdz9.jpg",
+          "alt": "Cara Memilih Celana Chino Sesuai Bentuk Tubuh Pria",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789718273595-p7hnts.jpg",
+          "alt": "Slim Fit vs Regular Fit Pria, Apa Bedanya? Ini Faktanya",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789717928688-hj5m67.jpg",
+          "alt": "Bedanya Celana High Waist dan Low Waist Pria di Sini",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789717601777-muku3p.jpg",
+          "alt": "Cara Mencuci Celana Cargo agar Warna dan Bentuk Awet",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789717062072-2sud7z.jpg",
+          "alt": "Perbedaan Celana Slim Fit, Regular, dan Relaxed Pria",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789701609194-7h1ldc.jpg",
+          "alt": "Celana Jeans vs Celana Cargo Pria, Apa Perbedaannya?",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/pexels/1789528861934-fkgjyv.jpg",
+          "alt": "Celana Chino vs Jeans Pria, Mana yang Lebih Fleksibel?",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789447525441-ujy5qm.jpg",
+          "alt": "Celana Chino Cocok dengan Baju Apa? Ini Panduannya",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789441853013-94wyua.jpg",
+          "alt": "Celana Chino: Jenis dan Cara Memilih yang Tepat untuk Anda",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789437992832-v8proy.jpg",
+          "alt": "Celana Cargo vs Celana Chino Pria, Mana yang Lebih Casual?",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789392131970-o0ok8p.jpg",
+          "alt": "Celana Cargo Pria untuk Nongkrong, Ini Model yang Stylish",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789370733378-zyitmn.jpg",
+          "alt": "Rekomendasi Celana Cargo Pria Harga 100 Ribuan",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789362421999-an9nyh.jpg",
+          "alt": "Celana Cargo Pria yang Cocok untuk Outfit Casual",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789357129861-c84efq.jpg",
+          "alt": "Mix and Match Celana Cargo yang Benar, Ini Panduannya",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789309344122-3g5654.jpg",
+          "alt": "Cara Memadukan Celana Cargo agar Tampil Proporsional",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789281460130-53u2ad.jpg",
+          "alt": "6 Jenis Celana Cargo dan Perbedaan Karakteristiknya",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://olrqjwkdyszpbgccwztn.supabase.co/storage/v1/object/public/images/uploads/1789280759059-cz0psk.jpg",
+          "alt": "Celana Cargo: Cara Memilih Model, Bahan, dan Ukuran Tepat",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        }
+      ]
+    },
+    "/katalog": {
+      "status": 200,
+      "title": "Semua Produk | Fitzura Fashion",
+      "description": "Temukan semua produk fashion pilihan kami dalam satu tempat.",
+      "canonical": "http://localhost:3000/katalog",
+      "robots": "index, follow",
+      "og": {
+        "og:title": "Semua Produk | Fitzura Fashion",
+        "og:description": "Temukan semua produk fashion pilihan kami dalam satu tempat.",
+        "og:url": "http://localhost:3000/katalog",
+        "og:type": "website"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Fitzura Fashion",
+        "twitter:description": "Eksplorasi fashion, temukan caramu berekspresi."
+      },
+      "jsonLdCount": 4,
+      "jsonLdHashes": [
+        "154ad0612b48cd08",
+        "5bfa13aaafb9fe38",
+        "a98b385fd04046a3",
+        "ef61e10565fdeffa"
+      ],
+      "h1Count": 1,
+      "outline": [
+        "h1: Semua Produk",
+        "h3: BELIEVEDIAGEMSAE - Jaket Hanbok Cheongsam",
+        "h3: X Urband Absolute Jacket Leather Sintetis Baseball",
+        "h3: X Urband Absolute Jaket Varsity",
+        "h3: EDINAL WORKSHIRT ZIPPER \"SLB\" KEMEJA BOXY PRIA WANITA",
+        "h3: EDINAL Jaket Work boxy polos depan belakang",
+        "h3: Kemeja Pendek Boxy | Stripe | White | Timeless Circle.",
+        "h3: X Urband Absolute Jaket Kulit Sintetis",
+        "h3: Kemeja Pendek Stripe | Unbrokeen | Boxy | Brainsgland",
+        "h3: Brick Mansions - Britannica Maroon Sepatu Sneakers",
+        "h3: Blucrat Sepatu Casual Sneaker Fatboy",
+        "h3: House of Smith Jaket Boxy Pria",
+        "h3: PBT Sepatu Pria Sneakers Casual Premium"
+      ],
+      "wordCount": 250,
+      "internalLinks": 0,
+      "relLinks": [
+        {
+          "href": "https://s.shopee.co.id/2qV4PcSTK8?share_channel_code=1",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/30oUbz3KTS?share_channel_code=1",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/4fwibFvrF7?share_channel_code=1",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/5LCPOQztTt?share_channel_code=1",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/5VVpaNlntz?exp_info=tt_pV35L5W9",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/6fhmykO1k7?share_channel_code=1",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/7faKAHDs37?share_channel_code=1",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/7ptkMhG7B2?share_channel_code=1",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/7ptkMxzUBt?exp_info=tt_pV35L5W9",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/8V9R9qnpcf?exp_info=tt_pV35L5W9",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/905hl9D8pi?exp_info=tt_pV35L5W9",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "href": "https://s.shopee.co.id/qk01ymTet?share_channel_code=1",
+          "rel": "noopener noreferrer"
+        }
+      ],
+      "imageCount": 12,
+      "images": [
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-81ztk-mrb5hvtyyy9s93@resize_w900_nl.webp",
+          "alt": "BELIEVEDIAGEMSAE - Jaket Hanbok Cheongsam",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-7r98x-lwz7i50h23q3d5.webp",
+          "alt": "X Urband Absolute Jacket Leather Sintetis Baseball",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-7r98v-lxae70y1403u40.webp",
+          "alt": "X Urband Absolute Jaket Varsity",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-8224x-mhfwcc7kfrbd68@resize_w900_nl.webp",
+          "alt": "EDINAL WORKSHIRT ZIPPER &quot;SLB&quot; KEMEJA BOXY PRIA WANITA",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-7ra0p-mc0wlvwt8l6h98@resize_w900_nl.webp",
+          "alt": "EDINAL Jaket Work boxy polos depan belakang",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-8224y-mhqfus359dz826.webp",
+          "alt": "Kemeja Pendek Boxy | Stripe | White | Timeless Circle.",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-7r98p-lr5ley4ax1tp7f.webphttps://down-id.img.susercontent.com/file/id-11134207-7r98p-lr5ley4ax1tp7f.webp",
+          "alt": "X Urband Absolute Jaket Kulit Sintetis",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-8224w-mhzqicen7if77b@resize_w900_nl.webp",
+          "alt": "Kemeja Pendek Stripe | Unbrokeen | Boxy | Brainsgland",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-822wh-mmpl667tzojl25.webp",
+          "alt": "Brick Mansions - Britannica Maroon Sepatu Sneakers",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-7rbk8-m88jt4099lvv1f.webp",
+          "alt": "Blucrat Sepatu Casual Sneaker Fatboy",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-822wm-mpp0h0ocf7kfee@resize_w900_nl.webp",
+          "alt": "House of Smith Jaket Boxy Pria",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        },
+        {
+          "src": "https://down-id.img.susercontent.com/file/id-11134207-7r991-lrdye7pvsvi15d.webp",
+          "alt": "PBT Sepatu Pria Sneakers Casual Premium",
+          "width": "",
+          "height": "",
+          "loading": "",
+          "decoding": "",
+          "fetchpriority": ""
+        }
+      ]
+    },
+    "/tentang-kami": {
+      "status": 200,
+      "title": "Tentang Kami - Referensi Fashion dan Gaya Berpakaian | Fitzura Fashion",
+      "description": "Kenali lebih dekat siapa kami dan apa yang kami bahas seputar fashion, mulai dari pilihan pakaian, bahan, hingga cara memadukan gaya sehari-hari.",
+      "canonical": "http://localhost:3000/tentang-kami",
+      "robots": "index, follow",
+      "og": {
+        "og:title": "Tentang Kami - Referensi Fashion dan Gaya Berpakaian | Fitzura Fashion",
+        "og:description": "Kenali lebih dekat siapa kami dan apa yang kami bahas seputar fashion, mulai dari pilihan pakaian, bahan, hingga cara memadukan gaya sehari-hari.",
+        "og:url": "http://localhost:3000/tentang-kami",
+        "og:type": "website"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Fitzura Fashion",
+        "twitter:description": "Eksplorasi fashion, temukan caramu berekspresi."
+      },
+      "jsonLdCount": 3,
+      "jsonLdHashes": [
+        "a98b385fd04046a3",
+        "afcd1e4700860ee1",
+        "e0b8cb2e8a26b18b"
+      ],
+      "h1Count": 1,
+      "outline": [
+        "h1: Tentang Kami",
+        "h2: Tentang Kami",
+        "h2: Apa yang Kami Bahas",
+        "h2: Komitmen Kami"
+      ],
+      "wordCount": 276,
+      "internalLinks": 1,
+      "relLinks": [],
+      "imageCount": 0,
+      "images": []
+    }
+  }
+}

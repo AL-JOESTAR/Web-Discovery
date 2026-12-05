@@ -1,0 +1,86 @@
+{
+  "capturedAt": "2026-12-05T14:58:59.350Z",
+  "base": "http://localhost:3100",
+  "pages": {
+    "/": {
+      "performance": 72,
+      "seo": 100,
+      "accessibility": 96,
+      "lcp": 14690,
+      "cls": 0,
+      "tbt": 140
+    },
+    "/blog": {
+      "performance": 43,
+      "seo": 100,
+      "accessibility": 94,
+      "lcp": 16876,
+      "cls": 0,
+      "tbt": 5619
+    },
+    "/blog?halaman=2": {
+      "performance": 75,
+      "seo": 100,
+      "accessibility": 94,
+      "lcp": 17344,
+      "cls": 0,
+      "tbt": 76
+    },
+    "/blog/celana-cargo-cara-memilih-model-bahan-dan-ukuran-tepat": {
+      "performance": 75,
+      "seo": 100,
+      "accessibility": 96,
+      "lcp": 8078,
+      "cls": 0,
+      "tbt": 110
+    },
+    "/blog/celana-chino-pengertian-jenis-dan-tips-memilih-yang-tepat": {
+      "performance": 44,
+      "seo": 100,
+      "accessibility": 96,
+      "lcp": 128549,
+      "cls": 0,
+      "tbt": 37178
+    },
+    "/blog/celana-chino-cocok-dipadukan-dengan-baju-apa-ini-panduannya": {
+      "performance": 47,
+      "seo": 92,
+      "accessibility": 96,
+      "lcp": 26117,
+      "cls": 0,
+      "tbt": 2325
+    },
+    "/kategori": {
+      "performance": 97,
+      "seo": 100,
+      "accessibility": 96,
+      "lcp": 2512,
+      "cls": 0,
+      "tbt": 81
+    },
+    "/kategori/celana": {
+      "performance": 43,
+      "seo": 100,
+      "accessibility": 94,
+      "lcp": 46088,
+      "cls": 0,
+      "tbt": 51624
+    },
+    "/katalog": {
+      "performance": 80,
+      "seo": 100,
+      "accessibility": 95,
+      "lcp": 5586,
+      "cls": 0,
+      "tbt": 44
+    },
+    "/tentang-kami": {
+      "performance": 98,
+      "seo": 100,
+      "accessibility": 96,
+      "lcp": 2428,
+      "cls": 0,
+      "tbt": 36
+    }
+  }
+}
