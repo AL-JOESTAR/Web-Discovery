@@ -1,5 +1,6 @@
 import { MarketplaceBadge } from "@/components/marketplace-badge";
 import { RatingInline } from "@/components/rating-inline";
+import { imageUrl } from "@/lib/image";
 import { getMarketplaceLabel } from "@/lib/marketplace";
 import { formatPrice } from "@/lib/utils";
 import type { AffiliateLink } from "@/lib/types";
@@ -14,19 +15,21 @@ export function ProductCard({ product }: { product: AffiliateLink }) {
       href={product.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface shadow-sm shadow-stone-900/5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/10 sm:rounded-2xl"
+      className="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
-      <div className="relative aspect-square w-full overflow-hidden bg-gradient-to-br from-stone-100 to-stone-200 sm:aspect-[4/3]">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface-container">
         {product.gambar ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={product.gambar}
+            src={imageUrl(product.gambar, 600)}
             alt={product.nama}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">
-            <span className="font-serif text-2xl font-semibold text-stone-400 sm:text-3xl">
+            <span className="font-serif text-2xl font-semibold text-muted sm:text-3xl">
               {product.nama.charAt(0).toUpperCase()}
             </span>
           </div>
@@ -34,17 +37,18 @@ export function ProductCard({ product }: { product: AffiliateLink }) {
         {marketplace && (
           <MarketplaceBadge
             label={marketplace}
-            className="left-2 top-2 px-2 py-0.5 text-[10px] shadow-sm sm:left-3 sm:top-3 sm:px-2.5 sm:py-1 sm:text-[11px]"
+            className="left-2 top-2 sm:left-3 sm:top-3"
           />
         )}
       </div>
-      <div className="flex flex-1 flex-col p-3 sm:p-5">
+
+      <div className="flex flex-1 flex-col p-3 sm:p-4">
         {product.kategori && (
-          <span className="line-clamp-1 text-[10px] font-medium uppercase tracking-wide text-accent sm:text-xs">
+          <span className="line-clamp-1 text-label-sm uppercase tracking-[0.15em] text-accent">
             {product.kategori}
           </span>
         )}
-        <h3 className="mt-1 line-clamp-2 font-serif text-sm font-bold tracking-tight text-foreground transition-colors group-hover:text-accent sm:mt-1.5 sm:text-base">
+        <h3 className="mt-1.5 line-clamp-2 font-serif text-base font-semibold leading-snug text-foreground transition-colors group-hover:text-accent">
           {product.nama}
         </h3>
         {hasRating && (
@@ -52,20 +56,20 @@ export function ProductCard({ product }: { product: AffiliateLink }) {
             rating={rating}
             reviewCount={product.rating_count}
             size={12}
-            className="mt-1.5 sm:mt-2"
+            className="mt-2"
           />
         )}
-        <div className="mt-auto flex items-center justify-between gap-2 pt-2 sm:pt-4">
-          {product.harga != null ? (
-            <span className="truncate text-sm font-semibold text-foreground sm:text-base">
-              {formatPrice(product.harga)}
-            </span>
-          ) : (
-            <span className="text-xs text-stone-400 sm:text-sm">Lihat Harga</span>
-          )}
-          <span className="hidden shrink-0 text-[11px] font-medium text-accent sm:inline sm:text-xs">
-            Beli &rarr;
-          </span>
+        <div className="mt-auto pt-3">
+          <div className="flex items-center justify-between gap-2 border-t border-line pt-3">
+            {product.harga != null ? (
+              <span className="truncate text-title-md font-semibold tabular-nums text-foreground">
+                {formatPrice(product.harga)}
+              </span>
+            ) : (
+              <span className="text-body-sm text-muted">Lihat Harga</span>
+            )}
+            <span className="shrink-0 text-label-lg text-accent">Beli &rarr;</span>
+          </div>
         </div>
       </div>
     </a>

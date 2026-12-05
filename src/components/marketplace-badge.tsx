@@ -30,7 +30,7 @@ export function MarketplaceBadge({
   return (
     <span
       className={cn(
-        "absolute left-3 top-3 inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide shadow-sm transition-[filter] group-hover:brightness-95",
+        "absolute left-3 top-3 inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide transition-[filter] group-hover:brightness-95",
         style.bg,
         style.text,
         className

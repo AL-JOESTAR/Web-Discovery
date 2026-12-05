@@ -42,8 +42,8 @@ export function RatingInline({
         {value.toFixed(1)}
       </span>
       {reviews && (
-        <span className="text-xs text-stone-400" aria-hidden="true">
-          <span className="text-stone-300">&middot;</span> {reviews} ulasan
+        <span className="text-xs text-muted" aria-hidden="true">
+          <span className="text-muted/60">&middot;</span> {reviews} ulasan
         </span>
       )}
     </span>

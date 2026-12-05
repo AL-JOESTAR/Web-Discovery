@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Article } from "@/lib/types";
+import { imageUrl } from "@/lib/image";
 import { formatDate, readingTime, cn } from "@/lib/utils";
 
 export function ArticleCard({
@@ -16,66 +17,76 @@ export function ArticleCard({
     <Link
       href={href}
       className={cn(
-        "group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm shadow-stone-900/5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-stone-900/10",
-        featured && "lg:flex-row",
+        "group flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        featured && "md:grid md:grid-cols-12",
         className
       )}
     >
       {article.cover_image ? (
         <div
           className={cn(
-            "w-full overflow-hidden",
-            featured
-              ? "aspect-[16/9] lg:aspect-auto lg:h-auto lg:w-[48%] lg:min-h-[280px]"
-              : "aspect-[3/2]"
+            "aspect-[4/3] w-full overflow-hidden bg-surface-container",
+            featured && "md:col-span-7"
           )}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={article.cover_image}
+            src={imageUrl(article.cover_image, 1000)}
             alt={article.title}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover"
           />
         </div>
       ) : (
         <div
           className={cn(
-            "flex w-full items-center justify-center bg-gradient-to-br from-stone-100 to-stone-200",
-            featured
-              ? "aspect-[16/9] lg:aspect-auto lg:w-[48%] lg:min-h-[280px]"
-              : "aspect-[3/2]"
+            "flex aspect-[4/3] w-full items-center justify-center bg-surface-container",
+            featured && "md:col-span-7"
           )}
         >
-          <span className="font-serif text-2xl font-semibold text-stone-400">
+          <span className="font-serif text-2xl font-semibold text-muted">
             {article.title.charAt(0).toUpperCase()}
           </span>
         </div>
       )}
-      <div className={cn("flex flex-1 flex-col p-5", featured && "lg:justify-center lg:p-8")}>
-        <div className="flex flex-wrap items-center gap-2 text-xs text-stone-400">
+
+      <div
+        className={cn(
+          "flex flex-1 flex-col p-5",
+          featured && "md:col-span-5 md:justify-center md:p-8"
+        )}
+      >
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-label-md text-muted">
           {article.category && (
-            <span className="font-medium uppercase tracking-wide text-accent">
+            <span className="inline-flex items-center rounded-full border border-line bg-surface-container px-2.5 py-1 text-label-md text-foreground">
               {article.category.name}
             </span>
           )}
-          <span>•</span>
+          <span aria-hidden="true">•</span>
           <span>{formatDate(article.published_at || article.created_at)}</span>
-          <span>•</span>
+          <span aria-hidden="true">•</span>
           <span>{readingTime(article.content_html)} mnt</span>
         </div>
+
         <h3
           className={cn(
-            "mt-2 font-serif font-bold tracking-tight text-foreground transition-colors group-hover:text-accent",
-            featured ? "text-2xl sm:text-3xl" : "text-lg"
+            "mt-3 font-serif font-semibold text-foreground text-balance transition-colors group-hover:text-accent",
+            featured
+              ? "text-headline-sm sm:text-headline-md"
+              : "text-lg sm:text-headline-sm"
           )}
         >
           {article.title}
         </h3>
+
         {article.excerpt && (
           <p
             className={cn(
-              "mt-2 leading-relaxed text-muted",
-              featured ? "line-clamp-3 text-base" : "line-clamp-2 flex-1 text-sm"
+              "mt-2 text-muted",
+              featured
+                ? "line-clamp-3 text-body-md"
+                : "line-clamp-2 flex-1 text-body-sm"
             )}
           >
             {article.excerpt}
