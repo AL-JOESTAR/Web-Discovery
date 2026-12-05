@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { imageUrl } from "@/lib/image";
 
 export function Hero({
   name,
@@ -16,47 +17,55 @@ export function Hero({
   image: string | null;
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-section-dark text-white">
-      {image ? (
-        <>
-          <div className="absolute inset-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={image}
-              alt=""
-              className="h-full w-full object-cover object-center lg:object-[70%_center]"
-            />
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-section-dark via-section-dark/75 to-section-dark/25 lg:bg-gradient-to-r lg:from-section-dark lg:via-section-dark/80 lg:to-section-dark/15" />
-        </>
-      ) : (
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_color-mix(in_srgb,var(--accent)_28%,transparent),_transparent_55%),linear-gradient(160deg,var(--section-dark)_0%,color-mix(in_srgb,var(--section-dark)_90%,white)_45%,var(--section-dark)_100%)]" />
-      )}
-
-      <div className="relative flex min-h-[calc(100svh-4.5rem)] flex-col justify-end px-4 py-16 sm:justify-center sm:px-6 sm:pt-20 sm:pb-32 lg:px-12 lg:pt-24 lg:pb-40">
-        <div className="max-w-xl lg:max-w-2xl">
-          <p className="font-serif text-sm uppercase tracking-[0.35em] text-accent">
-            {name}
-          </p>
-          <h1 className="hero-title mt-4 text-balance text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.45)]">
-            {title}
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-stone-200 sm:text-xl lg:mt-8 lg:max-w-2xl lg:text-2xl">
-            {subtitle}
-          </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Link
-              href={ctaLink || "/blog"}
-              className="btn-primary w-full sm:w-auto"
-            >
-              {ctaText || "Jelajahi Artikel"}
-            </Link>
+    <section className="border-b border-line">
+      <div className="container-wide flex min-h-[calc(100svh-72px)] flex-col justify-between gap-10 py-12 sm:py-16 lg:py-20">
+        <div className="my-auto grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="flex flex-col gap-5 lg:col-span-6">
+            <p className="text-label-sm uppercase tracking-[0.2em] text-accent">
+              {name}
+            </p>
+            <h1 className="font-serif text-display-lg-mobile text-foreground text-balance md:text-display-lg">
+              {title}
+            </h1>
+            <p className="max-w-prose text-body-md text-muted text-pretty sm:text-body-lg">
+              {subtitle}
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link
+                href={ctaLink || "/blog"}
+                className="btn-primary w-full sm:w-auto"
+              >
+                {ctaText || "Jelajahi Artikel"}
+              </Link>
+            </div>
           </div>
 
+          <div className="lg:col-span-6">
+            <div className="aspect-[4/3] w-full overflow-hidden rounded-card border border-line bg-surface-container">
+              {image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={imageUrl(image, 1200)}
+                  alt=""
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center font-serif text-4xl text-muted">
+                  {name}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex justify-center">
           <a
             href="#artikel-terkini"
-            aria-label="Gulir ke artikel terkini"
-            className="mt-12 inline-flex flex-col items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-stone-300 transition-colors hover:text-white sm:mt-16"
+            aria-label="Gulir ke bawah ke artikel terkini"
+            className="inline-flex min-h-tap flex-col items-center justify-center gap-1 rounded-control px-4 text-label-sm uppercase tracking-[0.25em] text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             Gulir ke bawah
             <svg

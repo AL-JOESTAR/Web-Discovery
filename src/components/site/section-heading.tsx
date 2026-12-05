@@ -23,23 +23,23 @@ export function SectionHeading({
         className
       )}
     >
-      <div>
+      <div className="max-w-2xl">
         {eyebrow && (
-          <p className="font-serif text-sm uppercase tracking-[0.3em] text-accent">
+          <p className="text-label-sm uppercase tracking-[0.2em] text-accent">
             {eyebrow}
           </p>
         )}
-        <h2 className="mt-2 font-serif text-3xl font-bold tracking-tight sm:text-4xl">
+        <h2 className="mt-2 font-serif text-headline-lg-mobile text-foreground text-balance md:text-headline-lg">
           {title}
         </h2>
         {description && (
-          <p className="mt-3 max-w-lg text-muted">{description}</p>
+          <p className="mt-3 text-body-md text-muted">{description}</p>
         )}
       </div>
       {actionHref && actionLabel && (
         <Link
           href={actionHref}
-          className="btn-ghost shrink-0 self-start sm:self-auto"
+          className="inline-flex min-h-tap shrink-0 items-center self-start rounded-control text-label-lg text-foreground underline underline-offset-4 transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:self-auto"
         >
           {actionLabel}
         </Link>
