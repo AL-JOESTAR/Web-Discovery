@@ -45,23 +45,39 @@ export default async function CustomPage({
   if (!page) notFound();
 
   return (
-    <div className="container-page max-w-3xl py-14 sm:py-20">
-      <nav className="mb-8 text-sm text-stone-400">
-        <Link href="/" className="hover:text-accent">
-          Beranda
-        </Link>
-        <span className="mx-1">/</span>
-        <span className="text-muted">{page.title}</span>
-      </nav>
+    <div className="pb-16 sm:pb-24">
+      <article className="container-page max-w-3xl pt-10 sm:pt-14">
+        <nav aria-label="Breadcrumb">
+          <ol className="mb-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-label-md text-muted">
+            <li>
+              <Link
+                href="/"
+                className="inline-flex min-h-tap items-center transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                Beranda
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li
+              aria-current="page"
+              className="inline-flex min-h-tap items-center text-foreground"
+            >
+              {page.title}
+            </li>
+          </ol>
+        </nav>
 
-      <h1 className="font-serif text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-        {page.title}
-      </h1>
+        <header className="border-b border-line pb-8">
+          <h1 className="text-balance font-serif text-3xl font-bold tracking-tight text-foreground sm:text-display-md">
+            {page.title}
+          </h1>
+        </header>
 
-      <div
-        className="mt-8 space-y-4 leading-relaxed text-muted tiptap-content prose prose-stone max-w-none"
-        dangerouslySetInnerHTML={{ __html: page.content_html || "" }}
-      />
+        <div
+          className="tiptap-content mt-8 max-w-none"
+          dangerouslySetInnerHTML={{ __html: page.content_html || "" }}
+        />
+      </article>
 
       {jsonLdItems([
         pageJsonLd(page.title, page.seo_description || "", `/${page.slug}`),
