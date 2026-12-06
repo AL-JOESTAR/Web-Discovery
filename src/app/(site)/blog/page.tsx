@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getPublishedArticlesPage, getCategories, getSiteSettings } from "@/lib/db";
 import { getSiteUrl } from "@/lib/config";
+import { cn } from "@/lib/utils";
 import { ArticleCard } from "@/components/site/article-card";
 import { PageHero } from "@/components/site/page-hero";
 
@@ -20,17 +21,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-function blogHref(page: number, kategori?: string, gantiKategori?: boolean) {
-  const p = new URLSearchParams();
-  if (kategori) p.set("kategori", kategori);
-  if (gantiKategori) p.delete("kategori");
-  if (kategori) p.set("kategori", kategori);
-  if (page > 1) p.set("halaman", String(page));
-  else p.delete("halaman");
-  const qs = p.toString();
-  return `/blog${qs ? `?${qs}` : ""}`;
-}
-
 function buildHref({ page, kategori: k, all }: { page: number; kategori?: string; all?: boolean }) {
   const p = new URLSearchParams();
   if (!all && k) p.set("kategori", k);
@@ -38,6 +28,9 @@ function buildHref({ page, kategori: k, all }: { page: number; kategori?: string
   const qs = p.toString();
   return `/blog${qs ? `?${qs}` : ""}`;
 }
+
+const chipBase =
+  "inline-flex min-h-tap shrink-0 items-center rounded-full border px-4 text-label-md font-semibold uppercase tracking-[0.1em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 export default async function BlogPage({
   searchParams,
@@ -58,78 +51,93 @@ export default async function BlogPage({
   const active = categories.find((c) => c.slug === kategoriSlug);
 
   return (
-    <div className="container-wide py-14 sm:py-20">
-      <PageHero
-        eyebrow="Blog"
-        title="Semua Artikel"
-        description={
-          active
-            ? `Artikel di kategori "${active.name}".`
-            : "Inspirasi dan panduan fashion terbaru untuk gayamu."
-        }
-      />
+    <div className="pb-16 sm:pb-24">
+      <section className="container-wide border-b border-line pb-8 pt-10 sm:pb-10 sm:pt-14">
+        <PageHero
+          align="left"
+          eyebrow="Blog"
+          title="Semua Artikel"
+          description={
+            active
+              ? `Artikel di kategori "${active.name}".`
+              : "Inspirasi dan panduan fashion terbaru untuk gayamu."
+          }
+        />
+      </section>
 
-      <div className="mt-10 flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:flex-wrap sm:justify-center sm:overflow-visible [&::-webkit-scrollbar]:hidden">
-        <Link
-          href="/blog"
-          className={`shrink-0 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
-            !kategoriSlug
-              ? "border-accent bg-accent text-white"
-              : "border-line text-muted hover:border-muted"
-          }`}
-        >
-          Semua
-        </Link>
-        {categories.map((category) => (
+      <nav
+        aria-label="Filter kategori artikel"
+        className="container-wide border-b border-line py-4"
+      >
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden">
           <Link
-            key={category.id}
-            href={buildHref({ page: 1, kategori: category.slug })}
-            className={`shrink-0 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
-              category.slug === kategoriSlug
-                ? "border-accent bg-accent text-white"
-                : "border-line text-muted hover:border-muted"
-            }`}
+            href="/blog"
+            className={cn(
+              chipBase,
+              !kategoriSlug
+                ? "border-foreground bg-foreground text-background"
+                : "border-line bg-surface-container text-foreground hover:border-foreground"
+            )}
           >
-            {category.name}
+            Semua
           </Link>
-        ))}
-      </div>
-
-      {articles.length === 0 ? (
-        <div className="mx-auto mt-14 max-w-md rounded-2xl border border-dashed border-line bg-surface p-12 text-center">
-          <p className="font-serif text-lg text-muted">
-            Belum ada artikel pada kategori ini.
-          </p>
-        </div>
-      ) : (
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {articles.map((article) => (
-            <ArticleCard key={article.id} article={article} />
+          {categories.map((category) => (
+            <Link
+              key={category.id}
+              href={buildHref({ page: 1, kategori: category.slug })}
+              className={cn(
+                chipBase,
+                category.slug === kategoriSlug
+                  ? "border-foreground bg-foreground text-background"
+                  : "border-line bg-surface-container text-foreground hover:border-foreground"
+              )}
+            >
+              {category.name}
+            </Link>
           ))}
         </div>
-      )}
+      </nav>
 
-      {totalPages > 1 && (
-        <nav className="mt-14 flex items-center justify-center gap-3">
-          <Link
-            href={buildHref({ page: page - 1, kategori: kategoriSlug })}
-            className={`btn-ghost ${page <= 1 ? "pointer-events-none opacity-40" : ""}`}
-            aria-disabled={page <= 1}
+      <section className="container-wide py-10 sm:py-14">
+        {articles.length === 0 ? (
+          <div className="mx-auto mt-4 max-w-lg rounded-panel border border-dashed border-line bg-surface-container-low px-6 py-14 text-center">
+            <p className="font-serif text-headline-sm text-muted">
+              Belum ada artikel pada kategori ini.
+            </p>
+          </div>
+        ) : (
+          <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+            {articles.map((article) => (
+              <ArticleCard key={article.id} article={article} />
+            ))}
+          </div>
+        )}
+
+        {totalPages > 1 && (
+          <nav
+            aria-label="Navigasi halaman artikel"
+            className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-line pt-8 sm:flex-row"
           >
-            &larr; Sebelumnya
-          </Link>
-          <span className="px-2 text-sm text-muted">
-            Halaman {page} dari {totalPages}
-          </span>
-          <Link
-            href={buildHref({ page: page + 1, kategori: kategoriSlug })}
-            className={`btn-ghost ${page >= totalPages ? "pointer-events-none opacity-40" : ""}`}
-            aria-disabled={page >= totalPages}
-          >
-            Selanjutnya &rarr;
-          </Link>
-        </nav>
-      )}
+            <Link
+              href={buildHref({ page: page - 1, kategori: kategoriSlug })}
+              className={cn("btn-ghost", page <= 1 && "pointer-events-none opacity-40")}
+              aria-disabled={page <= 1}
+            >
+              &larr; Sebelumnya
+            </Link>
+            <span className="text-label-md text-muted">
+              Halaman {page} dari {totalPages}
+            </span>
+            <Link
+              href={buildHref({ page: page + 1, kategori: kategoriSlug })}
+              className={cn("btn-ghost", page >= totalPages && "pointer-events-none opacity-40")}
+              aria-disabled={page >= totalPages}
+            >
+              Selanjutnya &rarr;
+            </Link>
+          </nav>
+        )}
+      </section>
     </div>
   );
 }

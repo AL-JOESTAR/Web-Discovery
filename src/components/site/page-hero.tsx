@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+
 export function PageHero({
   eyebrow,
   title,
@@ -10,34 +12,21 @@ export function PageHero({
   align?: "center" | "left";
 }) {
   return (
-    <header className={align === "center" ? "page-hero" : "max-w-2xl"}>
+    <header className={cn("max-w-2xl", align === "center" && "mx-auto text-center")}>
       {eyebrow && (
-        <p
-          className={
-            align === "center"
-              ? "page-hero-eyebrow"
-              : "font-serif text-sm uppercase tracking-[0.3em] text-accent"
-          }
-        >
+        <p className="text-label-sm uppercase tracking-[0.2em] text-accent">
           {eyebrow}
         </p>
       )}
-      <h1
-        className={
-          align === "center"
-            ? "page-hero-title"
-            : `${eyebrow ? "mt-3" : ""} font-serif text-4xl font-bold tracking-tight sm:text-5xl`
-        }
-      >
+      <h1 className="mt-3 text-balance font-serif text-3xl font-bold tracking-tight text-foreground sm:text-display-md">
         {title}
       </h1>
       {description && (
         <p
-          className={
-            align === "center"
-              ? "page-hero-desc"
-              : "mt-4 text-base leading-relaxed text-muted sm:text-lg"
-          }
+          className={cn(
+            "mt-4 text-body-md text-muted sm:text-body-lg",
+            align === "center" && "mx-auto"
+          )}
         >
           {description}
         </p>

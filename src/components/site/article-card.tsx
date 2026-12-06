@@ -63,7 +63,12 @@ export function ArticleCard({
               {article.category.name}
             </span>
           )}
-          <span aria-hidden="true">•</span>
+          <span
+            aria-hidden="true"
+            className={article.category ? undefined : "sr-only"}
+          >
+            •
+          </span>
           <span>{formatDate(article.published_at || article.created_at)}</span>
           <span aria-hidden="true">•</span>
           <span>{readingTime(article.content_html)} mnt</span>

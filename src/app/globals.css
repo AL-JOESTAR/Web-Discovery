@@ -174,22 +174,6 @@
     @apply font-serif font-bold leading-[1.05] tracking-tight;
   }
 
-  .page-hero {
-    @apply mx-auto max-w-2xl text-center;
-  }
-
-  .page-hero-eyebrow {
-    @apply font-serif text-sm uppercase tracking-[0.3em] text-accent;
-  }
-
-  .page-hero-title {
-    @apply mt-3 font-serif text-4xl font-bold tracking-tight sm:text-5xl;
-  }
-
-  .page-hero-desc {
-    @apply mt-4 text-base leading-relaxed text-stone-500 sm:text-lg;
-  }
-
   .btn-primary {
     @apply inline-flex min-h-tap items-center justify-center rounded-control bg-accent px-6 py-2.5 text-label-lg font-semibold text-on-accent transition-colors duration-150 ease-out hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-60;
   }
