@@ -32,11 +32,17 @@ export default async function KatalogPage() {
 
   return (
     <>
-      <div className="container-wide py-8 sm:py-12">
-        <h1 className="font-serif text-2xl font-bold tracking-tight sm:text-3xl">
-          {shop?.title ?? "Semua Produk"}
-        </h1>
-        <ShopProducts products={products} />
+      <div className="pb-16 sm:pb-24">
+        <section className="container-wide border-b border-line pb-8 pt-10 sm:pb-10 sm:pt-14">
+          <span aria-hidden="true" className="mb-4 block h-0.5 w-10 bg-accent" />
+          <h1 className="max-w-2xl text-balance font-serif text-3xl font-bold tracking-tight text-foreground sm:text-display-md">
+            {shop?.title ?? "Semua Produk"}
+          </h1>
+        </section>
+
+        <section className="container-wide py-8 sm:py-10">
+          <ShopProducts products={products} />
+        </section>
       </div>
       {jsonLdItems([
         pageJsonLd(

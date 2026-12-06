@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Search } from "lucide-react";
 import { ProductCard } from "@/components/site/product-card";
 import {
   BUDGET_OPTIONS,
@@ -56,125 +57,123 @@ export function ShopProducts({ products }: { products: AffiliateLink[] }) {
   }, [safePage]);
 
   return (
-    <div className="mt-6 scroll-mt-20 sm:mt-8" ref={topRef}>
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-        <div className="relative min-w-0 flex-1">
-          <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-stone-400">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+    <div className="scroll-mt-nav" ref={topRef}>
+      <div className="rounded-panel border border-line bg-surface-container-low p-4 sm:p-5">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+          <div className="relative min-w-0 flex-1">
+            <Search
+              size={16}
+              strokeWidth={1.75}
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setPage(1);
+              }}
+              placeholder="Cari produk..."
+              aria-label="Cari produk"
+              className="input min-h-tap w-full bg-surface pl-10"
+            />
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3 lg:flex lg:flex-none">
+            <select
+              className="select min-h-tap lg:w-auto lg:min-w-44"
+              value={kategori}
+              onChange={(e) => {
+                setKategori(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter kategori"
             >
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.3-4.3" />
-            </svg>
-          </span>
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setPage(1);
-            }}
-            placeholder="Cari produk..."
-            aria-label="Cari produk"
-            className="input w-full pl-11"
-          />
-        </div>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3 lg:flex lg:flex-none">
-          <select
-            className="select"
-            value={kategori}
-            onChange={(e) => {
-              setKategori(e.target.value);
-              setPage(1);
-            }}
-            aria-label="Filter kategori"
-          >
-            <option value="">Semua kategori</option>
-            {kategoriOptions.map((k) => (
-              <option key={k} value={k}>
-                {k}
-              </option>
-            ))}
-          </select>
-          <select
-            className="select"
-            value={marketplace}
-            onChange={(e) => {
-              setMarketplace(e.target.value as MarketplaceKey);
-              setPage(1);
-            }}
-            aria-label="Filter marketplace"
-          >
-            <option value="">Semua marketplace</option>
-            {marketplaceOptions.map((m) => (
-              <option key={m} value={m}>
-                {m === NO_MARKETPLACE ? "Tanpa marketplace" : m}
-              </option>
-            ))}
-          </select>
-          <select
-            className="select"
-            value={budget}
-            onChange={(e) => {
-              setBudget(e.target.value as BudgetKey);
-              setPage(1);
-            }}
-            aria-label="Filter budget"
-          >
-            {BUDGET_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-          <select
-            className="select"
-            value={sort}
-            onChange={(e) => {
-              setSort(e.target.value as SortKey);
-              setPage(1);
-            }}
-            aria-label="Urutkan"
-          >
-            {SORT_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
+              <option value="">Semua kategori</option>
+              {kategoriOptions.map((k) => (
+                <option key={k} value={k}>
+                  {k}
+                </option>
+              ))}
+            </select>
+            <select
+              className="select min-h-tap lg:w-auto lg:min-w-44"
+              value={marketplace}
+              onChange={(e) => {
+                setMarketplace(e.target.value as MarketplaceKey);
+                setPage(1);
+              }}
+              aria-label="Filter marketplace"
+            >
+              <option value="">Semua marketplace</option>
+              {marketplaceOptions.map((m) => (
+                <option key={m} value={m}>
+                  {m === NO_MARKETPLACE ? "Tanpa marketplace" : m}
+                </option>
+              ))}
+            </select>
+            <select
+              className="select min-h-tap lg:w-auto lg:min-w-44"
+              value={budget}
+              onChange={(e) => {
+                setBudget(e.target.value as BudgetKey);
+                setPage(1);
+              }}
+              aria-label="Filter budget"
+            >
+              {BUDGET_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+            <select
+              className="select min-h-tap lg:w-auto lg:min-w-44"
+              value={sort}
+              onChange={(e) => {
+                setSort(e.target.value as SortKey);
+                setPage(1);
+              }}
+              aria-label="Urutkan"
+            >
+              {SORT_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="mx-auto mt-14 max-w-md rounded-2xl border border-dashed border-line bg-surface p-12 text-center">
-          <p className="font-serif text-lg text-muted">
+        <div className="mx-auto mt-10 max-w-md rounded-panel border border-dashed border-line bg-surface-container-low px-6 py-16 text-center">
+          <p className="font-serif text-headline-sm text-foreground">
             Tidak ada produk yang cocok.
           </p>
-          <p className="mt-1 text-sm text-stone-400">
+          <p className="mt-2 text-body-sm text-muted">
             Coba ubah kata kunci, kategori, atau budget.
           </p>
         </div>
       ) : (
         <>
-          <p className="mt-8 text-sm text-stone-400" aria-live="polite">
+          <p
+            className="mt-8 text-label-md uppercase tracking-[0.15em] text-muted"
+            aria-live="polite"
+          >
             {filtered.length} produk ditemukan
           </p>
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6 xl:grid-cols-4">
+          <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-4 sm:gap-y-10 md:grid-cols-3 xl:grid-cols-4">
             {visible.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
 
           {totalPages > 1 && (
-            <nav className="mt-12 flex items-center justify-center gap-3">
+            <nav
+              aria-label="Navigasi halaman katalog"
+              className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-line pt-8 sm:flex-row"
+            >
               <button
                 type="button"
                 onClick={() => setPage(safePage - 1)}
@@ -184,7 +183,7 @@ export function ShopProducts({ products }: { products: AffiliateLink[] }) {
               >
                 &larr; Sebelumnya
               </button>
-              <span className="px-2 text-sm text-muted">
+              <span className="text-label-md uppercase tracking-[0.15em] text-muted">
                 Halaman {safePage} dari {totalPages}
               </span>
               <button
