@@ -92,7 +92,7 @@ export default async function HomePage() {
                 <div className="aspect-[4/3] w-full overflow-hidden rounded-card border border-line bg-surface-container">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={imageUrl(landing.about.image, 1000)}
+                    src={imageUrl(landing.about.image, 1000, 750)}
                     alt={landing.about.title}
                     loading="lazy"
                     decoding="async"

@@ -97,49 +97,45 @@ export default async function ArticlePage({
     4
   );
 
-  const template = article.template || "classic";
-  const wide = template === "hero" || template === "magazine";
-  const contentWidth = wide
-    ? template === "hero"
-      ? "container-wide"
-      : undefined
-    : "container-page max-w-3xl";
-  const bodyWidth = wide ? "container-wide" : "container-page max-w-3xl";
-
   return (
     <article className="pb-16 sm:pb-24">
-      {/* Breadcrumb */}
-      <nav
-        className={`text-sm text-stone-400 ${
-          wide
-            ? "container-wide mb-6 pt-8 sm:mb-8 sm:pt-10"
-            : "container-page max-w-3xl mb-8 pt-14 sm:pt-20"
-        }`}
-      >
-        <Link href="/" className="hover:text-accent">
-          Beranda
-        </Link>
-        <span className="mx-1">/</span>
-        <Link href="/blog" className="hover:text-accent">
-          Blog
-        </Link>
-        <span className="mx-1">/</span>
-        <span className="text-muted">{article.title}</span>
+      <nav aria-label="Breadcrumb" className="container-wide pb-2 pt-6 sm:pt-8">
+        <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-label-md text-muted">
+          <li>
+            <Link
+              href="/"
+              className="inline-flex min-h-tap items-center transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              Beranda
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <Link
+              href="/blog"
+              className="inline-flex min-h-tap items-center transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              Blog
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" className="inline-flex min-h-tap items-center text-foreground">
+            {article.title}
+          </li>
+        </ol>
       </nav>
 
-      <div className={contentWidth}>
-        <ArticleLayout article={article} />
-      </div>
+      <ArticleLayout article={article} />
 
-      <div
-        className={`mt-12 border-t border-line pt-6 text-sm text-stone-400 ${bodyWidth}`}
-      >
-        <p>
-          Terbit: {formatDate(article.published_at || article.created_at)}
-          {article.updated_at &&
-            article.updated_at !== article.created_at &&
-            ` • Diperbarui: ${formatDate(article.updated_at)}`}
-        </p>
+      <div className="container-page mx-auto mt-12 max-w-3xl">
+        <div className="border-y border-line py-4 text-label-md text-muted">
+          <p>
+            Terbit: {formatDate(article.published_at || article.created_at)}
+            {article.updated_at &&
+              article.updated_at !== article.created_at &&
+              ` • Diperbarui: ${formatDate(article.updated_at)}`}
+          </p>
+        </div>
       </div>
 
       <ArticleProducts products={relatedProducts} />

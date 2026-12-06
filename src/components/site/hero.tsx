@@ -45,7 +45,7 @@ export function Hero({
               {image ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={imageUrl(image, 1200)}
+                  src={imageUrl(image, 1200, 900)}
                   alt=""
                   loading="eager"
                   fetchPriority="high"

@@ -31,7 +31,7 @@ export function ArticleCard({
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={imageUrl(article.cover_image, 1000)}
+            src={imageUrl(article.cover_image, 1000, 750)}
             alt={article.title}
             loading="lazy"
             decoding="async"

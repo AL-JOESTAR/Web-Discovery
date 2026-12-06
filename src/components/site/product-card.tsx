@@ -21,7 +21,7 @@ export function ProductCard({ product }: { product: AffiliateLink }) {
         {product.gambar ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={imageUrl(product.gambar, 600)}
+            src={imageUrl(product.gambar, 600, 750)}
             alt={product.nama}
             loading="lazy"
             decoding="async"
