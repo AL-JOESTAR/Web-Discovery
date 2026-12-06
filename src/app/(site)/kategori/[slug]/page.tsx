@@ -59,38 +59,59 @@ export default async function KategoriDetailPage({
   const siteName = settings?.site?.name ?? "Fashion";
 
   return (
-    <div className="container-wide py-14 sm:py-20">
-      <nav className="mb-8 text-sm text-stone-400">
-        <Link href="/" className="hover:text-accent">
-          Beranda
-        </Link>
-        <span className="mx-1">/</span>
-        <Link href="/kategori" className="hover:text-accent">
-          Kategori
-        </Link>
-        <span className="mx-1">/</span>
-        <span className="text-muted">{category.name}</span>
-      </nav>
+    <div className="pb-16 sm:pb-24">
+      <section className="container-wide border-b border-line pb-8 pt-6 sm:pb-10 sm:pt-8">
+        <nav aria-label="Breadcrumb">
+          <ol className="mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-label-md text-muted">
+            <li>
+              <Link
+                href="/"
+                className="inline-flex min-h-tap items-center transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                Beranda
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <Link
+                href="/kategori"
+                className="inline-flex min-h-tap items-center transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                Kategori
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li
+              aria-current="page"
+              className="inline-flex min-h-tap items-center text-foreground"
+            >
+              {category.name}
+            </li>
+          </ol>
+        </nav>
 
-      <PageHero
-        align="left"
-        title={category.name}
-        description={category.description || undefined}
-      />
+        <PageHero
+          align="left"
+          title={category.name}
+          description={category.description || undefined}
+        />
+      </section>
 
-      {articles.length === 0 ? (
-        <div className="mt-12 rounded-2xl border border-dashed border-line bg-surface p-12 text-center">
-          <p className="font-serif text-lg text-muted">
-            Belum ada artikel di kategori ini.
-          </p>
-        </div>
-      ) : (
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {articles.map((article) => (
-            <ArticleCard key={article.id} article={article} />
-          ))}
-        </div>
-      )}
+      <section className="container-wide py-10 sm:py-14">
+        {articles.length === 0 ? (
+          <div className="rounded-panel border border-dashed border-line bg-surface-container-low px-6 py-14 text-center">
+            <p className="font-serif text-headline-sm text-muted">
+              Belum ada artikel di kategori ini.
+            </p>
+          </div>
+        ) : (
+          <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+            {articles.map((article) => (
+              <ArticleCard key={article.id} article={article} />
+            ))}
+          </div>
+        )}
+      </section>
 
       {jsonLdItems([
         categoryJsonLd(category, siteName),

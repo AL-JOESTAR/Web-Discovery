@@ -18,43 +18,48 @@ export default async function KategoriPage() {
   const categories = await getCategories();
 
   return (
-    <div className="container-wide py-14 sm:py-20">
-      <PageHero
-        eyebrow="Kategori"
-        title="Jelajahi Berdasarkan Topik"
-        description="Pilih kategori yang ingin kamu baca."
-      />
+    <div className="pb-16 sm:pb-24">
+      <section className="container-wide border-b border-line pb-8 pt-10 sm:pb-10 sm:pt-14">
+        <PageHero
+          align="left"
+          eyebrow="Kategori"
+          title="Jelajahi Berdasarkan Topik"
+          description="Pilih kategori yang ingin kamu baca."
+        />
+      </section>
 
-      <div className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-2">
-        {categories.map((category) => (
-          <Link
-            key={category.id}
-            href={`/kategori/${category.slug}`}
-            className="card group flex items-center justify-between p-6 transition-shadow hover:shadow-md"
-          >
-            <div>
-              <h2 className="font-serif text-lg font-bold text-foreground group-hover:text-accent">
-                {category.name}
-              </h2>
-              {category.description && (
-                <p className="mt-1 line-clamp-2 text-sm text-muted">
-                  {category.description}
-                </p>
-              )}
+      <section className="container-wide py-10 sm:py-14">
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
+          {categories.map((category) => (
+            <Link
+              key={category.id}
+              href={`/kategori/${category.slug}`}
+              className="group flex min-h-36 flex-col justify-between gap-6 rounded-card border border-line bg-surface p-6 transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:p-8"
+            >
+              <div>
+                <h2 className="font-serif text-headline-sm font-semibold tracking-tight text-foreground text-balance transition-colors group-hover:text-accent sm:text-headline-md">
+                  {category.name}
+                </h2>
+                {category.description && (
+                  <p className="mt-2 line-clamp-2 text-body-sm text-muted sm:text-body-md">
+                    {category.description}
+                  </p>
+                )}
+              </div>
+              <span className="self-end text-xl leading-none text-muted transition-transform group-hover:translate-x-1 group-hover:text-accent motion-reduce:transition-none">
+                &rarr;
+              </span>
+            </Link>
+          ))}
+          {categories.length === 0 && (
+            <div className="col-span-full rounded-panel border border-dashed border-line bg-surface-container-low px-6 py-14 text-center">
+              <p className="font-serif text-headline-sm text-muted">
+                Belum ada kategori.
+              </p>
             </div>
-            <span className="text-stone-300 transition-colors group-hover:text-accent">
-              →
-            </span>
-          </Link>
-        ))}
-        {categories.length === 0 && (
-          <div className="col-span-full rounded-2xl border border-dashed border-line bg-surface p-12 text-center">
-            <p className="font-serif text-lg text-muted">
-              Belum ada kategori.
-            </p>
-          </div>
-        )}
-      </div>
+          )}
+        </div>
+      </section>
     </div>
   );
 }
