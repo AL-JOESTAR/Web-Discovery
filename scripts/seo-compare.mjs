@@ -6,7 +6,10 @@ const currentPath = process.argv[3] || "docs/seo-current.json";
 const baseline = JSON.parse(await readFile(baselinePath, "utf8"));
 const current = JSON.parse(await readFile(currentPath, "utf8"));
 
-const identical = ["title", "description", "canonical", "robots", "og", "twitter", "jsonLdCount", "jsonLdHashes", "outline", "wordCount", "relLinks"];
+// Tahap 2: halaman listing boleh menambah teks dekoratif, jadi jumlah kata
+// tidak lagi strict di sana. Artikel tetap strict.
+const identical = ["title", "description", "canonical", "robots", "og", "twitter", "jsonLdCount", "jsonLdHashes", "outline", "relLinks"];
+const isArticle = (path) => path.startsWith("/blog/");
 let failed = false;
 
 for (const path of baseline.paths) {
@@ -23,6 +26,12 @@ for (const path of baseline.paths) {
     if (JSON.stringify(before[field]) !== JSON.stringify(after[field])) {
       diffs.push(field);
     }
+  }
+  if (isArticle(path) && before.wordCount !== after.wordCount) {
+    diffs.push(`wordCount ${before.wordCount} -> ${after.wordCount}`);
+  }
+  if (!isArticle(path) && before.wordCount !== after.wordCount) {
+    console.log(`  info words ${before.wordCount} -> ${after.wordCount}`);
   }
   if (after.internalLinks < before.internalLinks) {
     diffs.push(`internalLinks ${before.internalLinks} -> ${after.internalLinks}`);
