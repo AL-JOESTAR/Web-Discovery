@@ -127,7 +127,7 @@ export default async function ArticlePage({
 
       <ArticleLayout article={article} />
 
-      <div className="container-page mx-auto mt-12 max-w-3xl">
+      <div className="container-page mx-auto mt-12 max-w-[680px]">
         <div className="border-y border-line py-4 text-label-md text-muted">
           <p>
             Terbit: {formatDate(article.published_at || article.created_at)}

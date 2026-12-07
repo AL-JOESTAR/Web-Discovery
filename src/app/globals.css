@@ -260,7 +260,7 @@
 }
 
 .tiptap-content blockquote {
-  @apply my-6 border-l-2 border-accent pl-5 text-headline-sm italic text-foreground;
+  @apply my-6 border-l-2 border-accent pl-5 font-serif text-headline-sm italic text-foreground;
 }
 
 .tiptap-content ul {

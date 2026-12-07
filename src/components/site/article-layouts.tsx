@@ -7,11 +7,23 @@ import { insertSectionImages } from "@/lib/article-sections";
 function CategoryBadge({
   article,
   onDark = false,
+  variant = "pill",
 }: {
   article: Article;
   onDark?: boolean;
+  variant?: "pill" | "plain";
 }) {
   if (!article.category) return null;
+  if (variant === "plain") {
+    return (
+      <Link
+        href={`/kategori/${article.category.slug}`}
+        className="inline-flex min-h-tap items-center text-label-md font-semibold uppercase tracking-[0.14em] text-accent transition-colors hover:text-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      >
+        {article.category.name}
+      </Link>
+    );
+  }
   return (
     <Link
       href={`/kategori/${article.category.slug}`}
@@ -132,7 +144,8 @@ function ClassicLayout({ article }: { article: Article }) {
     <div className="container-page pb-4 pt-6 sm:pt-10">
       <header className="mx-auto max-w-3xl text-center">
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
-          <CategoryBadge article={article} />
+          <CategoryBadge article={article} variant="plain" />
+          <span aria-hidden="true" className="h-4 w-px bg-line" />
           <ArticleMeta article={article} />
         </div>
         <h1 className="mt-6 text-balance font-serif text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-display-md lg:text-display-lg">
@@ -142,13 +155,13 @@ function ClassicLayout({ article }: { article: Article }) {
 
       {article.cover_image && (
         <figure className="mx-auto mt-10 max-w-4xl">
-          <div className="aspect-[4/3] overflow-hidden rounded-card border border-line bg-surface-container">
+          <div className="aspect-[16/9] overflow-hidden rounded-card border border-line bg-surface-container">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={imageUrl(article.cover_image, 1600, 1200)}
+              src={imageUrl(article.cover_image, 1600, 900)}
               alt={article.title}
               width={1600}
-              height={1200}
+              height={900}
               loading="eager"
               fetchPriority="high"
               decoding="async"
@@ -158,7 +171,7 @@ function ClassicLayout({ article }: { article: Article }) {
         </figure>
       )}
 
-      <div className="mx-auto mt-12 max-w-[720px]">
+      <div className="mx-auto mt-12 max-w-[680px]">
         <ArticleContent article={article} />
         <GalleryGrid items={article.gallery} />
       </div>
@@ -188,7 +201,10 @@ function HeroLayout({ article }: { article: Article }) {
         )}
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-10 pt-24 sm:px-6 sm:pb-16 lg:px-8">
           <div className="max-w-3xl">
-            <CategoryBadge article={article} onDark />
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <CategoryBadge article={article} onDark />
+              <ArticleMeta article={article} onDark />
+            </div>
             <h1 className="mt-5 text-balance font-serif text-4xl font-bold leading-[1.08] tracking-tight text-background sm:text-display-md lg:text-display-lg">
               {article.title}
             </h1>
@@ -197,14 +213,11 @@ function HeroLayout({ article }: { article: Article }) {
                 {article.excerpt}
               </p>
             )}
-            <div className="mt-5">
-              <ArticleMeta article={article} onDark />
-            </div>
           </div>
         </div>
       </header>
 
-      <div className="mx-auto mt-12 w-full max-w-[720px] px-4 sm:px-6">
+      <div className="mx-auto mt-12 w-full max-w-[680px] px-4 sm:px-6">
         <ArticleContent article={article} />
         <GalleryGrid items={article.gallery} />
       </div>
@@ -218,7 +231,7 @@ function MagazineLayout({ article }: { article: Article }) {
       <header className="grid items-center gap-8 border-b border-line pb-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-6">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <CategoryBadge article={article} />
+            <CategoryBadge article={article} variant="plain" />
             <ArticleMeta article={article} />
           </div>
           <h1 className="mt-6 text-balance font-serif text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-display-md lg:text-display-lg">
@@ -250,7 +263,7 @@ function MagazineLayout({ article }: { article: Article }) {
         )}
       </header>
 
-      <div className="mx-auto mt-12 max-w-[720px]">
+      <div className="mx-auto mt-12 max-w-[680px]">
         <ArticleContent article={article} className="article-dropcap" />
         <GalleryStrip items={article.gallery} />
       </div>
