@@ -9,12 +9,14 @@ export function ArticleCard({
   featured = false,
   variant = "default",
   compactMeta = false,
+  priority = false,
   className,
 }: {
   article: Article;
   featured?: boolean;
   variant?: "default" | "bare";
   compactMeta?: boolean;
+  priority?: boolean;
   className?: string;
 }) {
   const published = article.published_at || article.created_at;
@@ -45,7 +47,8 @@ export function ArticleCard({
             alt={article.title}
             width={1000}
             height={750}
-            loading="lazy"
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
             decoding="async"
             className="h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none"
           />

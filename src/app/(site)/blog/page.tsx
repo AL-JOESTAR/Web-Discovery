@@ -49,13 +49,26 @@ export default async function BlogPage({
 
   const { articles, totalPages } = result;
   const active = categories.find((c) => c.slug === kategoriSlug);
+  const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
+  const around =
+    totalPages <= 7
+      ? pageNumbers
+      : pageNumbers.filter(
+          (p) => p === 1 || p === totalPages || Math.abs(p - page) <= 1
+        );
+  const pageItems = around.reduce<(number | "ellipsis")[]>((acc, p, i) => {
+    if (i > 0 && p - around[i - 1] > 1) acc.push("ellipsis");
+    acc.push(p);
+    return acc;
+  }, []);
 
   return (
     <div className="pb-16 sm:pb-24">
       <section className="container-wide border-b border-line pb-8 pt-10 sm:pb-10 sm:pt-14">
         <PageHero
           align="left"
-          eyebrow="Blog"
+          size="display"
+          eyebrow="Jurnal Editorial"
           title="Semua Artikel"
           description={
             active
@@ -79,7 +92,7 @@ export default async function BlogPage({
                 : "border-line bg-surface-container text-foreground hover:border-foreground"
             )}
           >
-            Semua
+            Semua Artikel
           </Link>
           {categories.map((category) => (
             <Link
@@ -89,7 +102,7 @@ export default async function BlogPage({
                 chipBase,
                 category.slug === kategoriSlug
                   ? "border-foreground bg-foreground text-background"
-                  : "border-line bg-surface-container text-foreground hover:border-foreground"
+                  : "border-line bg-transparent text-foreground hover:border-foreground hover:bg-surface-container-low"
               )}
             >
               {category.name}
@@ -106,35 +119,71 @@ export default async function BlogPage({
             </p>
           </div>
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-            {articles.map((article) => (
-              <ArticleCard key={article.id} article={article} />
-            ))}
+          <div className="space-y-6">
+            <ArticleCard article={articles[0]} featured compactMeta priority />
+            <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+              {articles.slice(1).map((article) => (
+                <ArticleCard key={article.id} article={article} compactMeta />
+              ))}
+            </div>
           </div>
         )}
 
         {totalPages > 1 && (
           <nav
             aria-label="Navigasi halaman artikel"
-            className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-line pt-8 sm:flex-row"
+            className="mt-12 border-t border-line pt-8"
           >
-            <Link
-              href={buildHref({ page: page - 1, kategori: kategoriSlug })}
-              className={cn("btn-ghost", page <= 1 && "pointer-events-none opacity-40")}
-              aria-disabled={page <= 1}
-            >
-              &larr; Sebelumnya
-            </Link>
-            <span className="text-label-md text-muted">
-              Halaman {page} dari {totalPages}
-            </span>
-            <Link
-              href={buildHref({ page: page + 1, kategori: kategoriSlug })}
-              className={cn("btn-ghost", page >= totalPages && "pointer-events-none opacity-40")}
-              aria-disabled={page >= totalPages}
-            >
-              Selanjutnya &rarr;
-            </Link>
+            <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
+              <Link
+                href={buildHref({ page: page - 1, kategori: kategoriSlug })}
+                className={cn(
+                  "btn-ghost hidden px-4 sm:inline-flex",
+                  page <= 1 && "pointer-events-none opacity-40"
+                )}
+                aria-disabled={page <= 1}
+              >
+                &larr; Sebelumnya
+              </Link>
+              <div className="flex flex-wrap items-center justify-center gap-1.5">
+                {pageItems.map((item, index) =>
+                  item === "ellipsis" ? (
+                    <span
+                      key={`ellipsis-${index}`}
+                      aria-hidden="true"
+                      className="px-1 text-label-md text-muted"
+                    >
+                      &hellip;
+                    </span>
+                  ) : (
+                    <Link
+                      key={item}
+                      href={buildHref({ page: item, kategori: kategoriSlug })}
+                      aria-current={item === page ? "page" : undefined}
+                      aria-label={`Halaman ${item}`}
+                      className={cn(
+                        "inline-flex min-h-tap min-w-tap items-center justify-center rounded-control border px-3 text-label-lg font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                        item === page
+                          ? "border-foreground bg-foreground text-background"
+                          : "border-line text-foreground hover:border-foreground hover:bg-surface-container-low"
+                      )}
+                    >
+                      {item}
+                    </Link>
+                  )
+                )}
+              </div>
+              <Link
+                href={buildHref({ page: page + 1, kategori: kategoriSlug })}
+                className={cn(
+                  "btn-ghost hidden px-4 sm:inline-flex",
+                  page >= totalPages && "pointer-events-none opacity-40"
+                )}
+                aria-disabled={page >= totalPages}
+              >
+                Berikutnya &rarr;
+              </Link>
+            </div>
           </nav>
         )}
       </section>
