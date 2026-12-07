@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getPageBySlug } from "@/lib/db";
 import { breadcrumbJsonLd, jsonLdItems, pageJsonLd } from "@/lib/seo";
 import { getSiteUrl, hasPublicEnv } from "@/lib/config";
+import { formatDate } from "@/lib/utils";
 
 export async function generateStaticParams() {
   if (!hasPublicEnv) return [{ slug: "__placeholder__" }];
@@ -46,9 +47,9 @@ export default async function CustomPage({
 
   return (
     <div className="pb-16 sm:pb-24">
-      <article className="container-page max-w-3xl pt-10 sm:pt-14">
+      <article className="container-page max-w-[42rem] pt-10 sm:pt-14">
         <nav aria-label="Breadcrumb">
-          <ol className="mb-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-label-md text-muted">
+          <ol className="mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-label-md text-muted">
             <li>
               <Link
                 href="/"
@@ -67,16 +68,33 @@ export default async function CustomPage({
           </ol>
         </nav>
 
-        <header className="border-b border-line pb-8">
-          <h1 className="text-balance font-serif text-3xl font-bold tracking-tight text-foreground sm:text-display-md">
+        <header className="border-b border-line pb-6">
+          <h1 className="text-balance font-serif text-4xl font-bold tracking-tight text-foreground sm:text-display-md">
             {page.title}
           </h1>
+          <p className="mt-3 text-label-md text-muted">
+            Terakhir diperbarui: {formatDate(page.updated_at)}
+          </p>
         </header>
 
         <div
           className="tiptap-content mt-8 max-w-none"
           dangerouslySetInnerHTML={{ __html: page.content_html || "" }}
         />
+
+        <aside className="mt-14 flex flex-col gap-5 rounded-panel border border-line bg-surface-container-low p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div>
+            <p className="font-serif text-headline-sm text-foreground">
+              Siap melihat kurasi pilihan redaksi?
+            </p>
+            <p className="mt-1 text-body-sm text-muted">
+              Jelajahi potongan unik sehari-hari di katalog terkurasi kami.
+            </p>
+          </div>
+          <Link href="/katalog" className="btn-primary shrink-0">
+            Buka Katalog
+          </Link>
+        </aside>
       </article>
 
       {jsonLdItems([
