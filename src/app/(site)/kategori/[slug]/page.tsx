@@ -60,7 +60,7 @@ export default async function KategoriDetailPage({
 
   return (
     <div className="pb-16 sm:pb-24">
-      <section className="container-wide border-b border-line pb-8 pt-6 sm:pb-10 sm:pt-8">
+      <section className="container-wide relative border-b border-line pb-8 pt-6 sm:pb-10 sm:pt-8">
         <nav aria-label="Breadcrumb">
           <ol className="mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-label-md text-muted">
             <li>
@@ -92,9 +92,17 @@ export default async function KategoriDetailPage({
 
         <PageHero
           align="left"
+          size="display"
+          eyebrow={`${articles.length} Artikel Terkurasi`}
           title={category.name}
           description={category.description || undefined}
         />
+        <Link
+          href="/kategori"
+          className="mt-5 inline-flex min-h-tap items-center self-start text-label-lg font-semibold text-foreground underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:absolute lg:bottom-10 lg:right-12 lg:mt-0"
+        >
+          Semua Kategori
+        </Link>
       </section>
 
       <section className="container-wide py-10 sm:py-14">
@@ -107,7 +115,7 @@ export default async function KategoriDetailPage({
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {articles.map((article) => (
-              <ArticleCard key={article.id} article={article} />
+              <ArticleCard key={article.id} article={article} compactMeta />
             ))}
           </div>
         )}
