@@ -10,11 +10,13 @@ export function RatingInline({
   rating,
   reviewCount,
   size = 14,
+  compact = false,
   className,
 }: {
   rating: number;
   reviewCount?: number | null;
   size?: number;
+  compact?: boolean;
   className?: string;
 }) {
   const value = Number.isFinite(rating)
@@ -43,7 +45,13 @@ export function RatingInline({
       </span>
       {reviews && (
         <span className="text-xs text-muted" aria-hidden="true">
-          <span className="text-muted/60">&middot;</span> {reviews} ulasan
+          {compact ? (
+            <>({reviews})</>
+          ) : (
+            <>
+              <span className="text-muted/60">&middot;</span> {reviews} ulasan
+            </>
+          )}
         </span>
       )}
     </span>

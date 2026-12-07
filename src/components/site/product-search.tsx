@@ -1,7 +1,7 @@
 "use client";
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ProductCard } from "@/components/site/product-card";
+import { SectionHeading } from "@/components/site/section-heading";
 import {
   BUDGET_OPTIONS,
   SORT_OPTIONS,
@@ -18,8 +18,10 @@ export const PAGE_SIZE = 8;
 
 export function ProductSearch({
   products,
+  preview = false,
 }: {
   products: AffiliateLink[];
+  preview?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const [kategori, setKategori] = useState("");
@@ -61,20 +63,17 @@ export function ProductSearch({
   }, [safePage]);
 
   return (
-    <section id="cari-produk" className="scroll-mt-24 border-b border-line">
+    <section id="cari-produk" className="scroll-mt-24">
       <div className="container-wide py-14 sm:py-20">
-        <div className="max-w-2xl">
-          <p className="text-label-sm uppercase tracking-[0.2em] text-accent">
-            Cari Produk
-          </p>
-          <h2 className="mt-2 font-serif text-headline-lg-mobile text-foreground text-balance md:text-headline-lg">
-            Rekomendasi Produk
-          </h2>
-          <p className="mt-3 text-body-md text-muted">
-            Temukan produk fashion pilihan dari tautan afiliasi kami.
-          </p>
-        </div>
+        <SectionHeading
+          eyebrow="Katalog Afiliasi"
+          title="Rekomendasi Produk"
+          description="Temukan produk fashion pilihan dari tautan afiliasi kami."
+          actionHref="/katalog"
+          actionLabel="Lihat semua"
+        />
 
+        {!preview && (
         <div
           className="mt-8 grid scroll-mt-24 gap-3 md:grid-cols-12"
           ref={topRef}
@@ -174,6 +173,7 @@ export function ProductSearch({
             </select>
           </div>
         </div>
+        )}
 
         {filtered.length === 0 ? (
           <div className="mx-auto mt-10 max-w-md rounded-card border border-dashed border-line bg-surface p-10 text-center">
@@ -186,16 +186,41 @@ export function ProductSearch({
           </div>
         ) : (
           <>
-            <p className="mt-8 text-label-md text-muted" aria-live="polite">
+            <p
+              className={
+                preview
+                  ? "sr-only"
+                  : "mt-8 text-label-md text-muted"
+              }
+              aria-live="polite"
+            >
               Menampilkan {visible.length} dari {filtered.length} produk
             </p>
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-6">
-              {visible.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
+            {preview ? (
+              <div
+                role="region"
+                aria-label="Produk rekomendasi"
+                tabIndex={0}
+                className="mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background [-ms-overflow-style:none] [scrollbar-width:none] sm:gap-4 lg:gap-6 [&::-webkit-scrollbar]:hidden"
+              >
+                {visible.map((product) => (
+                  <div
+                    key={product.id}
+                    className="w-[72%] shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-4.5rem)/4)]"
+                  >
+                    <ProductCard product={product} compact />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-6">
+                {visible.map((product) => (
+                  <ProductCard key={product.id} product={product} compact />
+                ))}
+              </div>
+            )}
 
-            {totalPages > 1 && (
+            {!preview && totalPages > 1 && (
               <nav className="mt-12 flex flex-wrap items-center justify-center gap-3">
                 <button
                   type="button"
@@ -221,11 +246,6 @@ export function ProductSearch({
               </nav>
             )}
 
-            <div className="mt-8 text-center">
-              <Link href="/katalog" className="btn-primary">
-                Muat Semua Produk
-              </Link>
-            </div>
           </>
         )}
       </div>

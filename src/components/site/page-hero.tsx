@@ -5,11 +5,13 @@ export function PageHero({
   title,
   description,
   align = "center",
+  size = "default",
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
   align?: "center" | "left";
+  size?: "default" | "display";
 }) {
   return (
     <header className={cn("max-w-2xl", align === "center" && "mx-auto text-center")}>
@@ -18,7 +20,12 @@ export function PageHero({
           {eyebrow}
         </p>
       )}
-      <h1 className="mt-3 text-balance font-serif text-3xl font-bold tracking-tight text-foreground sm:text-display-md">
+      <h1
+        className={cn(
+          "mt-3 text-balance font-serif text-4xl font-bold tracking-tight text-foreground sm:text-display-md",
+          size === "display" && "lg:text-display-lg"
+        )}
+      >
         {title}
       </h1>
       {description && (

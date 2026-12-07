@@ -7,10 +7,27 @@ export function MarketplaceBadge({
   className,
 }: {
   label: Marketplace;
-  variant?: "overlay" | "chip";
+  variant?: "overlay" | "chip" | "plain";
   className?: string;
 }) {
   const style = MARKETPLACE_STYLES[label];
+
+  if (variant === "plain") {
+    return (
+      <span
+        className={cn(
+          "inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground",
+          className
+        )}
+      >
+        <span
+          aria-hidden="true"
+          className={cn("h-1.5 w-1.5 rounded-full", style.bg)}
+        />
+        {label}
+      </span>
+    );
+  }
 
   if (variant === "chip") {
     return (
