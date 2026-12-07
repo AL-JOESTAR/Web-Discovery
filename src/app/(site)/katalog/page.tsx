@@ -3,6 +3,7 @@ import { getAffiliateProducts, getLandingContent, getSiteSettings } from "@/lib/
 import { getSiteUrl } from "@/lib/config";
 import { breadcrumbJsonLd, itemListJsonLd, jsonLdItems, pageJsonLd, productJsonLd } from "@/lib/seo";
 import { ShopProducts } from "@/components/site/shop-products";
+import { PageHero } from "@/components/site/page-hero";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [settings, landing] = await Promise.all([
@@ -34,10 +35,16 @@ export default async function KatalogPage() {
     <>
       <div className="pb-16 sm:pb-24">
         <section className="container-wide border-b border-line pb-8 pt-10 sm:pb-10 sm:pt-14">
-          <span aria-hidden="true" className="mb-4 block h-0.5 w-10 bg-accent" />
-          <h1 className="max-w-2xl text-balance font-serif text-3xl font-bold tracking-tight text-foreground sm:text-display-md">
-            {shop?.title ?? "Semua Produk"}
-          </h1>
+          <PageHero
+            align="left"
+            eyebrow="Kurasi Afiliasi"
+            title={shop?.title ?? "Semua Produk"}
+            description={
+              shop?.description ??
+              site?.description ??
+              "Temukan produk fashion pilihan dari tautan afiliasi kami."
+            }
+          />
         </section>
 
         <section className="container-wide py-8 sm:py-10">
