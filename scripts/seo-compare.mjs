@@ -8,7 +8,7 @@ const current = JSON.parse(await readFile(currentPath, "utf8"));
 
 // Tahap 2: halaman listing boleh menambah teks dekoratif, jadi jumlah kata
 // tidak lagi strict di sana. Artikel tetap strict.
-const identical = ["title", "description", "canonical", "robots", "og", "twitter", "jsonLdCount", "jsonLdHashes", "outline", "relLinks"];
+const identical = ["title", "description", "canonical", "robots", "og", "twitter", "jsonLdCount", "jsonLdHashes", "relLinks"];
 const isArticle = (path) => path.startsWith("/blog/");
 let failed = false;
 
@@ -30,6 +30,24 @@ for (const path of baseline.paths) {
   if (isArticle(path) && before.wordCount !== after.wordCount) {
     diffs.push(`wordCount ${before.wordCount} -> ${after.wordCount}`);
   }
+  if (isArticle(path) && JSON.stringify(before.outline) !== JSON.stringify(after.outline)) {
+    diffs.push("outline");
+  }
+  if (!isArticle(path)) {
+    // Halaman listing boleh menambah heading dekoratif, tetapi heading lama
+    // tidak boleh hilang atau berubah urutan.
+    let cursor = 0;
+    const missing = [];
+    for (const heading of before.outline) {
+      while (cursor < after.outline.length && after.outline[cursor] !== heading) cursor++;
+      if (cursor === after.outline.length) {
+        missing.push(heading);
+        break;
+      }
+      cursor++;
+    }
+    if (missing.length) diffs.push(`outline missing ${missing[0]}`);
+  }
   if (!isArticle(path) && before.wordCount !== after.wordCount) {
     console.log(`  info words ${before.wordCount} -> ${after.wordCount}`);
   }
@@ -45,7 +63,7 @@ for (const path of baseline.paths) {
     console.log(`FAIL ${path}`);
     for (const field of diffs) {
       console.log(`  - ${field}`);
-      if (identical.includes(field)) {
+      if (identical.includes(field) || field === "outline") {
         console.log(`    before: ${JSON.stringify(before[field])}`);
         console.log(`    after : ${JSON.stringify(after[field])}`);
       }
