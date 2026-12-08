@@ -19,17 +19,17 @@ export function ProductCard({
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-colors hover:border-foreground">
-      <div className="relative aspect-[4/5] w-full overflow-hidden border-b border-line bg-surface-container p-3">
+      <div className="relative aspect-square w-full overflow-hidden border-b border-line bg-surface">
         {product.gambar ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={imageUrl(product.gambar, 600, 750)}
+            src={imageUrl(product.gambar, 600)}
             alt={product.nama}
             width={600}
-            height={750}
+            height={600}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-contain transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none"
+            className="h-full w-full object-cover object-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">
