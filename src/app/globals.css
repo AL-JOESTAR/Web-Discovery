@@ -203,6 +203,21 @@
   .card {
     @apply overflow-hidden rounded-card border border-line bg-surface transition-colors duration-200 ease-out hover:border-foreground;
   }
+
+  /* Fallback editorial untuk artikel tanpa cover. Label memakai pseudo-element
+     agar nama kategori tetap tampil tanpa menambah kata di <main> artikel. */
+  .article-fallback {
+    background-color: var(--surface-container);
+    background-image: repeating-linear-gradient(
+      135deg,
+      transparent 0 22px,
+      color-mix(in srgb, var(--line) 65%, transparent) 22px 23px
+    );
+  }
+
+  .article-fallback-label::before {
+    content: attr(data-label);
+  }
 }
 
 .tiptap-content h1 {

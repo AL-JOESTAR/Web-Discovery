@@ -63,8 +63,14 @@ export function ProductSearch({
   }, [safePage]);
 
   return (
-    <section id="cari-produk" className="scroll-mt-24">
-      <div className="container-wide py-14 sm:py-20">
+    <section id="cari-produk" className="scroll-mt-24 border-t border-line">
+      <div
+        className={
+          preview
+            ? "container-wide pt-16 pb-8 lg:pt-24 lg:pb-10"
+            : "container-wide py-16 lg:py-24"
+        }
+      >
         <SectionHeading
           eyebrow="Katalog Afiliasi"
           title="Rekomendasi Produk"
@@ -73,12 +79,17 @@ export function ProductSearch({
           actionLabel="Lihat semua"
         />
 
-        {!preview && (
         <div
           className="mt-8 grid scroll-mt-24 gap-3 md:grid-cols-12"
           ref={topRef}
         >
-          <div className="relative min-w-0 self-start md:col-span-5 xl:col-span-4">
+          <div
+            className={
+              preview
+                ? "relative min-w-0 self-start md:col-span-6"
+                : "relative min-w-0 self-start md:col-span-4"
+            }
+          >
             <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -108,23 +119,13 @@ export function ProductSearch({
               className="input min-h-tap w-full pl-11"
             />
           </div>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:col-span-7 md:gap-3 xl:col-span-8 xl:grid-cols-4">
-            <select
-              className="select min-h-tap px-3"
-              value={kategori}
-              onChange={(e) => {
-                setKategori(e.target.value);
-                setPage(1);
-              }}
-              aria-label="Filter kategori"
-            >
-              <option value="">Semua kategori</option>
-              {kategoriOptions.map((k) => (
-                <option key={k} value={k}>
-                  {k}
-                </option>
-              ))}
-            </select>
+          <div
+            className={
+              preview
+                ? "grid grid-cols-1 gap-2 sm:grid-cols-2 md:col-span-6 md:gap-3"
+                : "grid grid-cols-1 gap-2 sm:grid-cols-2 md:col-span-8 md:gap-3 xl:grid-cols-4"
+            }
+          >
             <select
               className="select min-h-tap px-3"
               value={marketplace}
@@ -134,7 +135,7 @@ export function ProductSearch({
               }}
               aria-label="Filter marketplace"
             >
-              <option value="">Semua marketplace</option>
+              <option value="">Semua Marketplace</option>
               {marketplaceOptions.map((m) => (
                 <option key={m} value={m}>
                   {m === NO_MARKETPLACE ? "Tanpa marketplace" : m}
@@ -143,37 +144,56 @@ export function ProductSearch({
             </select>
             <select
               className="select min-h-tap px-3"
-              value={budget}
+              value={kategori}
               onChange={(e) => {
-                setBudget(e.target.value as BudgetKey);
+                setKategori(e.target.value);
                 setPage(1);
               }}
-              aria-label="Filter budget"
+              aria-label="Filter kategori"
             >
-              {BUDGET_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value}>
-                  {o.label}
+              <option value="">Semua Kategori</option>
+              {kategoriOptions.map((k) => (
+                <option key={k} value={k}>
+                  {k}
                 </option>
               ))}
             </select>
-            <select
-              className="select min-h-tap px-3"
-              value={sort}
-              onChange={(e) => {
-                setSort(e.target.value as SortKey);
-                setPage(1);
-              }}
-              aria-label="Urutkan"
-            >
-              {SORT_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value}>
-                  {o.label}
-                </option>
-              ))}
-            </select>
+            {!preview && (
+              <>
+                <select
+                  className="select min-h-tap px-3"
+                  value={budget}
+                  onChange={(e) => {
+                    setBudget(e.target.value as BudgetKey);
+                    setPage(1);
+                  }}
+                  aria-label="Filter budget"
+                >
+                  {BUDGET_OPTIONS.map((o) => (
+                    <option key={o.value} value={o.value}>
+                      {o.label}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  className="select min-h-tap px-3"
+                  value={sort}
+                  onChange={(e) => {
+                    setSort(e.target.value as SortKey);
+                    setPage(1);
+                  }}
+                  aria-label="Urutkan"
+                >
+                  {SORT_OPTIONS.map((o) => (
+                    <option key={o.value} value={o.value}>
+                      {o.label}
+                    </option>
+                  ))}
+                </select>
+              </>
+            )}
           </div>
         </div>
-        )}
 
         {filtered.length === 0 ? (
           <div className="mx-auto mt-10 max-w-md rounded-card border border-dashed border-line bg-surface p-10 text-center">
@@ -181,7 +201,7 @@ export function ProductSearch({
               Tidak ada produk yang cocok.
             </p>
             <p className="mt-1 text-body-sm text-muted">
-              Coba ubah kata kunci, kategori, atau budget.
+              Coba ubah kata kunci, kategori, atau marketplace.
             </p>
           </div>
         ) : (

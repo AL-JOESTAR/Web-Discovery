@@ -61,45 +61,47 @@ export default async function HomePage() {
 
       <section
         id="artikel-terkini"
-        className="container-wide scroll-mt-24 py-14 sm:py-20"
+        className="scroll-mt-24 border-t border-line"
       >
-        <SectionHeading
-          eyebrow="Jurnal & Artikel"
-          title="Artikel Terkini"
-          description="Inspirasi fashion terbaru untuk harimu."
-          actionHref="/blog"
-          actionLabel="Lihat semua"
-        />
-        {articles.length === 0 ? (
-          <div className="mt-10 rounded-card border border-dashed border-line bg-surface p-12 text-center">
-            <p className="font-serif text-lg text-muted">
-              Belum ada artikel yang dipublikasikan.
-            </p>
-            <p className="mt-1 text-body-sm text-muted">
-              Artikel baru akan muncul di sini setelah publish dari dashboard.
-            </p>
-          </div>
-        ) : (
-          <div className="mt-10 flex flex-col gap-10">
-            <ArticleCard article={articles[0]} featured compactMeta />
-            <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
-              {articles.slice(1).map((article) => (
-                <ArticleCard
-                  key={article.id}
-                  article={article}
-                  variant="bare"
-                  compactMeta
-                />
-              ))}
+        <div className="container-wide py-16 lg:py-24">
+          <SectionHeading
+            eyebrow="Jurnal & Artikel"
+            title="Artikel Terkini"
+            description="Inspirasi fashion terbaru untuk harimu."
+            actionHref="/blog"
+            actionLabel="Lihat semua"
+          />
+          {articles.length === 0 ? (
+            <div className="mt-10 rounded-card border border-dashed border-line bg-surface p-12 text-center">
+              <p className="font-serif text-lg text-muted">
+                Belum ada artikel yang dipublikasikan.
+              </p>
+              <p className="mt-1 text-body-sm text-muted">
+                Artikel baru akan muncul di sini setelah publish dari dashboard.
+              </p>
             </div>
-          </div>
-        )}
+          ) : (
+            <div className="mt-10 flex flex-col gap-10">
+              <ArticleCard article={articles[0]} featured compactMeta />
+              <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
+                {articles.slice(1).map((article) => (
+                  <ArticleCard
+                    key={article.id}
+                    article={article}
+                    variant="bare"
+                    compactMeta
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
       </section>
 
       {landing.about.title && (
-        <section>
-          <div className="container-wide grid items-stretch gap-6 py-14 sm:gap-8 sm:py-20 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-6">
+        <section className="border-t border-line">
+          <div className="container-wide grid items-stretch gap-6 py-16 sm:gap-8 lg:grid-cols-12 lg:gap-10 lg:py-24">
+            <div className="lg:col-span-5">
               {landing.about.image ? (
                 <div className="aspect-[4/3] h-full w-full overflow-hidden rounded-panel border border-line bg-surface-container">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -114,12 +116,25 @@ export default async function HomePage() {
                   />
                 </div>
               ) : (
-                <div className="flex aspect-[4/3] h-full w-full items-center justify-center rounded-panel border border-line bg-accent-container font-serif text-4xl text-on-accent-container">
-                  {name}
+                <div className="relative flex aspect-[4/3] h-full w-full flex-col items-center justify-center overflow-hidden rounded-panel border border-line bg-accent-container p-8 text-center text-on-accent-container sm:p-10">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-8 top-8 border-t border-on-accent-container/25"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-8 bottom-8 border-t border-on-accent-container/25"
+                  />
+                  <p className="font-serif text-4xl leading-tight sm:text-5xl">
+                    {name}
+                  </p>
+                  <p className="mt-3 text-label-sm uppercase tracking-[0.2em]">
+                    Fitzura Journal
+                  </p>
                 </div>
               )}
             </div>
-            <div className="flex flex-col justify-center rounded-panel bg-surface-container-low p-6 sm:p-10 lg:col-span-6 lg:p-12">
+            <div className="flex flex-col justify-center rounded-panel bg-surface-container-low p-6 sm:p-10 lg:col-span-7 lg:p-12">
               <p className="text-label-sm uppercase tracking-[0.2em] text-accent">
                 Tentang
               </p>
@@ -142,38 +157,40 @@ export default async function HomePage() {
       )}
 
       {landing.features.items.length > 0 && (
-        <section className="container-wide py-14 sm:py-20">
-          <SectionHeading
-            eyebrow="Pendekatan Kami"
-            title={landing.features.title}
-            description={landing.features.subtitle}
-          />
-          <div className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-6 lg:gap-10">
-            {landing.features.items.map((feature, index) => {
-              const Icon = [Shirt, SearchCheck, Tag][index % 3];
-              return (
-                <div key={feature.title} className="border-t border-line pt-6">
-                  <Icon
-                    size={22}
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                    className="text-accent"
-                  />
-                  <p className="mt-5 font-serif text-headline-sm text-foreground">
-                    {feature.title}
-                  </p>
-                  <p className="mt-2 text-body-sm text-muted">
-                    {feature.description}
-                  </p>
-                </div>
-              );
-            })}
+        <section className="border-t border-line">
+          <div className="container-wide py-16 lg:py-24">
+            <SectionHeading
+              eyebrow="Pendekatan Kami"
+              title={landing.features.title}
+              description={landing.features.subtitle}
+            />
+            <div className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-6 lg:gap-10">
+              {landing.features.items.map((feature, index) => {
+                const Icon = [Shirt, SearchCheck, Tag][index % 3];
+                return (
+                  <div key={feature.title} className="border-t border-line pt-6">
+                    <Icon
+                      size={22}
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                      className="text-accent"
+                    />
+                    <p className="mt-5 font-serif text-headline-sm text-foreground">
+                      {feature.title}
+                    </p>
+                    <p className="mt-2 text-body-sm text-muted">
+                      {feature.description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </section>
       )}
 
       {landing.newsletter.title && (
-        <section className="bg-section-dark px-4 py-14 text-background sm:py-20">
+        <section className="bg-section-dark px-4 py-16 text-background lg:py-24">
           <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2 lg:gap-16">
             <div>
               <p className="text-label-sm uppercase tracking-[0.2em] text-inverse-muted">

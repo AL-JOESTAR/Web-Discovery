@@ -37,8 +37,9 @@ export function ArticleCard({
       {article.cover_image ? (
         <div
           className={cn(
-            "aspect-[4/3] w-full overflow-hidden bg-surface-container",
-            featured && "md:col-span-7 md:aspect-auto md:min-h-[320px]"
+            "aspect-[4/3] w-full overflow-hidden border-b border-line bg-surface-container",
+            featured &&
+              "md:col-span-7 md:aspect-auto md:min-h-[320px] md:border-b-0 md:border-r"
           )}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -56,13 +57,21 @@ export function ArticleCard({
       ) : (
         <div
           className={cn(
-            "flex aspect-[4/3] w-full items-center justify-center bg-surface-container",
-            featured && "md:col-span-7 md:aspect-auto md:min-h-[320px]"
+            "article-fallback relative flex aspect-[4/3] w-full items-end overflow-hidden border-b border-line p-6",
+            featured &&
+              "md:col-span-7 md:aspect-auto md:min-h-[320px] md:border-b-0 md:border-r"
           )}
         >
-          <span className="font-serif text-4xl font-semibold text-muted">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-3 top-1 font-serif text-8xl leading-none text-foreground/[0.06]"
+          >
             {article.title.charAt(0).toUpperCase()}
           </span>
+          <span
+            data-label={article.category?.name ?? "Fitzura Journal"}
+            className="article-fallback-label relative text-label-sm uppercase tracking-[0.2em] text-muted"
+          />
         </div>
       )}
 

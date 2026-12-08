@@ -24,15 +24,15 @@ export function Hero({
 
   return (
     <section>
-      <div className="container-wide grid items-center gap-10 py-10 sm:py-14 lg:grid-cols-12 lg:gap-16 lg:py-16">
-        <div className="flex flex-col gap-5 lg:col-span-6">
+      <div className="container-wide grid items-start gap-8 py-8 sm:py-10 lg:grid-cols-12 lg:gap-12 lg:py-12">
+        <div className="flex flex-col gap-5 lg:col-span-7">
           <p className="text-label-sm uppercase tracking-[0.2em] text-accent">
             {name}
           </p>
-          <h1 className="font-serif text-display-lg-mobile text-foreground text-balance md:text-display-lg">
+          <h1 className="max-w-[15ch] font-serif text-display-lg-mobile text-foreground text-balance md:text-display-lg">
             {title}
           </h1>
-          <p className="max-w-prose text-body-md text-muted text-pretty sm:text-body-lg">
+          <p className="max-w-[34rem] text-body-md text-muted text-pretty sm:text-body-lg">
             {subtitle}
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -51,15 +51,15 @@ export function Hero({
           </div>
         </div>
 
-        <div className="lg:col-span-6">
-          <div className="aspect-[3/2] w-full overflow-hidden rounded-card border border-line bg-surface-container">
+        <div className="lg:col-span-5">
+          <div className="aspect-[4/5] w-full overflow-hidden rounded-panel border border-line bg-surface-container">
             {image ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src={imageUrl(image, 1200, 800)}
+                src={imageUrl(image, 1000, 1250)}
                 alt=""
-                width={1200}
-                height={800}
+                width={1000}
+                height={1250}
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
@@ -74,7 +74,7 @@ export function Hero({
         </div>
       </div>
 
-      <div className="container-wide flex justify-center pb-6 sm:pb-8">
+      <div className="container-wide flex justify-center pb-2 sm:pb-3">
         <a
           href="#artikel-terkini"
           aria-label="Gulir ke bawah ke artikel terkini"

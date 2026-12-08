@@ -18,13 +18,8 @@ export function ProductCard({
   const hasRating = rating != null && !Number.isNaN(rating) && rating > 0;
 
   return (
-    <a
-      href={product.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-colors hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-    >
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface-container">
+    <article className="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-colors hover:border-foreground">
+      <div className="relative aspect-[4/5] w-full overflow-hidden border-b border-line bg-surface-container p-3">
         {product.gambar ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -34,7 +29,7 @@ export function ProductCard({
             height={750}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none"
+            className="h-full w-full object-contain transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">
@@ -45,10 +40,10 @@ export function ProductCard({
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
         <div className="flex items-center justify-between gap-2">
           {marketplace ? (
-            <MarketplaceBadge label={marketplace} variant="plain" />
+            <MarketplaceBadge label={marketplace} variant="chip" />
           ) : (
             <span />
           )}
@@ -61,10 +56,10 @@ export function ProductCard({
             />
           )}
         </div>
-        <h3 className="mt-2.5 line-clamp-2 text-title-md font-semibold leading-snug text-foreground transition-colors group-hover:text-accent">
+        <h3 className="mt-3 line-clamp-2 text-title-md font-semibold leading-snug text-foreground transition-colors group-hover:text-accent">
           {product.nama}
         </h3>
-        <p className="mt-2 text-body-lg font-semibold tabular-nums text-foreground">
+        <p className="mt-2 text-body-lg font-bold tabular-nums text-foreground">
           {product.harga != null ? (
             formatPrice(product.harga)
           ) : (
@@ -73,8 +68,13 @@ export function ProductCard({
             </span>
           )}
         </p>
-        <span className="mt-auto pt-4">
-          <span className="btn-primary w-full px-3 py-2 text-label-md">
+        <div className="mt-auto pt-5">
+          <a
+            href={product.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary w-full px-3 py-2 text-label-md"
+          >
             Lihat di {marketplace ?? "Toko"}
             <ArrowUpRight
               size={14}
@@ -82,9 +82,9 @@ export function ProductCard({
               aria-hidden="true"
               className="ml-1.5"
             />
-          </span>
-        </span>
+          </a>
+        </div>
       </div>
-    </a>
+    </article>
   );
 }

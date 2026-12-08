@@ -26,7 +26,7 @@ export async function Navbar() {
               height={40}
               loading="eager"
               decoding="async"
-              className="h-auto max-h-9 w-auto max-w-[9rem] object-contain"
+              className="h-8 w-auto max-w-[9rem] shrink-0 object-contain"
             />
           ) : (
             <span className="font-serif text-headline-sm text-foreground transition-colors group-hover:text-accent">
