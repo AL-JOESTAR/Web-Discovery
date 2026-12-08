@@ -77,39 +77,41 @@ export function ArticleCard({
 
       <div
         className={cn(
-          "flex flex-1 flex-col",
-          featured
-            ? "md:col-span-5 md:justify-center md:bg-surface-container-low md:p-8 lg:p-10"
-            : bare
-              ? "px-1 pb-2 pt-4"
-              : "p-5"
+          "flex flex-1 flex-col p-5 md:p-6",
+          featured && "md:col-span-5 md:justify-center"
         )}
       >
         <div
           className={cn(
-            "flex flex-wrap items-center gap-x-2 gap-y-1 text-label-md",
-            compactMeta && "justify-between gap-x-4"
+            "flex flex-wrap items-center gap-x-2 gap-y-1 text-xs",
+            compactMeta && "gap-x-1.5"
           )}
         >
           {article.category && (
-            <span className="font-medium text-foreground">
+            <span className="font-medium uppercase tracking-wide text-accent">
               {article.category.name}
             </span>
           )}
-          {!compactMeta && <span aria-hidden="true">•</span>}
-          <span className="text-muted">{formatDate(published)}</span>
-          {!compactMeta && (
-            <>
-              <span aria-hidden="true">•</span>
-              <span>{readingTime(article.content_html)} mnt</span>
-            </>
+          {article.category && (
+            <span aria-hidden="true" className="text-muted">
+              •
+            </span>
           )}
+          <span className="text-muted">{formatDate(published)}</span>
+          <span aria-hidden="true" className="text-muted">
+            •
+          </span>
+          <span className="text-muted">
+            {readingTime(article.content_html)} mnt
+          </span>
         </div>
 
         <h3
           className={cn(
-            "mt-3 font-serif font-semibold text-foreground text-balance transition-colors group-hover:text-accent",
-            featured ? "text-headline-sm md:text-headline-md" : "text-headline-sm"
+            "mt-2 font-serif font-bold tracking-tight text-foreground transition-colors group-hover:text-accent group-focus-visible:text-accent",
+            featured
+              ? "text-2xl leading-[1.4] sm:text-3xl"
+              : "text-lg leading-[1.4]"
           )}
         >
           {article.title}
@@ -118,10 +120,8 @@ export function ArticleCard({
         {article.excerpt && (
           <p
             className={cn(
-              "mt-2 text-muted",
-              featured
-                ? "line-clamp-3 text-body-md"
-                : "line-clamp-2 flex-1 text-body-sm"
+              "mt-2 line-clamp-2 text-sm leading-relaxed text-muted",
+              !featured && "flex-1"
             )}
           >
             {article.excerpt}
