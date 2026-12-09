@@ -16,6 +16,7 @@ export const TAGS = {
   pages: "pages",
   settings: "site-settings",
   affiliate: "affiliate",
+  gsc: "gsc",
 } as const;
 
 export const DEFAULT_LANDING: LandingContent = {

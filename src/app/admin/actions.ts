@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag, updateTag } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { adminClient } from "@/lib/supabase/admin";
 import { TAGS, hasPexelsEnv } from "@/lib/config";
@@ -999,4 +999,13 @@ export async function downloadPexelsImage(
   } catch {
     return { ok: false, error: "Gagal mengunduh gambar." };
   }
+}
+
+// ─── Search Console ──────────────────────────────────────────────────────────
+
+export async function refreshGsc() {
+  await requireAdmin();
+  // updateTag meng-expire cache seketika supaya request berikutnya mengambil
+  // data baru (revalidateTag justru menyajikan data basi dulu).
+  updateTag(TAGS.gsc);
 }

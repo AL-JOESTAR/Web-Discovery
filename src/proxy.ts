@@ -3,6 +3,7 @@ import { type NextRequest, NextResponse } from "next/server";
 
 const PROTECTED = [
   "/admin/dashboard",
+  "/admin/gsc",
   "/admin/artikel",
   "/admin/kategori",
   "/admin/pages",
@@ -70,6 +71,7 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     "/admin/dashboard/:path*",
+    "/admin/gsc/:path*",
     "/admin/artikel/:path*",
     "/admin/kategori/:path*",
     "/admin/pages/:path*",
