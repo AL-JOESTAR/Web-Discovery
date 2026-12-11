@@ -1,10 +1,16 @@
 import Link from "next/link";
-import { getAllArticles } from "@/lib/admin-db";
+import { countTable, getAllArticles } from "@/lib/admin-db";
 import { formatDate } from "@/lib/utils";
 import { DeleteButton } from "@/components/admin/delete-button";
 
 export default async function AdminArticlesPage() {
-  const articles = await getAllArticles();
+  const [articles, categoryCount, pageCount] = await Promise.all([
+    getAllArticles(),
+    countTable("categories"),
+    countTable("pages"),
+  ]);
+  const published = articles.filter((a) => a.status === "published").length;
+  const drafts = articles.length - published;
 
   return (
     <div>
@@ -20,6 +26,13 @@ export default async function AdminArticlesPage() {
         <Link href="/admin/artikel/baru" className="btn-primary">
           + Tulis Artikel
         </Link>
+      </div>
+
+      <div className="mt-6 grid gap-4 sm:grid-cols-4">
+        <StatCard title="Artikel Terpublish" value={published} href="/admin/artikel" />
+        <StatCard title="Draft" value={drafts} href="/admin/artikel" accent />
+        <StatCard title="Kategori" value={categoryCount} href="/admin/kategori" />
+        <StatCard title="Halaman" value={pageCount} href="/admin/pages" />
       </div>
 
       {articles.length === 0 ? (
@@ -98,5 +111,35 @@ export default async function AdminArticlesPage() {
         </div>
       )}
     </div>
+  );
+}
+
+function StatCard({
+  title,
+  value,
+  href,
+  accent = false,
+}: {
+  title: string;
+  value: number;
+  href: string;
+  accent?: boolean;
+}) {
+  return (
+    <Link
+      href={href}
+      className={`card p-4 transition-shadow hover:shadow-md ${
+        accent ? "border-amber-200" : ""
+      }`}
+    >
+      <p className="text-xs font-medium text-stone-500">{title}</p>
+      <p
+        className={`mt-1 text-3xl font-bold ${
+          accent ? "text-amber-600" : "text-stone-900"
+        }`}
+      >
+        {value}
+      </p>
+    </Link>
   );
 }

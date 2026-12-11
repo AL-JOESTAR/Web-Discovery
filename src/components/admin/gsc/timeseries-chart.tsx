@@ -58,6 +58,10 @@ export function TimeseriesChart({ points }: { points: GscPoint[] }) {
               <stop offset="0%" stopColor="var(--accent)" stopOpacity={0.3} />
               <stop offset="100%" stopColor="var(--accent)" stopOpacity={0} />
             </linearGradient>
+            <linearGradient id="gscImpressions" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="var(--muted)" stopOpacity={0.22} />
+              <stop offset="100%" stopColor="var(--muted)" stopOpacity={0} />
+            </linearGradient>
           </defs>
           <CartesianGrid
             stroke="var(--line)"
@@ -73,6 +77,19 @@ export function TimeseriesChart({ points }: { points: GscPoint[] }) {
             tickLine={false}
           />
           <YAxis
+            yAxisId="left"
+            width={52}
+            allowDecimals={false}
+            tickFormatter={(v: number) => fmtInt(v)}
+            tick={{ fontSize: 11, fill: "var(--muted)" }}
+            axisLine={false}
+            tickLine={false}
+          />
+          {/* Sumbu kanan terpisah: impression 10–50× klik, digabung satu sumbu
+              membuat garis klik jadi datar dan tak terbaca. */}
+          <YAxis
+            yAxisId="right"
+            orientation="right"
             width={52}
             allowDecimals={false}
             tickFormatter={(v: number) => fmtInt(v)}
@@ -87,6 +104,18 @@ export function TimeseriesChart({ points }: { points: GscPoint[] }) {
             )}
           />
           <Area
+            yAxisId="right"
+            type="monotone"
+            dataKey="impressions"
+            name="Impression"
+            stroke="var(--muted)"
+            strokeWidth={1.5}
+            strokeDasharray="4 3"
+            fill="url(#gscImpressions)"
+            isAnimationActive={false}
+          />
+          <Area
+            yAxisId="left"
             type="monotone"
             dataKey="clicks"
             name="Klik"

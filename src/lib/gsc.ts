@@ -1,7 +1,6 @@
-import { createPrivateKey, sign } from "node:crypto";
-
 // Search Console API: https://searchconsole.googleapis.com/webmasters/v3
-// Auth hanya menerima OAuth 2.0; service account memakai alur JWT server-to-server.
+// Refresh token diambil sekali lewat scripts/gsc-auth.mjs, lalu server
+// menukarnya jadi access token sendiri — tidak ada login berkala.
 const SCOPE = "https://www.googleapis.com/auth/webmasters.readonly";
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const API_ROOT = "https://searchconsole.googleapis.com/webmasters/v3";
@@ -16,38 +15,25 @@ export class GscError extends Error {
   }
 }
 
-type ServiceAccountKey = {
-  client_email: string;
-  private_key: string;
-  private_key_id?: string;
+type OAuthConfig = {
+  clientId: string;
+  clientSecret: string;
+  refreshToken: string;
 };
 
-let cachedKey: ServiceAccountKey | null = null;
 let cachedToken: { value: string; expiresAt: number } | null = null;
 
-function getServiceKey(): ServiceAccountKey {
-  if (cachedKey) return cachedKey;
-  const raw = process.env.GSC_SERVICE_ACCOUNT_KEY;
-  if (!raw) {
-    throw new GscError("GSC_SERVICE_ACCOUNT_KEY belum diisi di .env.local.", 400);
-  }
-  let parsed: ServiceAccountKey;
-  try {
-    parsed = JSON.parse(Buffer.from(raw, "base64").toString("utf8")) as ServiceAccountKey;
-  } catch {
+function getOAuthConfig(): OAuthConfig {
+  const clientId = process.env.GSC_OAUTH_CLIENT_ID?.trim();
+  const clientSecret = process.env.GSC_OAUTH_CLIENT_SECRET?.trim();
+  const refreshToken = process.env.GSC_REFRESH_TOKEN?.trim();
+  if (!clientId || !clientSecret || !refreshToken) {
     throw new GscError(
-      "GSC_SERVICE_ACCOUNT_KEY tidak bisa di-decode. Isinya harus base64 dari file JSON service account.",
+      "GSC_OAUTH_CLIENT_ID / GSC_OAUTH_CLIENT_SECRET / GSC_REFRESH_TOKEN belum lengkap di .env.local.",
       400
     );
   }
-  if (!parsed.client_email || !parsed.private_key) {
-    throw new GscError(
-      "GSC_SERVICE_ACCOUNT_KEY tidak memuat client_email/private_key.",
-      400
-    );
-  }
-  cachedKey = parsed;
-  return cachedKey;
+  return { clientId, clientSecret, refreshToken };
 }
 
 async function getAccessToken(): Promise<string> {
@@ -56,28 +42,7 @@ async function getAccessToken(): Promise<string> {
   if (cachedToken && cachedToken.expiresAt - Date.now() > 60_000) {
     return cachedToken.value;
   }
-  const key = getServiceKey();
-  const now = Math.floor(Date.now() / 1000);
-  const b64url = (value: unknown) =>
-    Buffer.from(JSON.stringify(value)).toString("base64url");
-  const header = {
-    alg: "RS256",
-    typ: "JWT",
-    ...(key.private_key_id ? { kid: key.private_key_id } : {}),
-  };
-  const claims = {
-    iss: key.client_email,
-    scope: SCOPE,
-    aud: TOKEN_URL,
-    iat: now,
-    exp: now + 3600,
-  };
-  const input = `${b64url(header)}.${b64url(claims)}`;
-  const signature = sign(
-    "sha256",
-    Buffer.from(input),
-    createPrivateKey(key.private_key)
-  );
+  const { clientId, clientSecret, refreshToken } = getOAuthConfig();
 
   let res: Response;
   try {
@@ -85,8 +50,11 @@ async function getAccessToken(): Promise<string> {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({
-        grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-        assertion: `${input}.${signature.toString("base64url")}`,
+        grant_type: "refresh_token",
+        client_id: clientId,
+        client_secret: clientSecret,
+        refresh_token: refreshToken,
+        scope: SCOPE,
       }),
       cache: "no-store",
     });
@@ -96,7 +64,9 @@ async function getAccessToken(): Promise<string> {
   if (!res.ok) {
     const detail = await readErrorDetail(res);
     throw new GscError(
-      `Gagal mendapatkan token Google (${res.status})${detail ? `: ${detail}` : ""}.`,
+      `Gagal mendapatkan token Google (${res.status})${detail ? `: ${detail}` : ""}. ` +
+        "Kalau refresh_token dicabut atau kedaluwarsa, jalankan ulang " +
+        "scripts/gsc-auth.mjs lalu perbarui GSC_REFRESH_TOKEN.",
       res.status
     );
   }
@@ -113,8 +83,15 @@ async function getAccessToken(): Promise<string> {
 
 async function readErrorDetail(res: Response): Promise<string> {
   try {
-    const body = (await res.json()) as { error?: { message?: string } };
-    return body?.error?.message ?? "";
+    // API GSC memakai {error:{message}}; endpoint token memakai format RFC
+    // {error:"invalid_grant", error_description:"..."}.
+    const body = (await res.json()) as {
+      error?: string | { message?: string };
+      error_description?: string;
+    };
+    const err = body?.error;
+    if (typeof err === "string") return body?.error_description ?? err;
+    return err?.message ?? body?.error_description ?? "";
   } catch {
     return "";
   }
@@ -124,15 +101,15 @@ async function humanError(res: Response): Promise<string> {
   const detail = await readErrorDetail(res);
   if (res.status === 401 || res.status === 403) {
     return (
-      `Akses ditolak (${res.status}). Tambahkan email service account sebagai user ` +
-      "properti di Search Console → Settings → Users and property owners, " +
-      `permission Owner atau Full.${detail ? ` Detail: ${detail}` : ""}`
+      `Akses ditolak (${res.status}). Pastikan akun Google yang memberi token ` +
+      "adalah owner properti di Search Console, atau isi GSC_PROPERTY dengan " +
+      `ID properti yang benar.${detail ? ` Detail: ${detail}` : ""}`
     );
   }
   if (res.status === 404) {
     return (
-      "Properti Search Console tidak ditemukan atau tidak bisa diakses service " +
-      `account.${detail ? ` Detail: ${detail}` : ""}`
+      "Properti Search Console tidak ditemukan atau tidak bisa diakses. " +
+      `Periksa GSC_PROPERTY.${detail ? ` Detail: ${detail}` : ""}`
     );
   }
   if (res.status === 429) {

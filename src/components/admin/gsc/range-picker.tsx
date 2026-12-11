@@ -8,7 +8,7 @@ export function RangePicker({ active }: { active: GscRangeId }) {
       {GSC_RANGES.map((range) => (
         <Link
           key={range.id}
-          href={`/admin/gsc?range=${range.id}`}
+          href={`/admin/dashboard?range=${range.id}`}
           aria-current={active === range.id ? "true" : undefined}
           className={cn(
             "min-h-tap rounded-[6px] px-3 text-label-md font-semibold transition-colors",

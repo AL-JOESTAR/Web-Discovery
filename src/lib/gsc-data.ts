@@ -10,7 +10,11 @@ import {
 const PT = "America/Los_Angeles";
 const DAY_MS = 86_400_000;
 
-export const hasGscEnv = !!process.env.GSC_SERVICE_ACCOUNT_KEY;
+export const hasGscEnv = !!(
+  process.env.GSC_OAUTH_CLIENT_ID &&
+  process.env.GSC_OAUTH_CLIENT_SECRET &&
+  process.env.GSC_REFRESH_TOKEN
+);
 
 export const GSC_RANGES = [
   { id: "7d", days: 7, label: "7 hari" },
@@ -121,7 +125,8 @@ export async function resolveProperty(): Promise<GscResult<string | null>> {
 
   try {
     const explicit = process.env.GSC_PROPERTY?.trim();
-    if (explicit) return { ok: true, value: normalizeProperty(explicit) };
+    // Dipakai apa adanya: properti URL-prefix disimpan GSC dengan trailing slash.
+    if (explicit) return { ok: true, value: explicit };
 
     const sites = await listSites();
     if (sites.length === 0) return { ok: true, value: null };

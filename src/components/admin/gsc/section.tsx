@@ -10,19 +10,20 @@ import {
   resolveRange,
   type GscRangeId,
 } from "@/lib/gsc-data";
-import { RangePicker } from "@/components/admin/gsc/range-picker";
-import { RefreshButton } from "@/components/admin/gsc/refresh-button";
-import { TimeseriesChart } from "@/components/admin/gsc/timeseries-chart";
-import { GscTables } from "@/components/admin/gsc/tables";
-import { fmtDateLong, fmtDateShort, fmtInt, fmtPct, fmtPos } from "@/components/admin/gsc/format";
+import { RangePicker } from "./range-picker";
+import { RefreshButton } from "./refresh-button";
+import { TimeseriesChart } from "./timeseries-chart";
+import { GscTables } from "./tables";
+import {
+  fmtDateLong,
+  fmtDateShort,
+  fmtInt,
+  fmtPct,
+  fmtPos,
+} from "./format";
 import { cn } from "@/lib/utils";
 
-export default async function AdminGscPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ range?: string }>;
-}) {
-  const { range } = await searchParams;
+export async function GscSection({ range }: { range?: string }) {
   const active = GSC_RANGES.some((r) => r.id === range)
     ? (range as GscRangeId)
     : "28d";
@@ -57,7 +58,7 @@ export default async function AdminGscPage({
   const empty = series.totals.impressions === 0;
 
   return (
-    <div>
+    <section aria-label="Search Console">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-serif font-bold text-stone-900">
@@ -98,13 +99,29 @@ export default async function AdminGscPage({
       <section className="card mt-6 p-4 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-lg font-semibold text-stone-900">
-            Klik harian
+            Klik &amp; impression harian
           </h2>
           <p className="text-xs text-stone-500">
             Angka perubahan dibanding periode sebelumnya yang sama panjang.
           </p>
         </div>
-        <div className="mt-4">
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-500">
+          <span className="flex items-center gap-1.5">
+            <span
+              aria-hidden
+              className="h-0.5 w-4 rounded-full bg-[var(--accent)]"
+            />
+            Klik
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span
+              aria-hidden
+              className="h-0.5 w-4 rounded-full border-t-2 border-dashed border-[var(--muted)]"
+            />
+            Impression
+          </span>
+        </div>
+        <div className="mt-2">
           <TimeseriesChart points={series.points} />
         </div>
       </section>
@@ -130,9 +147,7 @@ export default async function AdminGscPage({
                 >
                   {sm.path}
                 </span>
-                <span className="text-stone-500">
-                  {sitemapStats(sm)}
-                </span>
+                <span className="text-stone-500">{sitemapStats(sm)}</span>
               </li>
             ))}
           </ul>
@@ -144,7 +159,7 @@ export default async function AdminGscPage({
         berubah (status akhir). Klik “Perbarui data” untuk mengambil yang terbaru
         sekarang.
       </p>
-    </div>
+    </section>
   );
 }
 
@@ -155,8 +170,13 @@ function buildKpis(
   const pct = (now: number, before: number): number | null =>
     before > 0 ? ((now - before) / before) * 100 : null;
 
-  const delta = (value: number | null, suffix: string, betterWhenDown: boolean) => {
-    if (value === null || value === 0) return { delta: "—", tone: "text-stone-400" };
+  const delta = (
+    value: number | null,
+    suffix: string,
+    betterWhenDown: boolean
+  ) => {
+    if (value === null || value === 0)
+      return { delta: "—", tone: "text-stone-400" };
     const up = value > 0;
     const good = betterWhenDown ? !up : up;
     const arrow = up ? "↑" : "↓";
@@ -214,41 +234,54 @@ function sitemapStats(sm: GscSitemap): string {
 
 function NoPropertyCard() {
   return (
-    <div>
-      <h1 className="text-2xl font-serif font-bold text-stone-900">
-        Search Console
-      </h1>
+    <section aria-label="Search Console">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-serif font-bold text-stone-900">
+            Search Console
+          </h1>
+          <p className="mt-1 text-sm text-stone-500">
+            Performa organik dari Google Search Console.
+          </p>
+        </div>
+      </div>
       <div className="card mt-6 p-6">
         <h2 className="text-lg font-semibold text-stone-900">
           Properti tidak ditemukan
         </h2>
         <p className="mt-2 text-sm text-stone-600">
-          Service account sudah terisi, tetapi tidak ada properti yang bisa
+          Token OAuth sudah terisi, tetapi tidak ada properti yang bisa
           diaksesnya.
         </p>
         <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-stone-600">
           <li>
-            Pastikan email service account ditambahkan di Search Console →
-            Settings → Users and property owners, permission Full atau Owner.
+            Pastikan akun Google yang memberi token adalah owner properti di
+            Search Console → Settings → Users and property owners.
           </li>
           <li>
             Kalau properti punya beberapa, isi{" "}
             <code className="rounded bg-stone-100 px-1 py-0.5 text-xs">
               GSC_PROPERTY
             </code>{" "}
-            di <code className="rounded bg-stone-100 px-1 py-0.5 text-xs">.env.local</code>{" "}
-            dengan <code className="rounded bg-stone-100 px-1 py-0.5 text-xs">sc-domain:domain.com</code>{" "}
+            di{" "}
+            <code className="rounded bg-stone-100 px-1 py-0.5 text-xs">
+              .env.local
+            </code>{" "}
+            dengan{" "}
+            <code className="rounded bg-stone-100 px-1 py-0.5 text-xs">
+              sc-domain:domain.com
+            </code>{" "}
             atau URL prefix-nya, lalu restart.
           </li>
         </ol>
       </div>
-    </div>
+    </section>
   );
 }
 
 function ErrorCard({ message }: { message: string }) {
   return (
-    <div>
+    <section aria-label="Search Console">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-serif font-bold text-stone-900">
@@ -266,32 +299,38 @@ function ErrorCard({ message }: { message: string }) {
         </h2>
         <p className="mt-2 text-sm text-stone-600">{message}</p>
         <p className="mt-4 text-xs text-stone-500">
-          Kalau errornya berkaitan izin, cek lagi langkah 5 pada kartu
-          pengaturan. Untuk error kuota, tunggu beberapa menit lalu klik
-          “Perbarui data”.
+          Kalau errornya berkaitan izin, pastikan akun Google yang memberi token
+          adalah owner properti. Kalau errornya token, jalankan ulang{" "}
+          <code className="rounded bg-stone-100 px-1">
+            scripts/gsc-auth.mjs
+          </code>
+          . Untuk error kuota, tunggu beberapa menit lalu klik “Perbarui data”.
         </p>
       </div>
-    </div>
+    </section>
   );
 }
 
 function SetupCard() {
   return (
-    <div>
-      <h1 className="text-2xl font-serif font-bold text-stone-900">
-        Search Console
-      </h1>
-      <p className="mt-1 text-sm text-stone-500">
-        Hubungkan Google Search Console untuk melihat performa organik.
-      </p>
-
+    <section aria-label="Search Console">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-serif font-bold text-stone-900">
+            Search Console
+          </h1>
+          <p className="mt-1 text-sm text-stone-500">
+            Performa organik dari Google Search Console.
+          </p>
+        </div>
+      </div>
       <div className="card mt-6 p-6">
         <h2 className="text-lg font-semibold text-stone-900">
           Belum terhubung
         </h2>
         <p className="mt-2 text-sm text-stone-600">
-          Halaman ini memakai service account Google (bukan OAuth) supaya tidak
-          perlu login tiap kali dan tidak ada token yang disimpan.
+          Blok ini memakai OAuth Google: izin diambil sekali, lalu server
+          menukar refresh token-nya sendiri tiap kali — tidak ada login berkala.
         </p>
 
         <ol className="mt-5 list-decimal space-y-4 pl-5 text-sm text-stone-700">
@@ -306,49 +345,67 @@ function SetupCard() {
           </li>
           <li>
             <span className="font-medium text-stone-900">
-              Buat service account &amp; kunci JSON
+              Siapkan OAuth consent screen
             </span>
             <p className="mt-1 text-stone-600">
-              IAM &amp; Admin → Service Accounts → Create. Di tab Keys, tambah
-              key baru tipe JSON, lalu simpan filenya.
+              Google Auth platform → Branding isi nama app dan email kontak →
+              Data Access tambahkan scope{" "}
+              <code className="rounded bg-stone-100 px-1">
+                webmasters.readonly
+              </code>{" "}
+              → Audience pilih User type <strong>External</strong>, lalu
+              tambahkan akun Google Anda sebagai test user.
             </p>
           </li>
           <li>
             <span className="font-medium text-stone-900">
-              Encode kuncinya ke base64
+              Publish app, lalu buat OAuth client
             </span>
-            <pre className="mt-2 overflow-x-auto rounded-control border border-line bg-stone-50 p-3 text-xs">
-              <code>base64 -w0 service-account.json</code>
-            </pre>
+            <p className="mt-1 text-stone-600">
+              Klik <strong>Publish app</strong> di Audience. Selama app masih
+              berstatus Testing, refresh token hangus setelah 7 hari. Setelah itu
+              Clients → Create client → tipe <strong>Desktop app</strong>, dan
+              salin Client ID serta Client Secret-nya.
+            </p>
           </li>
           <li>
             <span className="font-medium text-stone-900">
               Isi <code className="rounded bg-stone-100 px-1">.env.local</code>
             </span>
             <pre className="mt-2 overflow-x-auto rounded-control border border-line bg-stone-50 p-3 text-xs">
-              <code>{`GSC_SERVICE_ACCOUNT_KEY=<hasil-base64>
+              <code>{`GSC_OAUTH_CLIENT_ID=...
+GSC_OAUTH_CLIENT_SECRET=...
 # opsional, kalau auto-detect salah:
 # GSC_PROPERTY=sc-domain:domainanda.com`}</code>
             </pre>
             <p className="mt-1 text-stone-600">
               <code className="rounded bg-stone-100 px-1">GSC_PROPERTY</code>{" "}
-              bisa diisi <code className="rounded bg-stone-100 px-1">sc-domain:domain.com</code>{" "}
+              bisa diisi{" "}
+              <code className="rounded bg-stone-100 px-1">
+                sc-domain:domain.com
+              </code>{" "}
               atau URL prefix seperti{" "}
-              <code className="rounded bg-stone-100 px-1">https://domain.com</code>.
-              Kalau kosong, properti dipilih otomatis dari{" "}
-              <code className="rounded bg-stone-100 px-1">SITE_URL</code>.
+              <code className="rounded bg-stone-100 px-1">
+                https://domain.com/
+              </code>{" "}
+              (ikut trailing slash-nya). Kalau kosong, properti dipilih otomatis
+              dari <code className="rounded bg-stone-100 px-1">SITE_URL</code>.
             </p>
           </li>
           <li>
             <span className="font-medium text-stone-900">
-              Tambahkan service account sebagai user properti
+              Ambil refresh token
             </span>
+            <pre className="mt-2 overflow-x-auto rounded-control border border-line bg-stone-50 p-3 text-xs">
+              <code>node scripts/gsc-auth.mjs</code>
+            </pre>
             <p className="mt-1 text-stone-600">
-              Buka Search Console → pilih properti → Settings → Users and
-              property owners → Add user. Masukkan email{" "}
-              <code className="rounded bg-stone-100 px-1">client_email</code>{" "}
-              dari file JSON, permission <strong>Full</strong> atau Owner. Tanpa
-              langkah ini semua request akan ditolak 403.
+              Browser terbuka → klik Allow → script mencetak satu baris{" "}
+              <code className="rounded bg-stone-100 px-1">
+                GSC_REFRESH_TOKEN
+              </code>
+              , tempel ke{" "}
+              <code className="rounded bg-stone-100 px-1">.env.local</code>.
             </p>
           </li>
           <li>
@@ -360,13 +417,21 @@ function SetupCard() {
           </li>
         </ol>
 
-        <p className="mt-5 rounded-control border border-line bg-stone-50 p-3 text-xs text-stone-600">
-          Butuh izin <strong>read-only</strong> saja; tidak ada data yang
-          ditulis balik ke Google. File kunci tidak ikut ter-commit karena{" "}
-          <code className="rounded bg-stone-100 px-1">.env*</code> masuk
-          <code className="mx-1 rounded bg-stone-100 px-1">.gitignore</code>.
-        </p>
+        <div className="mt-6 rounded-xl border border-stone-200 bg-stone-50 p-4 text-xs text-stone-600">
+          <p className="font-medium text-stone-800">
+            Kenapa OAuth, bukan akun layanan?
+          </p>
+          <p className="mt-1">
+            Bug di UI Search Console membuat penambahan user berbasis akun
+            layanan gagal dengan “email not found”. OAuth memakai akun Google
+            biasa Anda sebagai owner, jadi izinnya ikut properti — tidak ada file
+            kunci yang perlu disimpan atau ditulis balik ke Google. Nilai OAuth
+            di atas tidak ikut ter-commit karena{" "}
+            <code className="mx-1 rounded bg-stone-100 px-1">.env*</code> masuk{" "}
+            <code className="mx-1 rounded bg-stone-100 px-1">.gitignore</code>.
+          </p>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
