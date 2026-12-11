@@ -63,19 +63,19 @@ export function AffiliateForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="card max-w-2xl space-y-4 p-5">
+    <form onSubmit={handleSubmit} className="admin-card max-w-2xl space-y-4 p-5">
       {error && (
-        <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+        <p role="alert" className="rounded-lg border border-admin-error-container bg-admin-error-container p-3 text-sm text-admin-error">
           {error}
         </p>
       )}
       <div>
-        <label className="label" htmlFor={`${uid}-nama`}>
+        <label className="admin-label" htmlFor={`${uid}-nama`}>
           Nama Produk *
         </label>
         <input
           id={`${uid}-nama`}
-          className="input"
+          className="admin-input"
           value={nama}
           onChange={(e) => setNama(e.target.value)}
           required
@@ -83,12 +83,12 @@ export function AffiliateForm({
         />
       </div>
       <div>
-        <label className="label" htmlFor={`${uid}-url`}>
+        <label className="admin-label" htmlFor={`${uid}-url`}>
           URL Afiliasi *
         </label>
         <input
           id={`${uid}-url`}
-          className="input"
+          className="admin-input"
           type="url"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
@@ -100,19 +100,19 @@ export function AffiliateForm({
             href={url.trim()}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-1.5 inline-block text-xs font-medium text-accent hover:underline"
+            className="mt-1.5 inline-block text-xs font-medium text-admin-accent hover:text-admin-accent-hover"
           >
             Buka produk untuk melihat rating &amp; ulasan &rarr;
           </a>
         )}
       </div>
       <div>
-        <label className="label" htmlFor={`${uid}-kategori`}>
+        <label className="admin-label" htmlFor={`${uid}-kategori`}>
           Kategori (opsional)
         </label>
         <select
           id={`${uid}-kategori`}
-          className="select"
+          className="admin-select"
           value={kategori}
           onChange={(e) => setKategori(e.target.value)}
         >
@@ -123,18 +123,18 @@ export function AffiliateForm({
             </option>
           ))}
         </select>
-        <p className="mt-1.5 text-xs text-stone-500">
+        <p className="mt-1.5 text-xs text-admin-on-surface-variant">
           Kategori mengikuti daftar kategori artikel. Buka Admin Kategori untuk
           menambah kategori baru.
         </p>
       </div>
       <div>
-        <label className="label" htmlFor={`${uid}-marketplace`}>
+        <label className="admin-label" htmlFor={`${uid}-marketplace`}>
           Marketplace (opsional)
         </label>
         <select
           id={`${uid}-marketplace`}
-          className="select"
+          className="admin-select"
           value={marketplace}
           onChange={(e) => setMarketplace(e.target.value)}
         >
@@ -145,7 +145,7 @@ export function AffiliateForm({
             </option>
           ))}
         </select>
-        <p className="mt-1.5 text-xs text-stone-500">
+        <p className="mt-1.5 text-xs text-admin-on-surface-variant">
           {marketplace
             ? `Dipakai di card: ${marketplace}.`
             : detected
@@ -154,16 +154,16 @@ export function AffiliateForm({
         </p>
       </div>
       <div>
-        <label className="label" htmlFor={`${uid}-harga`}>
+        <label className="admin-label" htmlFor={`${uid}-harga`}>
           Harga (opsional)
         </label>
         <div className="relative">
-          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-stone-400">
+          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-admin-on-surface-variant">
             Rp
           </span>
           <input
             id={`${uid}-harga`}
-            className="input pl-9"
+            className="admin-input pl-9"
             type="number"
             min="0"
             step="0.01"
@@ -173,23 +173,23 @@ export function AffiliateForm({
             placeholder="cth: 149000"
           />
         </div>
-        <p className="mt-1.5 text-xs text-stone-500">
+        <p className="mt-1.5 text-xs text-admin-on-surface-variant">
           Dipakai untuk sortir produk di halaman beranda. Kosongkan jika belum
           tahu.
         </p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="label" htmlFor={`${uid}-rating`}>
+          <label className="admin-label" htmlFor={`${uid}-rating`}>
             Rating (opsional)
           </label>
           <div className="relative">
-            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-stone-400">
+            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-admin-on-surface-variant">
               &#9733;
             </span>
             <input
               id={`${uid}-rating`}
-              className="input pl-9"
+              className="admin-input pl-9"
               type="number"
               min="0"
               max="5"
@@ -202,12 +202,12 @@ export function AffiliateForm({
           </div>
         </div>
         <div>
-          <label className="label" htmlFor={`${uid}-rating-count`}>
+          <label className="admin-label" htmlFor={`${uid}-rating-count`}>
             Jumlah Ulasan (opsional)
           </label>
           <input
             id={`${uid}-rating-count`}
-            className="input"
+            className="admin-input"
             type="number"
             min="0"
             step="1"
@@ -217,19 +217,19 @@ export function AffiliateForm({
             placeholder="cth: 1240"
           />
         </div>
-        <p className="text-xs text-stone-500 sm:col-span-2">
+        <p className="text-xs text-admin-on-surface-variant sm:col-span-2">
           Angka 0&ndash;5, diisi manual dari halaman marketplace. Kosongkan bila
           belum ada data — bintang tidak akan tampil di card.
         </p>
       </div>
       <div>
-        <label className="label">Gambar Produk (opsional)</label>
+        <label className="admin-label">Gambar Produk (opsional)</label>
         <ImageUpload
           value={gambar}
           onChange={setGambar}
           label="Gambar Produk"
         />
-        <p className="mt-1.5 text-xs text-stone-500">
+        <p className="mt-1.5 text-xs text-admin-on-surface-variant">
           Gambar produk yang tampil pada kartu di halaman beranda.
         </p>
       </div>
@@ -237,14 +237,14 @@ export function AffiliateForm({
         <button
           type="button"
           onClick={() => router.push("/admin/affiliate")}
-          className="btn-ghost"
+          className="admin-btn-ghost"
         >
           Batal
         </button>
         <button
           type="submit"
           disabled={isPending || !nama || !url}
-          className="btn-primary disabled:opacity-50"
+          className="admin-btn"
         >
           {isPending ? "Menyimpan..." : link ? "Simpan Perubahan" : "Simpan"}
         </button>

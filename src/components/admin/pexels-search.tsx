@@ -1,11 +1,11 @@
 "use client";
 import { useState, useTransition } from "react";
-import { Search } from "lucide-react";
 import {
   searchPexels,
   downloadPexelsImage,
   type PexelsSearchImage,
 } from "@/app/admin/actions";
+import { Icon } from "@/components/admin/icons";
 
 export function PexelsSearch({
   onSelect,
@@ -54,7 +54,7 @@ export function PexelsSearch({
     <div className="mt-2 space-y-3">
       <div className="flex gap-2">
         <input
-          className="input"
+          className="admin-input"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleSearch()}
@@ -64,14 +64,14 @@ export function PexelsSearch({
           type="button"
           onClick={handleSearch}
           disabled={!query.trim() || isSearching}
-          className="btn-ghost shrink-0 gap-1.5 !px-4 !py-2 text-xs disabled:cursor-not-allowed disabled:opacity-50"
+          className="admin-btn-ghost shrink-0 gap-1.5 !px-4 text-xs disabled:cursor-not-allowed disabled:opacity-50"
         >
-          <Search className="h-3.5 w-3.5" />
+          <Icon name="search" className="h-4 w-4" />
           {isSearching ? "Mencari..." : "Cari"}
         </button>
       </div>
 
-      {error && <p className="text-xs text-red-600">{error}</p>}
+      {error && <p className="text-xs text-admin-error">{error}</p>}
 
       {images.length > 0 && (
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
@@ -81,7 +81,7 @@ export function PexelsSearch({
               type="button"
               onClick={() => handleSelect(img)}
               disabled={loadingId !== null}
-              className="group relative aspect-square overflow-hidden rounded-lg border border-stone-200 transition-all hover:border-accent hover:ring-2 hover:ring-accent/30 disabled:cursor-wait"
+              className="group relative aspect-square overflow-hidden rounded-lg border border-admin-outline-variant transition-all duration-150 hover:border-admin-accent hover:ring-2 hover:ring-admin-accent/30 disabled:cursor-wait focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-accent"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -91,13 +91,13 @@ export function PexelsSearch({
                 loading="lazy"
               />
               {loadingId === img.id && (
-                <div className="absolute inset-0 flex items-center justify-center bg-stone-900/50">
+                <div className="absolute inset-0 flex items-center justify-center bg-admin-on-surface/60">
                   <span className="text-[10px] font-semibold text-white">
                     Mengunduh...
                   </span>
                 </div>
               )}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-stone-900/80 to-transparent p-1.5 opacity-0 transition-opacity group-hover:opacity-100">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-admin-on-surface/80 to-transparent p-1.5 opacity-0 transition-opacity duration-150 group-hover:opacity-100">
                 <p className="truncate text-[9px] text-white">
                   {img.photographer}
                 </p>
@@ -106,7 +106,7 @@ export function PexelsSearch({
           ))}
         </div>
       )}
-      <p className="text-[10px] leading-relaxed text-stone-400">
+      <p className="text-[10px] leading-relaxed text-admin-on-surface-variant">
         Foto oleh Pexels — bisa dipakai bebas sesuai lisensi Pexels. Klik salah
         satu gambar untuk menyimpannya ke galeri situs.
       </p>

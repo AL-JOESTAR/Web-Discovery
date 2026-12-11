@@ -42,34 +42,41 @@ export function ImageUpload({
     setMode("upload");
   }
 
+  const modeBtn = (active: boolean) =>
+    `min-h-11 rounded-full px-3 py-1 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-accent ${
+      active
+        ? "bg-admin-accent text-white"
+        : "bg-admin-surface-low text-admin-on-surface-variant hover:bg-admin-outline-variant"
+    }`;
+
   return (
     <div>
       {value ? (
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={value}
             alt="Preview"
-            className="h-20 w-32 rounded-lg border border-stone-200 object-cover"
+            className="h-20 w-32 rounded-lg border border-admin-outline-variant object-cover"
           />
-          <div className="space-y-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              className="btn-ghost text-xs"
+              className="admin-btn-ghost"
               onClick={() => onChange("")}
             >
               Hapus
             </button>
             <button
               type="button"
-              className="btn-ghost text-xs"
+              className="admin-btn-ghost"
               onClick={() => inputRef.current?.click()}
             >
               Ganti
             </button>
             <button
               type="button"
-              className="text-xs font-medium text-accent hover:underline"
+              className="min-h-11 px-1 text-xs font-medium text-admin-accent transition-colors duration-150 hover:text-admin-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-accent"
               onClick={() => {
                 onChange("");
                 setMode("pexels");
@@ -85,22 +92,14 @@ export function ImageUpload({
             <button
               type="button"
               onClick={() => setMode("upload")}
-              className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-                mode === "upload"
-                  ? "bg-stone-900 text-white"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
-              }`}
+              className={modeBtn(mode === "upload")}
             >
               Upload File
             </button>
             <button
               type="button"
               onClick={() => setMode("pexels")}
-              className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-                mode === "pexels"
-                  ? "bg-stone-900 text-white"
-                  : "bg-stone-100 text-stone-600 hover:bg-stone-200"
-              }`}
+              className={modeBtn(mode === "pexels")}
             >
               Cari di Pexels
             </button>
@@ -108,7 +107,7 @@ export function ImageUpload({
           {mode === "upload" ? (
             <button
               type="button"
-              className="flex h-24 w-full flex-col items-center justify-center rounded-lg border border-dashed border-stone-300 text-stone-400 transition-colors hover:border-accent hover:text-accent"
+              className="flex min-h-24 w-full flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-admin-outline-variant px-4 py-4 text-sm text-admin-on-surface-variant transition-colors duration-150 hover:border-admin-accent hover:text-admin-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-accent"
               onClick={() => inputRef.current?.click()}
               disabled={isPending}
             >
@@ -126,13 +125,13 @@ export function ImageUpload({
         className="hidden"
         onChange={handleFile}
       />
-      {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
+      {error && <p className="mt-1 text-xs text-admin-error">{error}</p>}
       <input
         type="url"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="atau tempel URL gambar..."
-        className="input mt-2 text-xs"
+        className="admin-input mt-2 text-xs"
         readOnly={false}
       />
     </div>

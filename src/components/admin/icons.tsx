@@ -228,6 +228,12 @@ const PATHS = {
       <path d="m10.7 12.3 8.3-8.3M17 6l2.5 2.5M14.5 8.5 17 11" />
     </>
   ),
+  search: (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </>
+  ),
   "search-off": (
     <>
       <circle cx="11" cy="11" r="7" />
