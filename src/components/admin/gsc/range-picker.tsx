@@ -1,21 +1,23 @@
 import Link from "next/link";
-import { cn } from "@/lib/utils";
 import { GSC_RANGES, type GscRangeId } from "@/lib/gsc-data";
 
 export function RangePicker({ active }: { active: GscRangeId }) {
   return (
-    <div className="inline-flex rounded-control border border-line bg-surface-container p-1">
+    <div
+      role="group"
+      aria-label="Pilih rentang tanggal"
+      className="grid grid-cols-4 gap-1 self-stretch rounded-[6px] border border-admin-outline-variant bg-admin-surface-card p-1 sm:inline-grid sm:self-start"
+    >
       {GSC_RANGES.map((range) => (
         <Link
           key={range.id}
           href={`/admin/dashboard?range=${range.id}`}
           aria-current={active === range.id ? "true" : undefined}
-          className={cn(
-            "min-h-tap rounded-[6px] px-3 text-label-md font-semibold transition-colors",
+          className={`flex min-h-11 items-center justify-center rounded-[6px] px-2 text-xs font-medium transition-colors duration-150 ${
             active === range.id
-              ? "bg-foreground text-background"
-              : "text-muted hover:text-foreground"
-          )}
+              ? "bg-admin-accent text-admin-on-accent"
+              : "text-admin-on-surface hover:bg-admin-surface-low"
+          }`}
         >
           {range.label}
         </Link>

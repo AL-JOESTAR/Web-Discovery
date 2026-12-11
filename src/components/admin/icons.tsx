@@ -198,6 +198,37 @@ const PATHS = {
       <path d="M12 8h.01" />
     </>
   ),
+  help: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.7" />
+      <path d="M12 17h.01" />
+    </>
+  ),
+  chevron: <path d="m6 9 6 6 6-6" />,
+  "arrow-up": <path d="M12 19V5m0 0-7 7m7-7 7 7" />,
+  "arrow-down": <path d="M12 5v14m0 0 7-7m-7 7-7-7" />,
+  key: (
+    <>
+      <circle cx="7.5" cy="15.5" r="4.5" />
+      <path d="m10.7 12.3 8.3-8.3M17 6l2.5 2.5M14.5 8.5 17 11" />
+    </>
+  ),
+  "search-off": (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+      <path d="m8.5 8.5 5 5m0-5-5 5" />
+    </>
+  ),
+  "domain-off": (
+    <>
+      <path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16" />
+      <path d="M15 10h4a1 1 0 0 1 1 1v10" />
+      <path d="M2 2l20 20" />
+      <path d="M7 8h3M7 12h3M7 16h3" />
+    </>
+  ),
   storefront: (
     <>
       <path d="M3 9 4.5 4h15L21 9" />

@@ -3,8 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { refreshGsc } from "@/app/admin/actions";
+import { Icon } from "@/components/admin/icons";
 
-export function RefreshButton() {
+export function RefreshButton({ label = "Perbarui data" }: { label?: string }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
 
@@ -18,9 +19,10 @@ export function RefreshButton() {
           router.refresh();
         })
       }
-      className="btn-ghost text-xs"
+      className="admin-btn w-full shrink-0 sm:w-auto"
     >
-      {pending ? "Memperbarui…" : "Perbarui data"}
+      <Icon name="refresh" className="h-5 w-5" />
+      {pending ? "Memperbarui…" : label}
     </button>
   );
 }
