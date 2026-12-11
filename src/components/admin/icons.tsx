@@ -141,6 +141,20 @@ const PATHS = {
     </>
   ),
   check: <path d="M20 6 9 17l-5-5" />,
+  "check-circle": (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8.5 12 2.5 2.5 4.5-5" />
+    </>
+  ),
+  "edit-note": (
+    <>
+      <path d="M5 3h9l5 5v6" />
+      <path d="M14 3v5h5" />
+      <path d="M5 3a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h6" />
+      <path d="M20.5 14.5 17 18l-3 .7.7-3 3.5-3.5a1.8 1.8 0 0 1 2.3 2.3Z" />
+    </>
+  ),
   mail: (
     <>
       <rect x="2" y="4" width="20" height="16" rx="2" />

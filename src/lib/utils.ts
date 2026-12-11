@@ -54,6 +54,16 @@ export function formatDate(date: string | null): string {
   }).format(new Date(date));
 }
 
+/** Versi pendek ("5 Des 2026") untuk tabel admin yang padat. */
+export function formatDateShort(date: string | null): string {
+  if (!date) return "";
+  return new Intl.DateTimeFormat("id-ID", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(date));
+}
+
 export function readingTime(contentHtml: string | null): number {
   if (!contentHtml) return 1;
   const text = contentHtml.replace(/<[^>]*>/g, " ");

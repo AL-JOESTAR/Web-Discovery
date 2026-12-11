@@ -1,7 +1,15 @@
 import Link from "next/link";
 import { countTable, getAllArticles } from "@/lib/admin-db";
-import { formatDate } from "@/lib/utils";
+import { formatDateShort } from "@/lib/utils";
 import { DeleteButton } from "@/components/admin/delete-button";
+import { AdminPageHeader } from "@/components/admin/admin-page-header";
+import { AdminTable } from "@/components/admin/admin-table";
+import { EmptyState } from "@/components/admin/empty-state";
+import { KpiCard } from "@/components/admin/kpi-card";
+import { StatusBadge } from "@/components/admin/status-badge";
+import { Icon } from "@/components/admin/icons";
+
+const WRAP = "mx-auto flex w-full max-w-6xl flex-col gap-6";
 
 export default async function AdminArticlesPage() {
   const [articles, categoryCount, pageCount] = await Promise.all([
@@ -13,133 +21,208 @@ export default async function AdminArticlesPage() {
   const drafts = articles.length - published;
 
   return (
-    <div>
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-serif font-bold text-stone-900">
-            Artikel
-          </h1>
-          <p className="mt-1 text-sm text-stone-500">
-            {articles.length} artikel tersimpan.
-          </p>
-        </div>
-        <Link href="/admin/artikel/baru" className="btn-primary">
-          + Tulis Artikel
-        </Link>
-      </div>
+    <div className={WRAP}>
+      <AdminPageHeader
+        title="Artikel"
+        subtitle={`${articles.length} artikel tersimpan`}
+        action={
+          <Link href="/admin/artikel/baru" className="admin-btn">
+            <Icon name="add" className="h-5 w-5" />
+            Tulis Artikel
+          </Link>
+        }
+      />
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-4">
-        <StatCard title="Artikel Terpublish" value={published} href="/admin/artikel" />
-        <StatCard title="Draft" value={drafts} href="/admin/artikel" accent />
-        <StatCard title="Kategori" value={categoryCount} href="/admin/kategori" />
-        <StatCard title="Halaman" value={pageCount} href="/admin/pages" />
-      </div>
+      <section
+        aria-label="Ringkasan konten"
+        className="grid grid-cols-2 gap-4 lg:grid-cols-4"
+      >
+        <KpiCard
+          label="Artikel Terpublish"
+          value={published}
+          icon={
+            <Icon name="check-circle" className="h-5 w-5 text-admin-success" />
+          }
+        />
+        <KpiCard
+          label="Draft"
+          value={drafts}
+          icon={
+            <Icon name="edit-note" className="h-5 w-5 text-admin-warning" />
+          }
+        />
+        <KpiCard
+          label="Kategori"
+          value={categoryCount}
+          href="/admin/kategori"
+          icon={
+            <Icon
+              name="sell"
+              className="h-5 w-5 text-admin-on-surface-variant"
+            />
+          }
+        />
+        <KpiCard
+          label="Halaman"
+          value={pageCount}
+          href="/admin/pages"
+          icon={
+            <Icon
+              name="description"
+              className="h-5 w-5 text-admin-on-surface-variant"
+            />
+          }
+        />
+      </section>
 
       {articles.length === 0 ? (
-        <div className="mt-8 rounded-xl border border-dashed border-stone-300 bg-white p-12 text-center">
-          <p className="font-serif text-lg text-stone-500">
-            Belum ada artikel.
-          </p>
-          <Link href="/admin/artikel/baru" className="btn-primary mt-4">
-            Tulis Artikel Pertama
-          </Link>
-        </div>
+        <EmptyState
+          icon={<Icon name="article" className="h-6 w-6" />}
+          title="Belum ada artikel yang ditulis"
+          description="Mulai publikasikan panduan gaya uniseks atau ulasan produk afiliasi pertama Anda di Laras."
+          action={
+            <Link href="/admin/artikel/baru" className="admin-btn">
+              Tulis Artikel Pertama
+            </Link>
+          }
+        />
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-xl border border-stone-200 bg-white">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-stone-200 bg-stone-50">
-              <tr>
-                <th className="px-4 py-3 font-medium text-stone-500">Judul</th>
-                <th className="hidden px-4 py-3 font-medium text-stone-500 sm:table-cell">
-                  Kategori
-                </th>
-                <th className="hidden px-4 py-3 font-medium text-stone-500 sm:table-cell">
-                  Status
-                </th>
-                <th className="hidden px-4 py-3 font-medium text-stone-500 md:table-cell">
-                  Tanggal
-                </th>
-                <th className="px-4 py-3 text-right font-medium text-stone-500">
-                  Aksi
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {articles.map((article) => (
-                <tr
-                  key={article.id}
-                  className="border-b border-stone-100 last:border-0"
-                >
-                  <td className="px-4 py-3">
-                    <p className="font-medium text-stone-900">
-                      {article.title}
-                    </p>
-                    <p className="text-xs text-stone-400">/{article.slug}</p>
-                  </td>
-                  <td className="hidden px-4 py-3 text-stone-500 sm:table-cell">
-                    {article.category?.name || "—"}
-                  </td>
-                  <td className="hidden px-4 py-3 sm:table-cell">
-                    <span
-                      className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium ${
-                        article.status === "published"
-                          ? "bg-emerald-50 text-emerald-700"
-                          : "bg-amber-50 text-amber-700"
-                      }`}
+        <>
+          {/* Desktop: tabel */}
+          <div className="hidden md:block">
+            <AdminTable>
+              <table className="w-full border-collapse text-left">
+                <thead className="bg-admin-surface-low border-b border-admin-outline-variant">
+                  <tr>
+                    <th
+                      scope="col"
+                      className="px-4 py-3 text-xs font-medium text-admin-on-surface"
                     >
-                      {article.status === "published" ? "Publish" : "Draft"}
-                    </span>
-                  </td>
-                  <td className="hidden px-4 py-3 text-stone-400 md:table-cell">
-                    {formatDate(article.created_at)}
-                  </td>
-                  <td className="px-4 py-3">
-                    <div className="flex items-center justify-end gap-3">
-                      <Link
-                        href={`/admin/artikel/${article.id}`}
-                        className="text-xs font-medium text-accent hover:underline"
-                      >
-                        Edit
-                      </Link>
-                      <DeleteButton id={article.id} kind="article" />
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                      Judul
+                    </th>
+                    <th
+                      scope="col"
+                      className="px-3 py-3 text-xs font-medium text-admin-on-surface"
+                    >
+                      Kategori
+                    </th>
+                    <th
+                      scope="col"
+                      className="px-3 py-3 text-xs font-medium text-admin-on-surface"
+                    >
+                      Status
+                    </th>
+                    <th
+                      scope="col"
+                      className="px-3 py-3 text-xs font-medium text-admin-on-surface"
+                    >
+                      Tanggal
+                    </th>
+                    <th
+                      scope="col"
+                      className="px-4 py-3 text-right text-xs font-medium text-admin-on-surface"
+                    >
+                      Aksi
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-admin-outline-variant">
+                  {articles.map((article) => (
+                    <tr
+                      key={article.id}
+                      className="transition-colors duration-150 hover:bg-admin-surface-low"
+                    >
+                      <td className="px-4 py-3">
+                        <p className="text-sm font-semibold text-admin-on-surface">
+                          {article.title}
+                        </p>
+                        <p className="text-[13px] leading-[18px] text-admin-on-surface-variant">
+                          /{article.slug}
+                        </p>
+                      </td>
+                      <td className="px-3 py-3 text-[13px] leading-[18px] text-admin-on-surface">
+                        {article.category?.name || "—"}
+                      </td>
+                      <td className="px-3 py-3">
+                        <StatusBadge
+                          kind={
+                            article.status === "published"
+                              ? "publish"
+                              : "draft"
+                          }
+                          label={
+                            article.status === "published" ? "Publish" : "Draft"
+                          }
+                        />
+                      </td>
+                      <td className="whitespace-nowrap px-3 py-3 text-[13px] leading-[18px] tabular-nums text-admin-on-surface-variant">
+                        {formatDateShort(article.created_at)}
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        <div className="inline-flex items-center gap-2">
+                          <Link
+                            href={`/admin/artikel/${article.id}`}
+                            className="admin-btn-xs"
+                          >
+                            Edit
+                          </Link>
+                          <DeleteButton id={article.id} kind="article" />
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </AdminTable>
+          </div>
+
+          {/* Mobile: daftar kartu */}
+          <div className="flex flex-col gap-3 md:hidden">
+            {articles.map((article) => (
+              <article
+                key={article.id}
+                className="flex flex-col gap-3 rounded-xl border border-admin-outline-variant bg-admin-surface-card p-4"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <StatusBadge
+                    kind={
+                      article.status === "published" ? "publish" : "draft"
+                    }
+                    label={
+                      article.status === "published" ? "Publish" : "Draft"
+                    }
+                  />
+                  <span className="text-[13px] leading-[18px] tabular-nums text-admin-on-surface-variant">
+                    {formatDateShort(article.created_at)}
+                  </span>
+                </div>
+                <div>
+                  <h2 className="text-base font-semibold text-admin-on-surface">
+                    {article.title}
+                  </h2>
+                  <p className="text-[13px] leading-[18px] text-admin-on-surface-variant">
+                    /{article.slug}
+                  </p>
+                </div>
+                <div className="flex items-center justify-between gap-2 border-t border-admin-outline-variant pt-3">
+                  <span className="text-xs font-medium text-admin-on-surface">
+                    {article.category?.name || "—"}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <Link
+                      href={`/admin/artikel/${article.id}`}
+                      className="admin-btn-xs"
+                    >
+                      Edit
+                    </Link>
+                    <DeleteButton id={article.id} kind="article" />
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </>
       )}
     </div>
-  );
-}
-
-function StatCard({
-  title,
-  value,
-  href,
-  accent = false,
-}: {
-  title: string;
-  value: number;
-  href: string;
-  accent?: boolean;
-}) {
-  return (
-    <Link
-      href={href}
-      className={`card p-4 transition-shadow hover:shadow-md ${
-        accent ? "border-amber-200" : ""
-      }`}
-    >
-      <p className="text-xs font-medium text-stone-500">{title}</p>
-      <p
-        className={`mt-1 text-3xl font-bold ${
-          accent ? "text-amber-600" : "text-stone-900"
-        }`}
-      >
-        {value}
-      </p>
-    </Link>
   );
 }

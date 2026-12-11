@@ -45,11 +45,11 @@ export function DeleteButton({
       type="button"
       disabled={isPending}
       onClick={handleDelete}
-      className={`text-xs font-medium ${
+      className={
         confirming
-          ? "rounded-full bg-red-600 px-3 py-1 text-white"
-          : "text-red-600 hover:underline"
-      }`}
+          ? "inline-flex min-h-11 items-center justify-center rounded-[6px] border border-admin-error bg-admin-error px-3 py-1.5 text-xs font-medium text-white transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-accent focus-visible:ring-offset-2 md:min-h-9"
+          : "admin-btn-danger"
+      }
     >
       {isPending
         ? "Menghapus..."
