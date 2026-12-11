@@ -1,6 +1,14 @@
 import Link from "next/link";
-import { getAllAffiliateLinks, getAffiliateKategoriOptions } from "@/lib/admin-db";
+import {
+  getAllAffiliateLinks,
+  getAffiliateKategoriOptions,
+} from "@/lib/admin-db";
 import { AffiliateTable } from "@/components/admin/affiliate-table";
+import { AdminPageHeader } from "@/components/admin/admin-page-header";
+import { EmptyState } from "@/components/admin/empty-state";
+import { Icon } from "@/components/admin/icons";
+
+const WRAP = "mx-auto flex w-full max-w-6xl flex-col gap-6";
 
 export default async function AdminAffiliatePage() {
   const [links, kategoriOptions] = await Promise.all([
@@ -9,31 +17,29 @@ export default async function AdminAffiliatePage() {
   ]);
 
   return (
-    <div>
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-serif font-bold text-stone-900">
-            Link Afiliasi
-          </h1>
-          <p className="mt-1 text-sm text-stone-500">
-            {links.length} link tersimpan. Dipakai saat membangun prompt di
-            halaman Prompt.
-          </p>
-        </div>
-        <Link href="/admin/affiliate/baru" className="btn-primary">
-          + Tambah Link
-        </Link>
-      </div>
+    <div className={WRAP}>
+      <AdminPageHeader
+        title="Link Afiliasi"
+        subtitle={`${links.length} link tersimpan. Dipakai saat membangun prompt di halaman Prompt.`}
+        action={
+          <Link href="/admin/affiliate/baru" className="admin-btn">
+            <Icon name="add" className="h-5 w-5" />
+            Tambah Link
+          </Link>
+        }
+      />
 
       {links.length === 0 ? (
-        <div className="mt-8 rounded-xl border border-dashed border-stone-300 bg-white p-12 text-center">
-          <p className="font-serif text-lg text-stone-500">
-            Belum ada link afiliasi.
-          </p>
-          <Link href="/admin/affiliate/baru" className="btn-primary mt-4">
-            Tambah Link Pertama
-          </Link>
-        </div>
+        <EmptyState
+          icon={<Icon name="link" className="h-6 w-6" />}
+          title="Belum ada link afiliasi"
+          description="Simpan link produk afiliasi agar bisa dipilih otomatis saat menyusun prompt di halaman Prompt."
+          action={
+            <Link href="/admin/affiliate/baru" className="admin-btn">
+              Tambah Link Pertama
+            </Link>
+          }
+        />
       ) : (
         <AffiliateTable links={links} kategoriOptions={kategoriOptions} />
       )}

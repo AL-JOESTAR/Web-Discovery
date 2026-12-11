@@ -1,5 +1,6 @@
 import { PromptPanel } from "@/components/admin/prompt-panel";
 import { getAllAffiliateLinks } from "@/lib/admin-db";
+import { AdminPageHeader } from "@/components/admin/admin-page-header";
 
 export default async function AdminPromptPage({
   searchParams,
@@ -11,17 +12,13 @@ export default async function AdminPromptPage({
     getAllAffiliateLinks(),
   ]);
   return (
-    <div>
-      <h1 className="text-2xl font-serif font-bold text-stone-900">
-        Buat Artikel dari Prompt
-      </h1>
-      <p className="mt-1 text-sm text-stone-500">
-        Bangun prompt SEO lengkap untuk topik fashion, lengkap dengan
-        link afiliasi opsional.
-      </p>
-      <div className="mt-6">
-        <PromptPanel initialTopic={topik} savedAffiliates={savedAffiliates} />
-      </div>
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
+      <AdminPageHeader
+        title="Buat Artikel dari Prompt"
+        subtitle="Bangun prompt SEO lengkap untuk topik fashion, lengkap dengan
+          link afiliasi opsional."
+      />
+      <PromptPanel initialTopic={topik} savedAffiliates={savedAffiliates} />
     </div>
   );
 }
