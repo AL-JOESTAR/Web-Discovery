@@ -19,6 +19,9 @@ const SCOPES = ["src/app/admin", "src/components/admin"];
 
 const SET_RE = /\b(?:fd|formData|data)\.(?:set|append)\(\s*"([^"]+)"/g;
 const GET_RE = /\b(?:fd|formData|data)\.get\(\s*"([^"]+)"/g;
+// Hanya atribut name pada tag kontrol form sungguhan — name={...} pada
+// komponen (mis. <Icon name="mail">) bukan bagian kontrak FormData.
+const FORM_TAG_RE = /<(?:input|select|textarea|button|form)\b[^>]*>/g;
 const NAME_RE = /\bname\s*=\s*(?:"([^"]*)"|\{\s*"([^"]*)"\s*\})/g;
 
 function walk(dir, out = []) {
@@ -47,6 +50,16 @@ function collect(keys, re, src) {
   while ((m = re.exec(src)) !== null) keys.add(m[1] ?? m[2]);
 }
 
+function collectNames(src, names) {
+  FORM_TAG_RE.lastIndex = 0;
+  let tag;
+  while ((tag = FORM_TAG_RE.exec(src)) !== null) {
+    NAME_RE.lastIndex = 0;
+    let attr;
+    while ((attr = NAME_RE.exec(tag[0])) !== null) names.add(attr[1] ?? attr[2]);
+  }
+}
+
 function scan() {
   const contract = {};
   const files = SCOPES.flatMap((scope) => walk(join(ROOT, scope))).sort();
@@ -57,8 +70,7 @@ function scan() {
     const names = new Set();
     collect(sets, SET_RE, src);
     collect(gets, GET_RE, src);
-    // name= hanya relevan pada berkas yang memang merender <form>.
-    if (src.includes("<form")) collect(names, NAME_RE, src);
+    collectNames(src, names);
 
     const entry = {};
     if (sets.size) entry.set = [...sets].sort();

@@ -15,7 +15,7 @@ export default async function AdminLayout({
   // Login page — no shell
   if (!user) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-stone-100">
+      <div className="admin-scope flex min-h-screen items-center justify-center bg-admin-surface-low px-4 py-8">
         {children}
       </div>
     );
