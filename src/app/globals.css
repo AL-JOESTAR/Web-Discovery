@@ -314,19 +314,19 @@ mark.keyword-highlight {
 }
 
 .input-title-seo {
-  @apply w-full rounded-lg border-2 bg-white px-3.5 py-2.5 text-lg font-semibold text-stone-900 outline-none transition-all duration-300 placeholder:text-stone-400;
+  @apply w-full rounded-lg border-2 bg-admin-surface-card px-3.5 py-2.5 text-lg font-semibold text-admin-on-surface outline-none transition-all duration-150 placeholder:text-admin-on-surface-variant;
 }
 
 .input-title-seo.border-green-500 {
-  @apply border-green-500 focus:ring-2 focus:ring-green-200;
+  @apply border-admin-success focus:ring-2 focus:ring-admin-success-container;
 }
 
 .input-title-seo.border-yellow-500 {
-  @apply border-yellow-500 focus:ring-2 focus:ring-yellow-200;
+  @apply border-admin-warning focus:ring-2 focus:ring-admin-warning-container;
 }
 
 .input-title-seo.border-red-500 {
-  @apply border-red-500 focus:ring-2 focus:ring-red-200;
+  @apply border-admin-error focus:ring-2 focus:ring-admin-error-container;
 }
 
 /* ============================================================================

@@ -196,10 +196,10 @@ function StatusBadge({
 }) {
   const color =
     status === "pass"
-      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+      ? "bg-admin-success-container text-admin-on-success-container border-admin-success-container"
       : status === "warn"
-        ? "bg-amber-50 text-amber-700 border-amber-200"
-        : "bg-red-50 text-red-700 border-red-200";
+        ? "bg-admin-warning-container text-admin-on-warning-container border-admin-warning-container"
+        : "bg-admin-error-container text-admin-on-error-container border-admin-error-container";
   return (
     <span
       className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${color}`}
@@ -221,10 +221,10 @@ function CheckRow({
         ? "Perhatian"
         : "Gagal";
   return (
-    <div className="flex items-start justify-between gap-3 border-b border-stone-100 py-2.5 last:border-0">
+    <div className="flex items-start justify-between gap-3 border-b border-admin-outline-variant py-2.5 last:border-0">
       <div className="min-w-0">
-        <p className="text-[13px] font-medium text-stone-800">{label}</p>
-        <p className="mt-0.5 text-xs text-stone-500">{detail}</p>
+        <p className="text-[13px] font-medium text-admin-on-surface">{label}</p>
+        <p className="mt-0.5 text-xs text-admin-on-surface-variant">{detail}</p>
       </div>
       <StatusBadge status={status}>{badge}</StatusBadge>
     </div>
@@ -245,25 +245,25 @@ function CollapsibleSection({
   children: React.ReactNode;
 }) {
   return (
-    <div className="card overflow-hidden">
+    <div className="admin-card overflow-hidden">
       <button
         type="button"
         onClick={onToggle}
-        className="flex w-full items-center justify-between px-5 py-3.5 text-left transition-colors hover:bg-stone-50"
+        className="flex w-full items-center justify-between px-5 py-3.5 text-left transition-colors duration-150 hover:bg-admin-surface-low"
       >
-        <span className="text-sm font-semibold text-stone-900">
+        <span className="text-sm font-semibold text-admin-on-surface">
           {title}
         </span>
         <div className="flex items-center gap-2">
           {badge && (
-            <span className="text-xs text-stone-400">{badge}</span>
+            <span className="text-xs text-admin-on-surface-variant">{badge}</span>
           )}
-          <span className="text-stone-400 text-sm">
+          <span className="text-admin-on-surface-variant text-sm">
             {open ? "\u2212" : "+"}
           </span>
         </div>
       </button>
-      {open && <div className="border-t border-stone-100">{children}</div>}
+      {open && <div className="border-t border-admin-outline-variant">{children}</div>}
     </div>
   );
 }
@@ -450,22 +450,22 @@ export function SeoPanel({
   const score = Math.round((passed / items.length) * 100);
   const scoreColor =
     score >= 80
-      ? "text-emerald-600"
+      ? "text-admin-success"
       : score >= 50
-        ? "text-amber-600"
-        : "text-red-600";
+        ? "text-admin-warning"
+        : "text-admin-error";
   const barColor =
     score >= 80
-      ? "bg-emerald-500"
+      ? "bg-admin-success"
       : score >= 50
-        ? "bg-amber-500"
-        : "bg-red-500";
+        ? "bg-admin-warning"
+        : "bg-admin-error";
   const predicate =
     score >= 80
-      ? { label: "Sangat Baik", className: "bg-emerald-50 text-emerald-700 border-emerald-200" }
+      ? { label: "Sangat Baik", className: "bg-admin-success-container text-admin-on-success-container border-admin-success-container" }
       : score >= 50
-        ? { label: "Cukup", className: "bg-amber-50 text-amber-700 border-amber-200" }
-        : { label: "Perlu Perbaikan", className: "bg-red-50 text-red-700 border-red-200" };
+        ? { label: "Cukup", className: "bg-admin-warning-container text-admin-on-warning-container border-admin-warning-container" }
+        : { label: "Perlu Perbaikan", className: "bg-admin-error-container text-admin-on-error-container border-admin-error-container" };
 
   return (
     <div className="space-y-3">
@@ -478,11 +478,11 @@ export function SeoPanel({
       >
         <div className="px-5 pb-5 pt-4">
           <div className="flex items-baseline gap-3">
-            <p className={`font-serif text-4xl font-bold ${scoreColor}`}>
+            <p className={`text-4xl font-bold ${scoreColor}`}>
               {score}
               <span className="text-xl">%</span>
             </p>
-            <span className="text-xs text-stone-500">
+            <span className="text-xs text-admin-on-surface-variant">
               {passed}/{items.length} lolos
             </span>
             <span
@@ -491,14 +491,14 @@ export function SeoPanel({
               {predicate.label}
             </span>
           </div>
-          <p className="mt-2 text-xs text-stone-500">
+          <p className="mt-2 text-xs text-admin-on-surface-variant">
             {score >= 80
               ? "Sangat baik \u2014 artikel siap dipublikasikan."
               : score >= 50
                 ? "Cukup \u2014 perbaiki beberapa poin untuk hasil maksimal."
                 : "Perlu perbaikan \u2014 ikuti checklist di bawah."}
           </p>
-          <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-stone-100">
+          <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-admin-surface-low">
             <div
               className={`h-full rounded-full transition-all duration-300 ${barColor}`}
               style={{ width: `${score}%` }}
@@ -515,9 +515,9 @@ export function SeoPanel({
       >
         <div className="space-y-4 p-5">
           <div>
-            <label className="label">Template Layout</label>
+            <label className="admin-label">Template Layout</label>
             <select
-              className="select"
+              className="admin-select"
               value={template}
               onChange={(e) => onTemplateChange(e.target.value as ArticleTemplate)}
             >
@@ -527,39 +527,39 @@ export function SeoPanel({
                 </option>
               ))}
             </select>
-            <p className="mt-1.5 text-xs text-stone-500">
+            <p className="mt-1.5 text-xs text-admin-on-surface-variant">
               {
                 ARTICLE_TEMPLATES.find((t) => t.value === template)?.description
               }
             </p>
           </div>
           <div>
-            <label className="label">Focus Keyphrase</label>
+            <label className="admin-label">Focus Keyphrase</label>
             <input
-              className="input"
+              className="admin-input"
               value={focusKeyword}
               onChange={(e) => onFocusKeywordChange(e.target.value)}
               placeholder="cth: baju batik pria"
             />
             {kwFlag && (
-              <p className="mt-1 text-xs text-stone-500">
-                {result.keywordCount} kemunculan \u00b7 kepadatan{" "}
+              <p className="mt-1 text-xs text-admin-on-surface-variant">
+                {result.keywordCount} kemunculan · kepadatan{" "}
                 {result.density.toFixed(2)}%
               </p>
             )}
           </div>
           <div>
-            <label className="label">Slug URL</label>
+            <label className="admin-label">Slug URL</label>
             <input
-              className="input"
+              className="admin-input"
               value={slug}
               onChange={(e) => onSlugChange(e.target.value)}
             />
           </div>
           <div>
-            <label className="label">Kategori</label>
+            <label className="admin-label">Kategori</label>
             <select
-              className="select"
+              className="admin-select"
               value={categoryId}
               onChange={(e) => onCategoryChange(e.target.value)}
             >
@@ -572,7 +572,7 @@ export function SeoPanel({
             </select>
           </div>
           <div>
-            <label className="label">Gambar Utama</label>
+            <label className="admin-label">Gambar Utama</label>
             <ImageUpload
               value={coverImage}
               onChange={onCoverImageChange}
@@ -581,9 +581,9 @@ export function SeoPanel({
             />
             {coverImage && (
               <div className="mt-2">
-                <label className="label">Alt Text Gambar Utama</label>
+                <label className="admin-label">Alt Text Gambar Utama</label>
                 <input
-                  className="input"
+                  className="admin-input"
                   value={coverAlt}
                   onChange={(e) => onCoverAltChange(e.target.value)}
                   placeholder="Deskripsi singkat gambar (untuk SEO)"
@@ -592,7 +592,7 @@ export function SeoPanel({
             )}
           </div>
           <div>
-            <label className="label">Galeri Gambar (opsional)</label>
+            <label className="admin-label">Galeri Gambar (opsional)</label>
             <GalleryInput value={gallery} onChange={onGalleryChange} />
           </div>
         </div>

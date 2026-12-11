@@ -32,9 +32,9 @@ export function SerpPreview({
   );
 
   return (
-    <div className="rounded-xl border border-stone-200 bg-white p-4">
-      <div className="flex items-center gap-2 text-[11px] text-stone-500">
-        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-stone-200 text-[9px] font-bold text-stone-600">
+    <div className="rounded-xl border border-admin-outline-variant bg-admin-surface-card p-4">
+      <div className="flex items-center gap-2 text-[11px] text-admin-on-surface-variant">
+        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-admin-surface-low text-[9px] font-bold text-admin-on-surface">
           {siteName?.trim().charAt(0).toUpperCase() ||
             domain.charAt(0).toUpperCase()}
         </span>
@@ -46,9 +46,11 @@ export function SerpPreview({
         {serpTitle}
       </p>
       <p className="truncate break-all text-sm text-[#006621]">{url}</p>
-      <p className="mt-1 text-[13px] leading-snug text-stone-600">{desc}</p>
+      <p className="mt-1 text-[13px] leading-snug text-admin-on-surface-variant">
+        {desc}
+      </p>
       <svg
-        className="mt-3 h-6 w-6 text-stone-400"
+        className="mt-3 h-6 w-6 text-admin-on-surface-variant"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

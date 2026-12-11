@@ -44,17 +44,17 @@ export function TagInput({
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-2 py-1.5 transition-colors focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/20">
+      <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-admin-outline-variant bg-admin-surface-card px-2 py-1.5 transition-colors duration-150 focus-within:border-admin-accent focus-within:ring-2 focus-within:ring-admin-accent/20">
         {tags.map((tag) => (
           <span
             key={tag}
-            className="inline-flex items-center gap-1 rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-700"
+            className="inline-flex items-center gap-1 rounded-full bg-admin-surface-low px-2.5 py-1 text-xs font-medium text-admin-on-surface"
           >
             {tag}
             <button
               type="button"
               onClick={() => removeTag(tag)}
-              className="text-stone-400 transition-colors hover:text-red-600"
+              className="text-admin-on-surface-variant transition-colors duration-150 hover:text-admin-error"
               aria-label={`Hapus tag ${tag}`}
             >
               ×
@@ -62,7 +62,7 @@ export function TagInput({
           </span>
         ))}
         <input
-          className="min-w-[120px] flex-1 border-none bg-transparent px-1 py-1 text-sm text-stone-900 outline-none placeholder:text-stone-400"
+          className="min-w-[120px] flex-1 border-none bg-transparent px-1 py-1 text-sm text-admin-on-surface outline-none placeholder:text-admin-on-surface-variant"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}

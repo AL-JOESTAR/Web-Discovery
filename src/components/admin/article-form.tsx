@@ -129,16 +129,16 @@ export function ArticleForm({
   return (
     <form onSubmit={handleSubmit}>
       {error && (
-        <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+        <p className="mb-4 rounded-lg border border-admin-error-container bg-admin-error-container p-3 text-sm text-admin-error">
           {error}
         </p>
       )}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr),400px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
         {/* Kolom kiri — editor konten */}
         <div className="space-y-6">
-          <div className="card p-5">
-            <label className="label text-lg font-semibold text-stone-900">
+          <div className="admin-card p-5">
+            <label className="mb-1.5 block text-base font-semibold text-admin-on-surface">
               Judul Artikel *
             </label>
             <input
@@ -151,7 +151,7 @@ export function ArticleForm({
               required
               placeholder="Tulis judul yang menarik dan mengandung keyword utama..."
             />
-            <p className="mt-1.5 text-xs text-stone-500">
+            <p className="mt-1.5 text-xs text-admin-on-surface-variant">
               {title.trim().length}/60 karakter
               {focusKeyword.trim() &&
                 (title.toLowerCase().includes(focusKeyword.trim().toLowerCase())
@@ -160,39 +160,39 @@ export function ArticleForm({
             </p>
           </div>
 
-          <div className="card p-5">
-            <label className="label">Meta Description</label>
+          <div className="admin-card p-5">
+            <label className="admin-label">Meta Description</label>
             <textarea
-              className="textarea"
+              className="admin-textarea"
               rows={3}
               value={seoDescription}
               onChange={(e) => setSeoDescription(e.target.value)}
-              placeholder="Deskripsi singkat 120\u2013155 karakter yang memikat & mengandung keyword..."
+              placeholder="Deskripsi singkat 120–155 karakter yang memikat & mengandung keyword..."
             />
-            <p className="mt-1.5 text-xs text-stone-500">
+            <p className="mt-1.5 text-xs text-admin-on-surface-variant">
               {seoDescription.trim().length}/155 karakter
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-[1fr,1.4fr]">
-            <div className="card p-5">
-              <label className="label">Excerpt (ringkasan)</label>
+          <div className="grid gap-6 md:grid-cols-[1fr_1.4fr]">
+            <div className="admin-card p-5">
+              <label className="admin-label">Excerpt (ringkasan)</label>
               <textarea
-                className="textarea"
+                className="admin-textarea"
                 rows={4}
                 value={excerpt}
                 onChange={(e) => setExcerpt(e.target.value)}
                 placeholder="Ringkasan singkat untuk ditampilkan di kartu artikel..."
               />
             </div>
-            <div className="card p-5">
-              <label className="label">Tags (dipisah koma)</label>
+            <div className="admin-card p-5">
+              <label className="admin-label">Tags (dipisah koma)</label>
               <TagInput
                 value={seoKeywords}
                 onChange={setSeoKeywords}
                 placeholder="Ketik tag lalu Enter..."
               />
-              <p className="mt-1.5 text-xs text-stone-500">
+              <p className="mt-1.5 text-xs text-admin-on-surface-variant">
                 {seoKeywords
                   ? `${seoKeywords.split(",").filter((t) => t.trim()).length} tag`
                   : "Tambahkan tag untuk membantu mesin pencari."}
@@ -200,11 +200,11 @@ export function ArticleForm({
             </div>
           </div>
 
-          <div className="card overflow-hidden">
-            <div className="flex items-center justify-between border-b border-stone-100 px-5 py-3">
-              <h2 className="text-sm font-semibold text-stone-900">Konten</h2>
+          <div className="admin-card overflow-hidden">
+            <div className="flex items-center justify-between border-b border-admin-outline-variant px-5 py-3">
+              <h2 className="text-sm font-semibold text-admin-on-surface">Konten</h2>
               {focusKeyword.trim() && (
-                <span className="rounded-full bg-yellow-100 px-2 py-0.5 text-[11px] font-semibold text-yellow-800">
+                <span className="rounded-full bg-admin-warning-container px-2 py-0.5 text-[11px] font-semibold text-admin-on-warning-container">
                   Keyword: {focusKeyword}
                 </span>
               )}
@@ -215,8 +215,8 @@ export function ArticleForm({
               onChangeJson={setContentJson}
               focusKeyword={focusKeyword}
             />
-            <div className="border-t border-stone-100 p-5">
-              <h3 className="mb-3 text-sm font-semibold text-stone-900">
+            <div className="border-t border-admin-outline-variant p-5">
+              <h3 className="mb-3 text-sm font-semibold text-admin-on-surface">
                 Gambar per Bagian (setiap H2)
               </h3>
               <SectionImagesInput
@@ -255,15 +255,15 @@ export function ArticleForm({
       </div>
 
       {/* Presentasi di Google — full width */}
-      <div className="card mt-6">
-        <div className="flex items-center justify-between border-b border-stone-100 px-5 py-3">
-          <h2 className="text-sm font-semibold text-stone-900">
+      <div className="admin-card mt-6">
+        <div className="flex items-center justify-between border-b border-admin-outline-variant px-5 py-3">
+          <h2 className="text-sm font-semibold text-admin-on-surface">
             Presentasi di Google
           </h2>
-          <span className="text-xs text-stone-400">live preview</span>
+          <span className="text-xs text-admin-on-surface-variant">live preview</span>
         </div>
         <div className="p-5">
-          <p className="mb-3 text-xs text-stone-500">
+          <p className="mb-3 text-xs text-admin-on-surface-variant">
             Berikut cara artikel tampil di mesin pencari. Perubahan tampil secara real-time saat kamu mengetik.
           </p>
           <SerpPreview
@@ -283,8 +283,8 @@ export function ArticleForm({
             type="button"
             disabled={isPending}
             onClick={() => setStatus("draft")}
-            className={`btn ${
-              status === "draft" ? "btn-primary" : "btn-ghost"
+            className={`${
+              status === "draft" ? "admin-btn" : "admin-btn-ghost"
             }`}
           >
             Simpan Draft
@@ -293,8 +293,8 @@ export function ArticleForm({
             type="button"
             disabled={isPending}
             onClick={() => setStatus("published")}
-            className={`btn ${
-              status === "published" ? "btn-primary" : "btn-ghost"
+            className={`${
+              status === "published" ? "admin-btn" : "admin-btn-ghost"
             }`}
           >
             Publish
@@ -303,7 +303,7 @@ export function ArticleForm({
         <button
           type="submit"
           disabled={isPending || !title}
-          className="btn-primary disabled:opacity-50"
+          className="admin-btn"
         >
           {isPending ? "Menyimpan..." : article ? "Simpan Perubahan" : "Simpan"}
         </button>

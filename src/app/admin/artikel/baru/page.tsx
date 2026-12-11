@@ -1,6 +1,7 @@
 import { getAllCategories, getSiteSettingsAdmin } from "@/lib/admin-db";
 import { slugify } from "@/lib/utils";
 import { ArticleForm } from "@/components/admin/article-form";
+import { AdminPageHeader } from "@/components/admin/admin-page-header";
 
 export default async function AdminNewArticlePage({
   searchParams,
@@ -19,22 +20,18 @@ export default async function AdminNewArticlePage({
   const siteDomain = (settings?.domain as string) ?? "";
 
   return (
-    <div>
-      <h1 className="text-2xl font-serif font-bold text-stone-900">
-        Tulis Artikel Baru
-      </h1>
-      <p className="mt-1 text-sm text-stone-500">
-        Simpan sebagai draft atau langsung publish.
-      </p>
-      <div className="mt-6">
-        <ArticleForm
-          categories={categories}
-          prefillTitle={prefillTitle}
-          prefillSlug={prefillSlug}
-          siteName={siteName}
-          siteDomain={siteDomain}
-        />
-      </div>
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
+      <AdminPageHeader
+        title="Tulis Artikel Baru"
+        subtitle="Simpan sebagai draft atau langsung publish."
+      />
+      <ArticleForm
+        categories={categories}
+        prefillTitle={prefillTitle}
+        prefillSlug={prefillSlug}
+        siteName={siteName}
+        siteDomain={siteDomain}
+      />
     </div>
   );
 }

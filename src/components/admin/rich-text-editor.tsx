@@ -70,9 +70,9 @@ export function RichTextEditor({
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-stone-300 bg-white focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/20">
+    <div className="overflow-hidden rounded-xl border border-admin-outline-variant bg-admin-surface-card focus-within:border-admin-accent focus-within:ring-2 focus-within:ring-admin-accent/20">
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center gap-1 border-b border-stone-200 bg-stone-50 px-3 py-2">
+      <div className="flex flex-wrap items-center gap-1 border-b border-admin-outline-variant bg-admin-surface-low px-3 py-2">
         {mode === "visual" && (
           <>
             <ToolbarButton
@@ -96,7 +96,7 @@ export function RichTextEditor({
             >
               <span className="underline">U</span>
             </ToolbarButton>
-            <div className="mx-1 h-5 w-px bg-stone-300" />
+            <div className="mx-1 h-5 w-px bg-admin-outline-variant" />
             {[1, 2, 3].map((level) => (
               <ToolbarButton
                 key={level}
@@ -113,7 +113,7 @@ export function RichTextEditor({
                 H{level}
               </ToolbarButton>
             ))}
-            <div className="mx-1 h-5 w-px bg-stone-300" />
+            <div className="mx-1 h-5 w-px bg-admin-outline-variant" />
             <ToolbarButton
               onClick={() => editor.chain().focus().toggleBulletList().run()}
               active={editor.isActive("bulletList")}
@@ -142,7 +142,7 @@ export function RichTextEditor({
             >
               &lt;/&gt;
             </ToolbarButton>
-            <div className="mx-1 h-5 w-px bg-stone-300" />
+            <div className="mx-1 h-5 w-px bg-admin-outline-variant" />
             <ToolbarButton
               onClick={() => {
                 const url = window.prompt("URL:");
@@ -182,7 +182,7 @@ export function RichTextEditor({
             >
               🖼
             </ToolbarButton>
-            <div className="mx-1 h-5 w-px bg-stone-300" />
+            <div className="mx-1 h-5 w-px bg-admin-outline-variant" />
             <ToolbarButton
               onClick={() => editor.chain().focus().setHorizontalRule().run()}
               title="Horizontal Rule"
@@ -217,7 +217,7 @@ export function RichTextEditor({
             onChangeHtml(e.target.value);
           }}
           spellCheck={false}
-          className="block w-full min-h-[300px] resize-y bg-transparent p-4 font-mono text-sm leading-relaxed text-stone-800 focus:outline-none"
+          className="block w-full min-h-[300px] resize-y bg-transparent p-4 font-mono text-sm leading-relaxed text-admin-on-surface focus:outline-none"
           placeholder="<h2>Judul</h2><p>Konten paragraf...</p>"
         />
       )}
@@ -241,10 +241,10 @@ function ToolbarButton({
       type="button"
       onClick={onClick}
       title={title}
-      className={`flex h-8 w-8 items-center justify-center rounded text-sm transition-colors ${
+      className={`flex h-11 w-11 items-center justify-center rounded text-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-accent md:h-8 md:w-8 ${
         active
-          ? "bg-accent/10 text-accent"
-          : "text-stone-500 hover:bg-stone-200 hover:text-stone-800"
+          ? "bg-admin-accent-container text-admin-on-accent-container"
+          : "text-admin-on-surface-variant hover:bg-admin-surface-card hover:text-admin-on-surface"
       }`}
     >
       {children}

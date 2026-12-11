@@ -20,7 +20,7 @@ export function GalleryInput({
   return (
     <div className="space-y-3">
       {value.map((item, index) => (
-        <div key={index} className="rounded-xl border border-stone-200 p-3">
+        <div key={index} className="rounded-xl border border-admin-outline-variant p-3">
           <ImageUpload
             value={item.url}
             onChange={(url) => updateItem(index, { url })}
@@ -28,14 +28,14 @@ export function GalleryInput({
             onAltAutoFill={(alt) => updateItem(index, { alt })}
           />
           <input
-            className="input mt-2 text-xs"
+            className="admin-input mt-2 text-xs"
             value={item.alt ?? ""}
             onChange={(e) => updateItem(index, { alt: e.target.value })}
             placeholder="Alt text untuk gambar ini (opsional)"
           />
           <button
             type="button"
-            className="mt-2 text-xs font-medium text-red-600 hover:underline"
+            className="mt-2 min-h-11 text-xs font-medium text-admin-error hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-accent"
             onClick={() => removeItem(index)}
           >
             Hapus gambar ini
@@ -43,14 +43,14 @@ export function GalleryInput({
         </div>
       ))}
       {value.length === 0 && (
-        <p className="rounded-lg bg-stone-50 p-3 text-sm text-stone-400">
+        <p className="rounded-lg bg-admin-surface-low p-3 text-sm text-admin-on-surface-variant">
           Belum ada gambar galeri. Tambahkan untuk tampilan template Hero /
           Majalah.
         </p>
       )}
       <button
         type="button"
-        className="btn-ghost w-full text-xs"
+        className="admin-btn-ghost w-full text-xs"
         onClick={() => onChange([...value, { url: "", alt: "" }])}
       >
         + Tambah Gambar

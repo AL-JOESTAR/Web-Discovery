@@ -58,7 +58,7 @@ export function SectionImagesInput({
 
   if (headings.length === 0) {
     return (
-      <p className="rounded-lg bg-stone-50 p-3 text-sm text-stone-400">
+      <p className="rounded-lg bg-admin-surface-low p-3 text-sm text-admin-on-surface-variant">
         Belum ada heading H2 di konten. Tambahkan heading agar setiap bagian
         bisa diberi gambar ilustrasi.
       </p>
@@ -67,7 +67,7 @@ export function SectionImagesInput({
 
   return (
     <div className="space-y-3">
-      <p className="text-xs text-stone-500">
+      <p className="text-xs text-admin-on-surface-variant">
         Sisipkan satu gambar ilustrasi untuk setiap bagian (H2). Gambar
         otomatis tersebar ke kiri/kanan teks secara bergantian saat tampil di
         situs.
@@ -75,10 +75,10 @@ export function SectionImagesInput({
       {rows.map((row, i) => (
         <div
           key={row.index}
-          className="rounded-xl border border-stone-200 p-3"
+          className="rounded-xl border border-admin-outline-variant p-3"
         >
-          <p className="mb-2 flex items-baseline gap-2 text-xs font-semibold text-stone-500">
-            <span className="rounded bg-stone-100 px-1.5 py-0.5 text-stone-600">
+          <p className="mb-2 flex items-baseline gap-2 text-xs font-semibold text-admin-on-surface-variant">
+            <span className="rounded bg-admin-surface-low px-1.5 py-0.5 text-admin-on-surface">
               {i + 1}
             </span>
             <span className="truncate">{row.heading}</span>
@@ -90,13 +90,13 @@ export function SectionImagesInput({
             onAltAutoFill={(alt) => updateRow(i, { alt })}
           />
           <input
-            className="input mt-2 text-xs"
+            className="admin-input mt-2 text-xs"
             value={row.alt}
             onChange={(e) => updateRow(i, { alt: e.target.value })}
             placeholder="Alt text untuk SEO (deskripsi singkat gambar)"
           />
           <input
-            className="input mt-2 text-xs"
+            className="admin-input mt-2 text-xs"
             value={row.caption}
             onChange={(e) => updateRow(i, { caption: e.target.value })}
             placeholder="Caption (opsional)"
