@@ -141,7 +141,7 @@ export function ThemeEditor({
             key={preset.name}
             type="button"
             onClick={() => onChange({ ...preset.theme })}
-            className="rounded-full border border-stone-300 bg-stone-50 px-3 py-1 text-xs font-medium text-stone-600 transition-colors hover:border-accent hover:text-accent"
+            className="rounded-full border border-admin-outline-variant bg-admin-surface-low px-3 py-1 text-xs font-medium text-admin-on-surface transition-colors duration-150 hover:border-admin-accent hover:text-admin-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-accent"
           >
             {preset.name}
           </button>
@@ -150,7 +150,7 @@ export function ThemeEditor({
           type="button"
           onClick={() => onChange({ ...DEFAULT_THEME })}
           disabled={isDefault}
-          className="disabled:opacity-40 text-xs font-medium text-stone-500 underline-offset-2 hover:underline"
+          className="min-h-11 text-xs font-medium text-admin-on-surface-variant underline-offset-2 hover:underline disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-accent"
         >
           Reset ke warna default
         </button>
@@ -163,18 +163,22 @@ export function ThemeEditor({
               type="color"
               value={toHex(value[token.key])}
               onChange={(e) => setToken(token.key, e.target.value)}
-              className="h-9 w-12 cursor-pointer rounded-md border border-stone-200 bg-white p-1"
+              className="h-11 w-14 cursor-pointer rounded-[6px] border border-admin-outline-variant bg-admin-surface-card p-1"
               aria-label={token.label}
             />
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-medium text-stone-700">{token.label}</p>
-              <p className="font-mono text-xs text-stone-400">{token.cssVar}</p>
+              <p className="text-xs font-medium text-admin-on-surface">
+                {token.label}
+              </p>
+              <p className="font-mono text-xs text-admin-on-surface-variant">
+                {token.cssVar}
+              </p>
             </div>
             <input
               type="text"
               value={value[token.key]}
               onChange={(e) => setToken(token.key, e.target.value)}
-              className="input w-28"
+              className="admin-input w-28"
               spellCheck={false}
             />
           </div>
@@ -187,19 +191,19 @@ export function ThemeEditor({
           onClick={() => setApplied((a) => !a)}
           className={
             applied
-              ? "rounded-full border border-amber-600 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-700"
-              : "rounded-full border border-stone-300 px-3 py-1 text-xs font-medium text-stone-600 transition-colors hover:border-accent hover:text-accent"
+              ? "min-h-11 rounded-full border border-admin-warning bg-admin-warning-container px-3 py-1 text-xs font-medium text-admin-on-warning-container"
+              : "min-h-11 rounded-full border border-admin-outline-variant px-3 py-1 text-xs font-medium text-admin-on-surface transition-colors duration-150 hover:border-admin-accent hover:text-admin-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-accent"
           }
         >
           {applied ? "Pulihkan preview sementara" : "Terapkan sementara (preview)"}
         </button>
-        <span className="text-xs text-stone-400">
+        <span className="text-xs text-admin-on-surface-variant">
           Warna langsung terlihat saat diedit tanpa harus simpan.
         </span>
       </div>
 
       <div
-        className="overflow-hidden rounded-xl border border-stone-200 shadow-sm"
+        className="overflow-hidden rounded-xl border border-admin-outline-variant"
         style={previewStyle}
       >
         <div

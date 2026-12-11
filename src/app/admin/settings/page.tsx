@@ -1,5 +1,7 @@
 import { getSiteSettingsAdmin } from "@/lib/admin-db";
 import { SettingsForm } from "@/components/admin/settings-form";
+import { AdminPageHeader } from "@/components/admin/admin-page-header";
+import { Icon } from "@/components/admin/icons";
 import type { SiteSettings } from "@/lib/types";
 
 export default async function AdminSettingsPage() {
@@ -9,22 +11,26 @@ export default async function AdminSettingsPage() {
     : null;
 
   return (
-    <div>
-      <h1 className="text-2xl font-serif font-bold text-stone-900">
-        Pengaturan
-      </h1>
-      <p className="mt-1 text-sm text-stone-500">
-        Konfigurasi website, SEO global, dan landing page.
-      </p>
-      <div className="mt-6">
-        {!initial && (
-          <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
+      <AdminPageHeader
+        title="Pengaturan"
+        subtitle="Konfigurasi website, SEO global, dan landing page."
+      />
+
+      {!initial && (
+        <div
+          role="alert"
+          className="flex items-start gap-3 rounded-xl border border-admin-outline-variant bg-admin-warning-container p-4 text-sm text-admin-on-warning-container"
+        >
+          <Icon name="error" className="mt-0.5 h-5 w-5 shrink-0" />
+          <p>
             Belum ada pengaturan tersimpan. Isi form ini lalu simpan — landing
             page akan otomatis menggunakan default.
-          </div>
-        )}
-        <SettingsForm initial={initial} />
-      </div>
+          </p>
+        </div>
+      )}
+
+      <SettingsForm initial={initial} />
     </div>
   );
 }
