@@ -43,18 +43,18 @@ export function CategoryForm({ category }: { category?: Category }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="card max-w-2xl space-y-4 p-5">
+    <form onSubmit={handleSubmit} className="admin-card max-w-2xl space-y-4 p-5">
       {error && (
-        <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>
+        <p className="rounded-lg border border-admin-error-container bg-admin-error-container p-3 text-sm text-admin-error">{error}</p>
       )}
       <div>
-        <label className="label">Nama *</label>
-        <input className="input" value={name} onChange={handleNameChange} required />
+        <label className="admin-label">Nama *</label>
+        <input className="admin-input" value={name} onChange={handleNameChange} required />
       </div>
       <div>
-        <label className="label">Slug</label>
+        <label className="admin-label">Slug</label>
         <input
-          className="input"
+          className="admin-input"
           value={slug}
           onChange={(e) => {
             setSlug(e.target.value);
@@ -63,22 +63,22 @@ export function CategoryForm({ category }: { category?: Category }) {
         />
       </div>
       <div>
-        <label className="label">Deskripsi</label>
+        <label className="admin-label">Deskripsi</label>
         <textarea
-          className="textarea"
+          className="admin-textarea"
           rows={3}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
         />
       </div>
       <div>
-        <label className="label">SEO Title</label>
-        <input className="input" value={seoTitle} onChange={(e) => setSeoTitle(e.target.value)} />
+        <label className="admin-label">SEO Title</label>
+        <input className="admin-input" value={seoTitle} onChange={(e) => setSeoTitle(e.target.value)} />
       </div>
       <div>
-        <label className="label">SEO Description</label>
+        <label className="admin-label">SEO Description</label>
         <textarea
-          className="textarea"
+          className="admin-textarea"
           rows={2}
           value={seoDescription}
           onChange={(e) => setSeoDescription(e.target.value)}
@@ -88,14 +88,14 @@ export function CategoryForm({ category }: { category?: Category }) {
         <button
           type="button"
           onClick={() => router.push("/admin/kategori")}
-          className="btn-ghost"
+          className="admin-btn-ghost"
         >
           Batal
         </button>
         <button
           type="submit"
           disabled={isPending || !name}
-          className="btn-primary disabled:opacity-50"
+          className="admin-btn"
         >
           {isPending ? "Menyimpan..." : category ? "Simpan Perubahan" : "Simpan"}
         </button>

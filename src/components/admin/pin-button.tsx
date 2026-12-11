@@ -28,10 +28,10 @@ export function PinButton({
       aria-pressed={pinned}
       aria-label={pinned ? "Lepas sematan" : "Sematkan catatan"}
       title={pinned ? "Lepas sematan" : "Sematkan catatan"}
-      className={`rounded-lg p-1.5 transition-colors disabled:opacity-50 ${
+      className={`flex h-11 w-11 items-center justify-center rounded-[6px] transition-colors duration-150 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-accent ${
         pinned
-          ? "text-accent hover:bg-accent/10"
-          : "text-stone-400 hover:bg-stone-100 hover:text-stone-700"
+          ? "bg-admin-accent-container text-admin-on-accent-container"
+          : "text-admin-on-surface-variant hover:bg-admin-surface-low hover:text-admin-on-surface"
       }`}
     >
       <svg

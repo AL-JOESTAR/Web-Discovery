@@ -3,58 +3,65 @@ import { getAllNotes } from "@/lib/admin-db";
 import { formatDate } from "@/lib/utils";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { PinButton } from "@/components/admin/pin-button";
+import { AdminPageHeader } from "@/components/admin/admin-page-header";
+import { EmptyState } from "@/components/admin/empty-state";
+import { Icon } from "@/components/admin/icons";
+
+const WRAP = "mx-auto flex w-full max-w-6xl flex-col gap-6";
 
 export default async function AdminNotesPage() {
   const notes = await getAllNotes();
 
   return (
-    <div>
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-serif font-bold text-stone-900">
-            Catatan
-          </h1>
-          <p className="mt-1 text-sm text-stone-500">
-            {notes.length} catatan tersimpan. Dibagikan ke semua admin.
-          </p>
-        </div>
-        <Link href="/admin/catatan/baru" className="btn-primary">
-          + Tambah Catatan
-        </Link>
-      </div>
+    <div className={WRAP}>
+      <AdminPageHeader
+        title="Catatan"
+        subtitle={`${notes.length} catatan tersimpan. Dibagikan ke semua admin.`}
+        action={
+          <Link href="/admin/catatan/baru" className="admin-btn">
+            <Icon name="add" className="h-5 w-5" />
+            Tambah Catatan
+          </Link>
+        }
+      />
 
       {notes.length === 0 ? (
-        <div className="mt-8 rounded-xl border border-dashed border-stone-300 bg-white p-12 text-center">
-          <p className="font-serif text-lg text-stone-500">
-            Belum ada catatan.
-          </p>
-          <Link href="/admin/catatan/baru" className="btn-primary mt-4">
-            Tambah Catatan Pertama
-          </Link>
-        </div>
+        <EmptyState
+          icon={<Icon name="edit-note" className="h-6 w-6" />}
+          title="Belum ada catatan"
+          description="Catatan yang dibuat di sini dibagikan ke semua admin."
+          action={
+            <Link href="/admin/catatan/baru" className="admin-btn">
+              Tambah Catatan Pertama
+            </Link>
+          }
+        />
       ) : (
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {notes.map((note) => (
-            <div key={note.id} className="card flex flex-col p-4">
+            <div
+              key={note.id}
+              className="admin-card flex flex-col p-4 transition-colors duration-150 hover:border-admin-outline"
+            >
               <div className="flex items-start justify-between gap-2">
-                <h2 className="min-w-0 break-words font-serif text-base font-semibold text-stone-900">
+                <h2 className="min-w-0 break-words text-base font-semibold text-admin-on-surface">
                   {note.title}
                 </h2>
                 <PinButton id={note.id} pinned={note.pinned} />
               </div>
               {note.content && (
-                <p className="mt-2 line-clamp-5 whitespace-pre-wrap text-sm leading-relaxed text-stone-600">
+                <p className="mt-2 line-clamp-5 whitespace-pre-wrap text-sm leading-relaxed text-admin-on-surface-variant">
                   {note.content}
                 </p>
               )}
-              <div className="mt-auto flex items-center justify-between gap-2 border-t border-stone-100 pt-3">
-                <span className="text-xs text-stone-400">
+              <div className="mt-auto flex items-center justify-between gap-2 border-t border-admin-outline-variant pt-3">
+                <span className="text-xs tabular-nums text-admin-on-surface-variant">
                   Diperbarui {formatDate(note.updated_at)}
                 </span>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2">
                   <Link
                     href={`/admin/catatan/${note.id}`}
-                    className="text-xs font-medium text-accent hover:underline"
+                    className="admin-btn-xs"
                   >
                     Edit
                   </Link>

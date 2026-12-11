@@ -3,6 +3,7 @@ import { getCategoryById } from "@/lib/admin-db";
 import { CategoryForm } from "@/components/admin/category-form";
 import { GuideCard } from "@/components/admin/guide-card";
 import { GUIDE_KATEGORI } from "@/lib/guides";
+import { AdminPageHeader } from "@/components/admin/admin-page-header";
 
 export default async function AdminEditCategoryPage({
   params,
@@ -14,16 +15,10 @@ export default async function AdminEditCategoryPage({
   if (!category) notFound();
 
   return (
-    <div>
-      <h1 className="text-2xl font-serif font-bold text-stone-900">
-        Edit Kategori
-      </h1>
-      <div className="mt-6">
-        <GuideCard guide={GUIDE_KATEGORI} />
-      </div>
-      <div className="mt-4">
-        <CategoryForm category={category} />
-      </div>
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
+      <AdminPageHeader title="Edit Kategori" />
+      <GuideCard guide={GUIDE_KATEGORI} />
+      <CategoryForm category={category} />
     </div>
   );
 }

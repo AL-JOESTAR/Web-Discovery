@@ -3,77 +3,96 @@ import { getAllPages } from "@/lib/admin-db";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { GuideCard } from "@/components/admin/guide-card";
 import { GUIDE_HALAMAN } from "@/lib/guides";
+import { AdminPageHeader } from "@/components/admin/admin-page-header";
+import { EmptyState } from "@/components/admin/empty-state";
+import { StatusBadge } from "@/components/admin/status-badge";
+import { Icon } from "@/components/admin/icons";
+
+const WRAP = "mx-auto flex w-full max-w-6xl flex-col gap-6";
 
 export default async function AdminPagesPage() {
   const pages = await getAllPages();
 
   return (
-    <div>
+    <div className={WRAP}>
+      <AdminPageHeader
+        title="Halaman"
+        subtitle="Halaman statis seperti Tentang, Kontak, dll."
+        action={
+          <Link href="/admin/pages/baru" className="admin-btn">
+            <Icon name="add" className="h-5 w-5" />
+            Tambah Halaman
+          </Link>
+        }
+      />
+
       <GuideCard guide={GUIDE_HALAMAN} defaultOpen />
 
-      <div className="mt-6 flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-serif font-bold text-stone-900">
-            Halaman
-          </h1>
-          <p className="mt-1 text-sm text-stone-500">
-            Halaman statis seperti Tentang, Kontak, dll.
-          </p>
-        </div>
-        <Link href="/admin/pages/baru" className="btn-primary">
-          + Tambah Halaman
-        </Link>
-      </div>
-
       {pages.length === 0 ? (
-        <div className="mt-8 rounded-xl border border-dashed border-stone-300 bg-white p-12 text-center">
-          <p className="font-serif text-lg text-stone-500">Belum ada halaman.</p>
-        </div>
+        <EmptyState
+          icon={<Icon name="description" className="h-6 w-6" />}
+          title="Belum ada halaman"
+          description="Buat halaman statis pertama seperti Tentang atau Kontak."
+          action={
+            <Link href="/admin/pages/baru" className="admin-btn">
+              Tambah Halaman
+            </Link>
+          }
+        />
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-xl border border-stone-200 bg-white">
+        <div className="admin-card overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-stone-200 bg-stone-50">
+            <thead className="bg-admin-surface-low border-b border-admin-outline-variant">
               <tr>
-                <th className="px-4 py-3 font-medium text-stone-500">Judul</th>
-                <th className="hidden px-4 py-3 font-medium text-stone-500 sm:table-cell">
+                <th
+                  scope="col"
+                  className="px-4 py-3 text-xs font-medium text-admin-on-surface"
+                >
+                  Judul
+                </th>
+                <th
+                  scope="col"
+                  className="hidden px-4 py-3 text-xs font-medium text-admin-on-surface sm:table-cell"
+                >
                   Slug
                 </th>
-                <th className="hidden px-4 py-3 font-medium text-stone-500 sm:table-cell">
+                <th
+                  scope="col"
+                  className="hidden px-4 py-3 text-xs font-medium text-admin-on-surface sm:table-cell"
+                >
                   Status
                 </th>
-                <th className="px-4 py-3 text-right font-medium text-stone-500">
+                <th
+                  scope="col"
+                  className="px-4 py-3 text-right text-xs font-medium text-admin-on-surface"
+                >
                   Aksi
                 </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-admin-outline-variant">
               {pages.map((page) => (
                 <tr
                   key={page.id}
-                  className="border-b border-stone-100 last:border-0"
+                  className="transition-colors duration-150 hover:bg-admin-surface-low"
                 >
-                  <td className="px-4 py-3 font-medium text-stone-900">
+                  <td className="px-4 py-3 font-semibold text-admin-on-surface">
                     {page.title}
                   </td>
-                  <td className="hidden px-4 py-3 text-stone-400 sm:table-cell">
+                  <td className="hidden px-4 py-3 text-[13px] leading-[18px] text-admin-on-surface-variant sm:table-cell">
                     /{page.slug}
                   </td>
                   <td className="hidden px-4 py-3 sm:table-cell">
-                    <span
-                      className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium ${
-                        page.published
-                          ? "bg-emerald-50 text-emerald-700"
-                          : "bg-stone-100 text-stone-600"
-                      }`}
-                    >
-                      {page.published ? "Publish" : "Unpublish"}
-                    </span>
+                    <StatusBadge
+                      kind={page.published ? "publish" : "draft"}
+                      label={page.published ? "Publish" : "Unpublish"}
+                    />
                   </td>
-                  <td className="px-4 py-3">
-                    <div className="flex items-center justify-end gap-3">
+                  <td className="px-4 py-3 text-right">
+                    <div className="inline-flex items-center justify-end gap-2">
                       <Link
                         href={`/admin/pages/${page.id}`}
-                        className="text-xs font-medium text-accent hover:underline"
+                        className="admin-btn-xs"
                       >
                         Edit
                       </Link>

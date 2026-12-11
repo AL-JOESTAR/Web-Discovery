@@ -52,24 +52,24 @@ export function PageForm({ page }: { page?: Page }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-5 max-w-5xl">
       {error && (
-        <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>
+        <p className="rounded-lg border border-admin-error-container bg-admin-error-container p-3 text-sm text-admin-error">{error}</p>
       )}
 
-      <div className="card p-5">
+      <div className="admin-card p-5">
         <div className="grid gap-4 md:grid-cols-2">
           <div className="md:col-span-2">
-            <label className="label">Judul *</label>
+            <label className="admin-label">Judul *</label>
             <input
-              className="input"
+              className="admin-input"
               value={title}
               onChange={handleTitleChange}
               required
             />
           </div>
           <div>
-            <label className="label">Slug</label>
+            <label className="admin-label">Slug</label>
             <input
-              className="input"
+              className="admin-input"
               value={slug}
               onChange={(e) => {
                 setSlug(e.target.value);
@@ -83,16 +83,16 @@ export function PageForm({ page }: { page?: Page }) {
                 type="checkbox"
                 checked={published}
                 onChange={(e) => setPublished(e.target.checked)}
-                className="accent-accent"
+                className="accent-admin-accent"
               />
-              <span className="text-sm text-stone-700">Dipublikasikan</span>
+              <span className="text-sm text-admin-on-surface">Dipublikasikan</span>
             </label>
           </div>
         </div>
       </div>
 
-      <div className="card p-5">
-        <h2 className="mb-3 text-sm font-semibold text-stone-900">Konten</h2>
+      <div className="admin-card p-5">
+        <h2 className="mb-3 text-sm font-semibold text-admin-on-surface">Konten</h2>
         <RichTextEditor
           initialContent={page?.content_html ?? ""}
           onChangeHtml={setContentHtml}
@@ -100,24 +100,24 @@ export function PageForm({ page }: { page?: Page }) {
         />
       </div>
 
-      <div className="card p-5">
-        <h2 className="mb-3 text-sm font-semibold text-stone-900">
+      <div className="admin-card p-5">
+        <h2 className="mb-3 text-sm font-semibold text-admin-on-surface">
           SEO (opsional)
         </h2>
         <div className="grid gap-4">
           <div>
-            <label className="label">SEO Title</label>
+            <label className="admin-label">SEO Title</label>
             <input
-              className="input"
+              className="admin-input"
               value={seoTitle}
               onChange={(e) => setSeoTitle(e.target.value)}
               placeholder={title}
             />
           </div>
           <div>
-            <label className="label">SEO Description</label>
+            <label className="admin-label">SEO Description</label>
             <textarea
-              className="textarea"
+              className="admin-textarea"
               rows={2}
               value={seoDescription}
               onChange={(e) => setSeoDescription(e.target.value)}
@@ -130,14 +130,14 @@ export function PageForm({ page }: { page?: Page }) {
         <button
           type="button"
           onClick={() => router.push("/admin/pages")}
-          className="btn-ghost"
+          className="admin-btn-ghost"
         >
           Batal
         </button>
         <button
           type="submit"
           disabled={isPending || !title}
-          className="btn-primary disabled:opacity-50"
+          className="admin-btn"
         >
           {isPending ? "Menyimpan..." : page ? "Simpan Perubahan" : "Simpan"}
         </button>

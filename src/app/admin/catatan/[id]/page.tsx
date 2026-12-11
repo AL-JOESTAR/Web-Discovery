@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getNoteById } from "@/lib/admin-db";
 import { NoteForm } from "@/components/admin/note-form";
+import { AdminPageHeader } from "@/components/admin/admin-page-header";
 
 export default async function AdminEditNotePage({
   params,
@@ -12,13 +13,9 @@ export default async function AdminEditNotePage({
   if (!note) notFound();
 
   return (
-    <div>
-      <h1 className="text-2xl font-serif font-bold text-stone-900">
-        Edit Catatan
-      </h1>
-      <div className="mt-6">
-        <NoteForm note={note} />
-      </div>
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
+      <AdminPageHeader title="Edit Catatan" />
+      <NoteForm note={note} />
     </div>
   );
 }

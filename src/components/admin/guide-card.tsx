@@ -1,4 +1,5 @@
 import type { Guide } from "@/lib/guides";
+import { Icon } from "@/components/admin/icons";
 
 export function GuideCard({
   guide,
@@ -8,45 +9,38 @@ export function GuideCard({
   defaultOpen?: boolean;
 }) {
   return (
-    <details className="group card overflow-hidden" open={defaultOpen} >
-      <summary className="flex cursor-pointer list-none items-center gap-3 px-5 py-3.5 transition-colors hover:bg-stone-50 [&::-webkit-details-marker]:hidden">
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/10 text-sm font-bold text-accent">
-          ?
+    <details className="group admin-card overflow-hidden" open={defaultOpen}>
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 px-4 py-3 transition-colors duration-150 hover:bg-admin-surface-low [&::-webkit-details-marker]:hidden">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-admin-accent-container text-admin-on-accent-container">
+          <Icon name="help" className="h-4 w-4" />
         </span>
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-stone-900">{guide.title}</p>
-          <p className="text-xs text-stone-500">
-            {guide.steps.length} langkah \u00b7 klik untuk buka/tutup
+          <p className="text-sm font-semibold text-admin-on-surface">
+            {guide.title}
+          </p>
+          <p className="text-xs text-admin-on-surface-variant">
+            {guide.steps.length} langkah · klik untuk buka/tutup
           </p>
         </div>
-        <span className="ml-auto text-stone-400 transition-transform group-open:rotate-180">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="m6 9 6 6 6-6" />
-          </svg>
+        <span className="ml-auto text-admin-on-surface-variant transition-transform duration-150 group-open:rotate-180">
+          <Icon name="chevron" className="h-4 w-4" />
         </span>
       </summary>
-      <div className="border-t border-stone-100 px-5 py-4">
-        <p className="mb-4 text-sm text-stone-600">{guide.intro}</p>
-        <ol className="space-y-4">
+      <div className="border-t border-admin-outline-variant px-4 py-4">
+        <p className="mb-4 text-sm text-admin-on-surface-variant">
+          {guide.intro}
+        </p>
+        <ol className="flex flex-col gap-3">
           {guide.steps.map((step, index) => (
             <li key={index} className="flex gap-3">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-[11px] font-bold text-white">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-admin-accent text-[11px] font-semibold text-white">
                 {index + 1}
               </span>
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-stone-800">
+                <p className="text-sm font-semibold text-admin-on-surface">
                   {step.title}
                 </p>
-                <p className="text-[13px] leading-relaxed text-stone-500">
+                <p className="text-[13px] leading-[18px] text-admin-on-surface-variant">
                   {step.description}
                 </p>
               </div>

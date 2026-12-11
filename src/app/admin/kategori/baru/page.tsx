@@ -1,22 +1,17 @@
 import { CategoryForm } from "@/components/admin/category-form";
 import { GuideCard } from "@/components/admin/guide-card";
 import { GUIDE_KATEGORI } from "@/lib/guides";
+import { AdminPageHeader } from "@/components/admin/admin-page-header";
 
 export default function AdminNewCategoryPage() {
   return (
-    <div>
-      <h1 className="text-2xl font-serif font-bold text-stone-900">
-        Tambah Kategori
-      </h1>
-      <p className="mt-1 text-sm text-stone-500">
-        Kategori untuk mengelompokkan artikel.
-      </p>
-      <div className="mt-6">
-        <GuideCard guide={GUIDE_KATEGORI} />
-      </div>
-      <div className="mt-4">
-        <CategoryForm />
-      </div>
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
+      <AdminPageHeader
+        title="Tambah Kategori"
+        subtitle="Kategori untuk mengelompokkan artikel."
+      />
+      <GuideCard guide={GUIDE_KATEGORI} />
+      <CategoryForm />
     </div>
   );
 }

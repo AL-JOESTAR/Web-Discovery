@@ -30,14 +30,14 @@ export function NoteForm({ note }: { note?: AdminNote }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="card max-w-2xl space-y-4 p-5">
+    <form onSubmit={handleSubmit} className="admin-card max-w-2xl space-y-4 p-5">
       {error && (
-        <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>
+        <p className="rounded-lg border border-admin-error-container bg-admin-error-container p-3 text-sm text-admin-error">{error}</p>
       )}
       <div>
-        <label className="label">Judul *</label>
+        <label className="admin-label">Judul *</label>
         <input
-          className="input"
+          className="admin-input"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           required
@@ -45,21 +45,21 @@ export function NoteForm({ note }: { note?: AdminNote }) {
         />
       </div>
       <div>
-        <label className="label">Isi Catatan</label>
+        <label className="admin-label">Isi Catatan</label>
         <textarea
-          className="textarea"
+          className="admin-textarea"
           rows={8}
           value={content}
           onChange={(e) => setContent(e.target.value)}
           placeholder="Tulis catatan di sini..."
         />
       </div>
-      <label className="flex items-center gap-2 text-sm text-stone-700">
+      <label className="flex items-center gap-2 text-sm text-admin-on-surface">
         <input
           type="checkbox"
           checked={pinned}
           onChange={(e) => setPinned(e.target.checked)}
-          className="h-4 w-4 rounded border-stone-300 text-accent focus:ring-accent/30"
+          className="h-4 w-4 rounded border-admin-outline text-admin-accent focus:ring-admin-accent/30"
         />
         Sematkan catatan ke atas
       </label>
@@ -67,14 +67,14 @@ export function NoteForm({ note }: { note?: AdminNote }) {
         <button
           type="button"
           onClick={() => router.push("/admin/catatan")}
-          className="btn-ghost"
+          className="admin-btn-ghost"
         >
           Batal
         </button>
         <button
           type="submit"
           disabled={isPending || !title}
-          className="btn-primary disabled:opacity-50"
+          className="admin-btn"
         >
           {isPending ? "Menyimpan..." : note ? "Simpan Perubahan" : "Simpan"}
         </button>
