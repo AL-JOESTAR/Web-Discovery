@@ -129,7 +129,7 @@ export function AffiliateTable({
                               className="h-12 w-12 rounded border border-admin-outline-variant object-cover"
                             />
                           ) : (
-                            <span className="flex h-12 w-12 items-center justify-center rounded bg-admin-surface-low font-serif text-sm text-admin-on-surface-variant">
+                            <span className="flex h-12 w-12 items-center justify-center rounded bg-admin-surface-low text-sm font-semibold text-admin-on-surface-variant">
                               {link.nama.charAt(0).toUpperCase()}
                             </span>
                           )}
@@ -238,7 +238,7 @@ export function AffiliateTable({
                         className="h-16 w-16 shrink-0 rounded border border-admin-outline-variant object-cover"
                       />
                     ) : (
-                      <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded bg-admin-surface-low font-serif text-lg text-admin-on-surface-variant">
+                      <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded bg-admin-surface-low text-lg font-semibold text-admin-on-surface-variant">
                         {link.nama.charAt(0).toUpperCase()}
                       </span>
                     )}
