@@ -1,0 +1,110 @@
+{
+  "src/app/admin/actions.ts": {
+    "get": [
+      "category_id",
+      "content",
+      "content_html",
+      "content_json",
+      "cover_image",
+      "description",
+      "excerpt",
+      "file",
+      "focus_keyphrase",
+      "gallery",
+      "gambar",
+      "harga",
+      "id",
+      "kategori",
+      "marketplace",
+      "nama",
+      "name",
+      "pinned",
+      "published",
+      "rating",
+      "rating_count",
+      "section_images",
+      "seo_description",
+      "seo_keywords",
+      "seo_title",
+      "settings",
+      "slug",
+      "status",
+      "template",
+      "title",
+      "url"
+    ]
+  },
+  "src/components/admin/affiliate-form.tsx": {
+    "set": [
+      "gambar",
+      "harga",
+      "id",
+      "kategori",
+      "marketplace",
+      "nama",
+      "rating",
+      "rating_count",
+      "url"
+    ]
+  },
+  "src/components/admin/article-form.tsx": {
+    "set": [
+      "category_id",
+      "content_html",
+      "content_json",
+      "cover_image",
+      "excerpt",
+      "focus_keyphrase",
+      "gallery",
+      "id",
+      "section_images",
+      "seo_description",
+      "seo_keywords",
+      "seo_title",
+      "slug",
+      "status",
+      "template",
+      "title"
+    ]
+  },
+  "src/components/admin/category-form.tsx": {
+    "set": [
+      "description",
+      "id",
+      "name",
+      "seo_description",
+      "seo_title",
+      "slug"
+    ]
+  },
+  "src/components/admin/image-upload.tsx": {
+    "set": [
+      "file"
+    ]
+  },
+  "src/components/admin/note-form.tsx": {
+    "set": [
+      "content",
+      "id",
+      "pinned",
+      "title"
+    ]
+  },
+  "src/components/admin/page-form.tsx": {
+    "set": [
+      "content_html",
+      "content_json",
+      "id",
+      "published",
+      "seo_description",
+      "seo_title",
+      "slug",
+      "title"
+    ]
+  },
+  "src/components/admin/settings-form.tsx": {
+    "set": [
+      "settings"
+    ]
+  }
+}

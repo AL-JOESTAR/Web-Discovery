@@ -41,3 +41,6 @@ yarn-error.log*
 next-env.d.ts
 
 .README.md
+
+# rujukan desain Stitch (bukan bagian build)
+docs/stitch-admin/
