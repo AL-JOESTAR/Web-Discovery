@@ -95,6 +95,10 @@ export function AffiliateForm({
           required
           placeholder="https://contoh.com/afiliasi/..."
         />
+        <p className="admin-hint">
+          Untuk Shopee: tempel URL produk biasa (shopee.co.id), link afiliasi
+          dibuat otomatis saat disimpan.
+        </p>
         {canOpenUrl && (
           <a
             href={url.trim()}

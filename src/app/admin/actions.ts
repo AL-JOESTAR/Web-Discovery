@@ -7,6 +7,7 @@ import { adminClient } from "@/lib/supabase/admin";
 import { TAGS, hasPexelsEnv } from "@/lib/config";
 import { slugify } from "@/lib/utils";
 import { detectMarketplace, isMarketplace } from "@/lib/marketplace";
+import { makeShopeeAffiliateLink } from "@/lib/shopee";
 
 async function requireAdmin() {
   const supabase = await createClient();
@@ -656,15 +657,19 @@ export async function createAffiliateLink(
     return { ok: false, error: "Jumlah ulasan tidak valid. Gunakan angka 0 atau lebih." };
   }
 
+  const shopee = makeShopeeAffiliateLink(url);
+  if (!shopee.ok) return { ok: false, error: shopee.error };
+  const storedUrl = shopee.url;
+
   const { data, error } = await adminClient()
     .from("affiliate_links")
     .insert({
       nama,
-      url,
+      url: storedUrl,
       kategori,
       gambar,
       harga,
-      marketplace: parseMarketplace(formData.get("marketplace"), url),
+      marketplace: parseMarketplace(formData.get("marketplace"), storedUrl),
       rating,
       rating_count: ratingCount,
     })
@@ -710,15 +715,21 @@ export async function updateAffiliateLink(
     return { ok: false, error: "Jumlah ulasan tidak valid. Gunakan angka 0 atau lebih." };
   }
 
+  // Idempoten: URL yang sudah an_redir/shp.ee/shope.ee lewat tanpa dibungkus
+  // ulang, jadi simpan ulang dari form edit tidak menggandakan link.
+  const shopee = makeShopeeAffiliateLink(url);
+  if (!shopee.ok) return { ok: false, error: shopee.error };
+  const storedUrl = shopee.url;
+
   const { error } = await adminClient()
     .from("affiliate_links")
     .update({
       nama,
-      url,
+      url: storedUrl,
       kategori,
       gambar,
       harga,
-      marketplace: parseMarketplace(formData.get("marketplace"), url),
+      marketplace: parseMarketplace(formData.get("marketplace"), storedUrl),
       rating,
       rating_count: ratingCount,
       updated_at: new Date().toISOString(),
