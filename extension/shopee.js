@@ -6,8 +6,8 @@
 // Selisih yang DISENGAJA dengan shopee.ts (dilaporkan di README & laporan):
 // - ID Affiliate datang sebagai argumen fungsi (dibaca popup dari
 //   chrome.storage.local), bukan process.env.
-// - Parameter pelacak ekstra ikut dibuang: mmp_pid, uls_trackid,
-//   extraparams (key "extraParams"), image_ids.
+// - Parameter pelacak ekstra ikut dibuang: mmp_pid, uls_trackid.
+//   extraParams dan image_ids TIDAK dibuang (konteks varian/galeri produk).
 // - Pesan error ID kosong menunjuk halaman Options, bukan .env.local.
 
 (function (global) {
@@ -24,15 +24,13 @@
   const PRODUCT_HOSTS = new Set(["shopee.co.id", "www.shopee.co.id"]);
 
   // Kunci disimpan lowercase. Tiga pertama sama persis dengan shopee.ts;
-  // empat terakhir adalah tambahan khusus extension (lihat header).
+  // dua terakhir adalah tambahan khusus extension (lihat header).
   const TRACKING_EXACT = new Set([
     "smtt",
     "did",
     "fe_ecom_shopee_bid",
     "mmp_pid",
     "uls_trackid",
-    "extraparams",
-    "image_ids",
   ]);
 
   /**

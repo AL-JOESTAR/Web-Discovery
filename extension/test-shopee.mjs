@@ -64,20 +64,29 @@ console.log("== extension/shopee.js: makeShopeeAffiliateLink ==");
 }
 {
   // URL hasil klik afiliasi Shopee (diamati dari curl: mmp_pid + uls_trackid).
+  // mmp_pid/uls_trackid/utm_* harus dibuang; extraParams/image_ids TETAP ada.
   const url =
     "https://shopee.co.id/product/1/2?mmp_pid=copy_link&uls_trackid=abc123" +
-    "&utm_source=copy_link&utm_content=x&sp_atk=keep";
+    "&utm_source=copy_link&utm_content=x&extraParams=abc&image_ids=1,2&sp_atk=keep";
   const r = ext.makeShopeeAffiliateLink(url, ID);
-  const origin = new URL(r.url).searchParams.get("origin_link");
-  check("mmp_pid/uls_trackid/utm_* dibuang, sp_atk bertahan", origin,
-    "https://shopee.co.id/product/1/2?sp_atk=keep");
+  const p = new URL(new URL(r.url).searchParams.get("origin_link")).searchParams;
+  check(
+    "klik afiliasi: mmp_pid/uls_trackid/utm_* dibuang",
+    [p.get("mmp_pid"), p.get("uls_trackid"), p.get("utm_source"), p.get("utm_content")],
+    [null, null, null, null]
+  );
+  check(
+    "klik afiliasi: extraParams/image_ids/sp_atk TETAP ada",
+    [p.get("extraParams"), p.get("image_ids"), p.get("sp_atk")],
+    ["abc", "1,2", "keep"]
+  );
 }
 {
   const r = ext.makeShopeeAffiliateLink(
     "https://shopee.co.id/product/1/2?extraParams=abc&image_ids=1,2&sp_atk=k", ID);
   const origin = new URL(r.url).searchParams.get("origin_link");
-  check("extraParams + image_ids dibuang (tambahan extension)", origin,
-    "https://shopee.co.id/product/1/2?sp_atk=k");
+  check("extraParams + image_ids TETAP dipertahankan", origin,
+    "https://shopee.co.id/product/1/2?extraParams=abc&image_ids=1,2&sp_atk=k");
 }
 {
   const already = WRAP("https://shopee.co.id/product/1/2");
@@ -135,14 +144,15 @@ check("strip di awal/akhir dibuang", ext.sanitizeSubId("--x--"), "x");
 // ---------------------------------------------------------------------------
 console.log("== perbandingan extension vs src/lib/shopee.ts ==");
 
-// Input yang memicu SELISIH SENGAJA (parameter ekstra extension).
-const EXTRA_PARAM_RE = /[?&](mmp_pid|uls_trackid|extraParams|image_ids)=/i;
+// Input yang memicu SELISIH SENGAJA: extension membuang mmp_pid/uls_trackid,
+// src/lib/shopee.ts membiarkannya.
+const EXTRA_PARAM_RE = /[?&](mmp_pid|uls_trackid)=/i;
 
 const compareCases = [
   ["URL produk normal", "https://shopee.co.id/product/123/456"],
   ["www + http", "http://www.shopee.co.id/item/99"],
   ["param pelacak produk", "https://shopee.co.id/product/1/2?sp_atk=abc&utm_source=copy&share_link=true&smtt=1&did=xyz&fe_ecom_shopee_bid=9"],
-  ["URL klik afiliasi (mmp_pid, uls_trackid, utm_*)", "https://shopee.co.id/product/1/2?mmp_pid=copy_link&uls_trackid=abc123&utm_source=copy_link&sp_atk=keep"],
+  ["URL klik afiliasi (mmp_pid, uls_trackid vs extraParams/image_ids)", "https://shopee.co.id/product/1/2?mmp_pid=copy_link&uls_trackid=abc123&utm_source=copy_link&extraParams=abc&image_ids=1,2&sp_atk=keep"],
   ["extraParams + image_ids", "https://shopee.co.id/product/1/2?extraParams=abc&image_ids=1,2"],
   ["sudah an_redir", WRAP("https://shopee.co.id/product/1/2")],
   ["short link shp.ee", "https://shp.ee/abcdefgh"],

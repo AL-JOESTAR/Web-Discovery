@@ -69,5 +69,6 @@ Harus menghasilkan `37 pass, 0 fail`. Skrip itu juga membandingkan output
 - Path halaman tidak dicek (aturan yang sama dengan `src/lib/shopee.ts`);
   semua URL di host produk ikut dibungkus.
 - Selisih yang disengaja dibanding `src/lib/shopee.ts`: extension juga
-  membuang `mmp_pid`, `uls_trackid`, `extraParams`, `image_ids`, dan pesan
-  error ID kosong menunjuk halaman Pengaturan.
+  membuang `mmp_pid` dan `uls_trackid` (dari hasil klik afiliasi), dan pesan
+  error ID kosong menunjuk halaman Pengaturan. `extraParams` dan
+  `image_ids` dipertahankan di keduanya.
