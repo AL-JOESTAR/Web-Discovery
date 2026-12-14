@@ -11,30 +11,41 @@ import type { AffiliateLink } from "@/lib/types";
 
 const HTTP_URL_RE = /^https?:\/\/.+/i;
 
+type Prefill = {
+  url?: string;
+  nama?: string;
+  harga?: string;
+  rating?: string;
+  ratingCount?: string;
+  gambar?: string;
+};
+
 export function AffiliateForm({
   link,
   kategoriOptions = [],
-  prefillUrl = "",
+  prefill,
 }: {
   link?: AffiliateLink;
   kategoriOptions?: string[];
-  prefillUrl?: string;
+  prefill?: Prefill;
 }) {
   const router = useRouter();
   const uid = useId();
-  const [nama, setNama] = useState(link?.nama ?? "");
-  const [url, setUrl] = useState(link?.url ?? prefillUrl);
+  const [nama, setNama] = useState(link?.nama ?? prefill?.nama ?? "");
+  const [url, setUrl] = useState(link?.url ?? prefill?.url ?? "");
   const [kategori, setKategori] = useState(link?.kategori ?? "");
   const [marketplace, setMarketplace] = useState(link?.marketplace ?? "");
-  const [gambar, setGambar] = useState(link?.gambar ?? "");
+  const [gambar, setGambar] = useState(link?.gambar ?? prefill?.gambar ?? "");
   const [harga, setHarga] = useState(
-    link?.harga != null ? String(link.harga) : ""
+    link?.harga != null ? String(link.harga) : (prefill?.harga ?? "")
   );
   const [rating, setRating] = useState(
-    link?.rating != null ? String(link.rating) : ""
+    link?.rating != null ? String(link.rating) : (prefill?.rating ?? "")
   );
   const [ratingCount, setRatingCount] = useState(
-    link?.rating_count != null ? String(link.rating_count) : ""
+    link?.rating_count != null
+      ? String(link.rating_count)
+      : (prefill?.ratingCount ?? "")
   );
   const [error, setError] = useState("");
   const [isPending, startTransition] = useTransition();
