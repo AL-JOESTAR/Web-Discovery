@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Shopee Affiliate Link</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #faf8f5;
+        --surface: #ffffff;
+        --line: #e5e0d8;
+        --text: #1a1a1a;
+        --muted: #6b6b6b;
+        --accent: #b5532f;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        width: 340px;
+        background: var(--bg);
+        color: var(--text);
+        font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+        background: var(--surface);
+      }
+      header img {
+        width: 20px;
+        height: 20px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      main {
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .msg {
+        margin: 0;
+        color: var(--muted);
+      }
+      .label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .box {
+        margin: 0;
+        padding: 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        font: 12px/1.5 ui-monospace, monospace;
+        word-break: break-all;
+        white-space: pre-wrap;
+      }
+      button {
+        min-height: 36px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #fff;
+        font: 600 13px/1 system-ui, sans-serif;
+        cursor: pointer;
+      }
+      button:hover {
+        filter: brightness(1.08);
+      }
+      button.done {
+        background: #2e7d32;
+      }
+      .link-btn {
+        align-self: flex-start;
+        min-height: auto;
+        padding: 0;
+        background: none;
+        color: var(--accent);
+        font-weight: 600;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+      .err {
+        margin: 0;
+        color: #b3261e;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon48.png" alt="" width="20" height="20" />
+      <h1>Shopee Affiliate Link</h1>
+    </header>
+    <main id="view"><p class="msg">Memuat…</p></main>
+    <script src="shopee.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

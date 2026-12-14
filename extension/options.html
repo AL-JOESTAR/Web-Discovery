@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pengaturan — Shopee Affiliate Link</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #faf8f5;
+        --surface: #ffffff;
+        --line: #e5e0d8;
+        --text: #1a1a1a;
+        --muted: #6b6b6b;
+        --accent: #b5532f;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 32px 16px;
+        background: var(--bg);
+        color: var(--text);
+        font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      main {
+        max-width: 420px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+      h1 {
+        margin: 0;
+        font-size: 16px;
+      }
+      p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      label {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      input {
+        min-height: 40px;
+        padding: 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font: 14px/1.4 ui-monospace, monospace;
+      }
+      input:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+      button {
+        min-height: 40px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #fff;
+        font: 600 14px/1 system-ui, sans-serif;
+        cursor: pointer;
+      }
+      button:hover {
+        filter: brightness(1.08);
+      }
+      .err {
+        color: #b3261e;
+        font-size: 13px;
+      }
+      .ok {
+        color: #2e7d32;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      [hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Pengaturan</h1>
+      <p>
+        Affiliate ID dari dashboard Shopee Affiliate. Gunakan angka saja,
+        tanpa awalan <code>an_</code>. Disimpan lokal di browser ini
+        (<code>chrome.storage.local</code>) — tidak dikirim ke mana pun.
+      </p>
+      <label for="affiliate-id">Affiliate ID</label>
+      <input
+        id="affiliate-id"
+        type="text"
+        inputmode="numeric"
+        autocomplete="off"
+        placeholder="cth: 123456789"
+      />
+      <p class="err" id="error" hidden></p>
+      <p class="ok" id="saved" hidden>Tersimpan ✓</p>
+      <button type="button" id="save">Simpan</button>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>
