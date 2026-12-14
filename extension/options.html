@@ -100,10 +100,20 @@
         autocomplete="off"
         placeholder="cth: 123456789"
       />
-      <p class="err" id="error" hidden></p>
+      <p class="err" id="id-error" hidden></p>
+      <label for="admin-url">Alamat admin</label>
+      <input
+        id="admin-url"
+        type="text"
+        inputmode="url"
+        autocomplete="off"
+        placeholder="cth: https://domain-anda.com atau http://localhost:3000"
+      />
+      <p class="err" id="admin-error" hidden></p>
       <p class="ok" id="saved" hidden>Tersimpan ✓</p>
       <button type="button" id="save">Simpan</button>
     </main>
+    <script src="shopee.js"></script>
     <script src="options.js"></script>
   </body>
 </html>

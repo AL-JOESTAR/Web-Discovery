@@ -115,12 +115,44 @@
     return { ok: true, url };
   }
 
+  /**
+   * Normalisasi alamat admin untuk tombol "Kirim ke Admin": wajib http/https,
+   * tanpa query/hash (akan merusak URL tujuan), slash di akhir dibuang.
+   * Mengembalikan "" bila kosong atau tidak valid.
+   */
+  function normalizeAdminBase(raw) {
+    const value = String(raw == null ? "" : raw).trim().replace(/\/+$/, "");
+    if (!value) return "";
+    try {
+      const parsed = new URL(value);
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "";
+      if (!parsed.host || parsed.search || parsed.hash) return "";
+    } catch {
+      return "";
+    }
+    return value;
+  }
+
+  /**
+   * URL tujuan tombol "Kirim ke Admin": prefill ?url= dengan URL BERSIH
+   * (hasil pembersihan param pelacak) — bukan link afiliasi, karena server
+   * yang mengonversi saat simpan. Mengembalikan "" bila alamat admin kosong
+   * atau tidak valid.
+   */
+  function buildAdminPrefillUrl(adminBase, cleanUrl) {
+    const base = normalizeAdminBase(adminBase);
+    if (!base) return "";
+    return `${base}/admin/affiliate/baru?url=${encodeURIComponent(String(cleanUrl))}`;
+  }
+
   const api = {
     SHOPEE_SUB_ID,
     stripTrackingParams,
     sanitizeSubId,
     isShopeeProductUrl,
     makeShopeeAffiliateLink,
+    normalizeAdminBase,
+    buildAdminPrefillUrl,
   };
 
   // Pola dual: browser (script klasik) maupun node (require).

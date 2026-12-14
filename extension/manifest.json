@@ -4,7 +4,10 @@
   "version": "0.1.0",
   "description": "Membuat link afiliasi Shopee dari tab aktif. Affiliate ID disimpan lokal di browser.",
   "permissions": ["storage", "activeTab", "clipboardWrite"],
-  "host_permissions": ["https://shopee.co.id/*"],
+  "host_permissions": [
+    "https://shopee.co.id/*",
+    "https://www.shopee.co.id/*"
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_title": "Shopee Affiliate Link",
