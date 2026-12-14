@@ -66,5 +66,48 @@ check("alamat admin kosong -> \"\"", ext.buildAdminPrefillUrl("", "https://shope
 check("alamat admin tidak valid -> \"\"", ext.buildAdminPrefillUrl("admin.example.test", "https://shopee.co.id/x"), "");
 check("alamat admin ftp -> \"\"", ext.buildAdminPrefillUrl("ftp://a.test", "https://shopee.co.id/x"), "");
 
+console.log("== buildAdminPrefillUrl + fields (v2) ==");
+{
+  const fields = {
+    nama: "Kaos Oversize & Kemeja #1",
+    harga: "1299000",
+    rating: "4.9",
+    rating_count: "1100",
+    gambar: "https://cdn.example.test/img.jpg?v=1&w=800",
+  };
+  const dest = ext.buildAdminPrefillUrl(BASE, "https://shopee.co.id/product/1/2", fields);
+  const u = new URL(dest);
+  const g = (k) => u.searchParams.get(k);
+  check("semua field terbaca terkirim & decode identik", [g("nama"), g("harga"), g("rating"), g("rating_count"), g("gambar")],
+    ["Kaos Oversize & Kemeja #1", "1299000", "4.9", "1100", "https://cdn.example.test/img.jpg?v=1&w=800"]);
+  check("url tetap utuh", g("url"), "https://shopee.co.id/product/1/2");
+}
+{
+  const weird = "Spasi  ganda\ttab \"kutip\" <tag> & ampersand #hash ?tanya";
+  const dest = ext.buildAdminPrefillUrl(BASE, "https://shopee.co.id/product/1/2", { nama: weird, harga: "1000" });
+  const g = new URL(dest).searchParams;
+  check("karakter aneh di nama identik setelah decode", g.get("nama"), weird);
+  check("harga menyertai nama", g.get("harga"), "1000");
+}
+{
+  const fields = { nama: "N", harga: "1000", rating: "4.5", rating_count: "10", gambar: "https://cdn.example.test/" + "p".repeat(1900) };
+  const dest = ext.buildAdminPrefillUrl(BASE, "https://shopee.co.id/p/1/2", fields);
+  const g = new URL(dest).searchParams;
+  check("URL panjang: gambar dibuang dulu, field lain tetap", [dest.length <= 2000, g.get("gambar"), g.get("nama"), g.get("harga")],
+    [true, null, "N", "1000"]);
+}
+{
+  const fields = { nama: "x".repeat(2500), harga: "500" };
+  const dest = ext.buildAdminPrefillUrl(BASE, "https://shopee.co.id/p/1/2", fields);
+  check("nama sangat panjang dipotong agar total <= 2000", dest.length <= 2000, true);
+  check("nama hasil potong tetap terbaca", new URL(dest).searchParams.get("nama") !== null, true);
+}
+check("fields kosong = bentuk v1 (tanpa param ekstra)",
+  ext.buildAdminPrefillUrl(BASE, "https://shopee.co.id/p/1/2", {}),
+  BASE + "/admin/affiliate/baru?url=" + encodeURIComponent("https://shopee.co.id/p/1/2"));
+check("fields null = bentuk v1",
+  ext.buildAdminPrefillUrl(BASE, "https://shopee.co.id/p/1/2", null),
+  BASE + "/admin/affiliate/baru?url=" + encodeURIComponent("https://shopee.co.id/p/1/2"));
+
 console.log(`\n${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);

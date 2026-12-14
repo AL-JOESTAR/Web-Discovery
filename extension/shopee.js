@@ -136,13 +136,41 @@
   /**
    * URL tujuan tombol "Kirim ke Admin": prefill ?url= dengan URL BERSIH
    * (hasil pembersihan param pelacak) — bukan link afiliasi, karena server
-   * yang mengonversi saat simpan. Mengembalikan "" bila alamat admin kosong
-   * atau tidak valid.
+   * yang mengonversi saat simpan. `fields` opsional: { nama, harga, rating,
+   * rating_count, gambar } — hanya kunci yang bernilai non-kosong dikirim,
+   * semua encodeURIComponent. Batas total 2000 karakter: gambar dibuang
+   * dulu, lalu nama dipotong, supaya URL tetap muat. Mengembalikan "" bila
+   * alamat admin kosong atau tidak valid.
    */
-  function buildAdminPrefillUrl(adminBase, cleanUrl) {
+  function buildAdminPrefillUrl(adminBase, cleanUrl, fields) {
     const base = normalizeAdminBase(adminBase);
     if (!base) return "";
-    return `${base}/admin/affiliate/baru?url=${encodeURIComponent(String(cleanUrl))}`;
+    const prefix =
+      `${base}/admin/affiliate/baru?url=${encodeURIComponent(String(cleanUrl))}`;
+    const ORDER = ["nama", "harga", "rating", "rating_count", "gambar"];
+    let params = [];
+    if (fields && typeof fields === "object") {
+      for (const key of ORDER) {
+        const v = fields[key];
+        if (v != null && String(v) !== "") params.push([key, String(v)]);
+      }
+    }
+    const build = () =>
+      prefix + params.map(([k, v]) => `&${k}=${encodeURIComponent(v)}`).join("");
+    let dest = build();
+    if (dest.length > 2000) {
+      params = params.filter(([k]) => k !== "gambar");
+      dest = build();
+    }
+    while (dest.length > 2000) {
+      const i = params.findIndex(([k]) => k === "nama");
+      if (i === -1) break;
+      const [k, v] = params[i];
+      if (v.length <= 1) params.splice(i, 1);
+      else params[i] = [k, v.slice(0, Math.max(1, Math.floor(v.length * 0.7)))];
+      dest = build();
+    }
+    return dest;
   }
 
   const api = {

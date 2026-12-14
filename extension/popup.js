@@ -1,6 +1,7 @@
 // Popup: baca URL tab aktif, tampilkan link afiliasi + salin ke clipboard,
-// dan kirim URL bersih ke halaman admin (prefill ?url=).
-// Tidak ada content script — semua lewat chrome.tabs + chrome.storage.
+// kirim data produk (JSON-LD/meta) ke halaman admin (prefill query), dan
+// mode diagnosis halaman. Tidak ada content script — semua lewat
+// chrome.tabs + chrome.scripting.executeScript (sekali, saat diklik).
 // Affiliate ID dan alamat admin saling independen.
 
 "use strict";
@@ -15,6 +16,83 @@ function render(html) {
 
 async function openOptions() {
   await chrome.runtime.openOptionsPage();
+}
+
+// --- Dibaca di dalam tab (executeScript): fungsi self-contained, tanpa closure.
+// Mengembalikan string JSON-LD mentah + meta terkait produk.
+function readProductRaw() {
+  const ld = [...document.querySelectorAll('script[type="application/ld+json"]')]
+    .map((s) => s.textContent || "")
+    .filter(Boolean)
+    .slice(0, 20);
+  const metas = {};
+  document.querySelectorAll("meta").forEach((m) => {
+    const k = m.getAttribute("property") || m.getAttribute("name") || "";
+    if (/^(og:|product:price|product:rating|twitter:(title|image))/.test(k)) {
+      metas[k] = (m.getAttribute("content") || "").slice(0, 1000);
+    }
+  });
+  return { ld, metas };
+}
+
+// Mode diagnosis: mencetak sumber yang benar-benar ada di halaman aktif
+// (JSON-LD terpangkas, meta, kandidat DOM) — hanya baca, tanpa request.
+function collectDiagnosis() {
+  const ldRingkas = [];
+  document.querySelectorAll('script[type="application/ld+json"]').forEach((s) => {
+    const raw = (s.textContent || "").slice(0, 3000);
+    try {
+      const j = JSON.parse(s.textContent || "{}");
+      ldRingkas.push({
+        type: j["@type"] || (Array.isArray(j) ? j.map((x) => x && x["@type"]) : typeof j),
+        ringkas: JSON.stringify(j).slice(0, 1500),
+      });
+    } catch {
+      ldRingkas.push({ type: "PARSE_ERR", ringkas: raw.slice(0, 300) });
+    }
+  });
+  const metas = {};
+  document.querySelectorAll("meta").forEach((m) => {
+    const k = m.getAttribute("property") || m.getAttribute("name") || "";
+    if (/^(og:|product:|twitter:|description$)/.test(k)) {
+      metas[k] = (m.getAttribute("content") || "").slice(0, 300);
+    }
+  });
+  const dom = {
+    h1: [...document.querySelectorAll("h1")]
+      .slice(0, 5)
+      .map((e) => (e.textContent || "").trim().slice(0, 150)),
+    kandidatRp: [...document.querySelectorAll("span,div,p,section")]
+      .filter((e) => e.children.length === 0 && /Rp\s?[\d.]+/.test(e.textContent || ""))
+      .slice(0, 8)
+      .map((e) => (e.textContent || "").trim().slice(0, 80)),
+    kandidatRating: [
+      ...document.querySelectorAll(
+        '[class*="rating" i],[class*="star" i],[data-testid*="rating" i]'
+      ),
+    ]
+      .slice(0, 8)
+      .map((e) => ({
+        tag: e.tagName.toLowerCase(),
+        cls: String(e.className || "").slice(0, 80),
+        teks: (e.textContent || "").trim().slice(0, 80),
+      })),
+  };
+  return {
+    url: location.href,
+    title: document.title,
+    ldRingkas,
+    metas,
+    dom,
+  };
+}
+
+function statusMessage(html) {
+  const el = document.getElementById("status");
+  if (el) {
+    el.hidden = false;
+    el.textContent = html;
+  }
 }
 
 async function main() {
@@ -32,7 +110,6 @@ async function main() {
     return;
   }
 
-  // Bukan halaman produk shopee.co.id (host saja, aturan sama dengan shopee.ts).
   if (!ShopeeAffiliate.isShopeeProductUrl(tab.url)) {
     render('<p class="msg">Buka halaman produk Shopee</p>');
     return;
@@ -40,6 +117,7 @@ async function main() {
 
   const clean = ShopeeAffiliate.stripTrackingParams(tab.url);
   const result = id ? ShopeeAffiliate.makeShopeeAffiliateLink(tab.url, id) : null;
+  const adminBase = ShopeeAffiliate.normalizeAdminBase(adminRaw);
   let html = "";
 
   // --- Bagian Affiliate ID (aturan v0): link afiliasi + salin ---
@@ -52,7 +130,6 @@ async function main() {
       '<button type="button" id="copy">Salin Link Afiliasi</button>' +
       '<p class="err" id="copy-err" hidden></p>';
   } else if (result) {
-    // Defensif: ID sudah non-kosong tapi gagal juga — arahkan ke Options.
     html +=
       '<p class="msg" id="id-error"></p>' +
       '<button type="button" data-open-options>Buka Pengaturan</button>';
@@ -63,15 +140,22 @@ async function main() {
       '<button type="button" data-open-options>Buka Pengaturan</button>';
   }
 
-  // --- Bagian alamat admin: Kirim ke Admin (independen dari Affiliate ID) ---
-  const dest = ShopeeAffiliate.buildAdminPrefillUrl(adminRaw, clean);
-  if (dest) {
+  // --- Kirim ke Admin (independen dari Affiliate ID) ---
+  if (adminBase) {
     html += '<button type="button" id="send">Kirim ke Admin</button>';
   } else {
     html +=
       '<p class="msg">Alamat admin belum diisi untuk fitur Kirim ke Admin.</p>' +
       '<button type="button" class="link-btn" data-open-options>Buka Pengaturan</button>';
   }
+
+  // --- Diagnosis halaman (Tahap 1: umpan balik struktur halaman nyata) ---
+  html +=
+    '<button type="button" class="link-btn" id="diagnose">Diagnosis halaman</button>' +
+    '<p class="err" id="diag-err" hidden></p>' +
+    '<pre class="box" id="diag-out" hidden></pre>' +
+    '<button type="button" id="diag-copy" hidden>Salin Hasil Diagnosis</button>' +
+    '<p class="msg" id="status" hidden></p>';
 
   render(html);
 
@@ -85,13 +169,7 @@ async function main() {
     el.addEventListener("click", openOptions)
   );
 
-  const sendBtn = document.getElementById("send");
-  if (sendBtn && dest) {
-    sendBtn.addEventListener("click", () => {
-      chrome.tabs.create({ url: dest });
-    });
-  }
-
+  // Salin link afiliasi (v0).
   const copyBtn = document.getElementById("copy");
   const copyErr = document.getElementById("copy-err");
   if (copyBtn && resultEl) {
@@ -108,6 +186,83 @@ async function main() {
       } catch {
         copyErr.hidden = false;
         copyErr.textContent = "Gagal menyalin — salin manual dari kotak di atas.";
+      }
+    });
+  }
+
+  // Kirim ke Admin: baca JSON-LD/meta sekali saat diklik, lalu buka form.
+  const sendBtn = document.getElementById("send");
+  if (sendBtn && adminBase) {
+    sendBtn.addEventListener("click", async () => {
+      sendBtn.disabled = true;
+      let fields = {};
+      let readOk = false;
+      try {
+        const [injected] = await chrome.scripting.executeScript({
+          target: { tabId: tab.id },
+          func: readProductRaw,
+        });
+        if (injected && injected.result) {
+          readOk = true;
+          const raw = injected.result;
+          const fromMeta = ShopeeParse.extractFromMeta(raw.metas);
+          const fromLd = ShopeeParse.extractFromLd(raw.ld);
+          fields = Object.assign({}, fromMeta, fromLd); // JSON-LD menang
+        }
+      } catch {
+        readOk = false;
+      }
+      const dest = ShopeeAffiliate.buildAdminPrefillUrl(adminBase, clean, fields);
+      if (readOk && Object.keys(fields).length > 0) {
+        chrome.tabs.create({ url: dest });
+        return;
+      }
+      // Gagal total / JSON-LD+meta kosong: buka form dengan ?url= saja + pesan.
+      statusMessage(
+        readOk
+          ? "Data produk tidak ditemukan di halaman — membuka form dengan URL saja."
+          : "Halaman tidak bisa dibaca — membuka form dengan URL saja."
+      );
+      setTimeout(() => {
+        chrome.tabs.create({
+          url: ShopeeAffiliate.buildAdminPrefillUrl(adminBase, clean),
+        });
+      }, 600);
+    });
+  }
+
+  // Diagnosis: kumpulkan struktur halaman, tampilkan, bisa disalin.
+  const diagBtn = document.getElementById("diagnose");
+  const diagOut = document.getElementById("diag-out");
+  const diagCopy = document.getElementById("diag-copy");
+  const diagErr = document.getElementById("diag-err");
+  if (diagBtn) {
+    diagBtn.addEventListener("click", async () => {
+      diagErr.hidden = true;
+      try {
+        const [injected] = await chrome.scripting.executeScript({
+          target: { tabId: tab.id },
+          func: collectDiagnosis,
+        });
+        const text = JSON.stringify(injected && injected.result, null, 2);
+        diagOut.hidden = false;
+        diagOut.textContent = text;
+        diagCopy.hidden = false;
+      } catch {
+        diagErr.hidden = false;
+        diagErr.textContent = "Gagal membaca halaman ini.";
+      }
+    });
+    diagCopy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(diagOut.textContent);
+        diagCopy.textContent = "Tersalin ✓";
+        setTimeout(() => {
+          diagCopy.textContent = "Salin Hasil Diagnosis";
+        }, 1500);
+      } catch {
+        diagErr.hidden = false;
+        diagErr.textContent = "Gagal menyalin — pilih teks di kotak lalu salin manual.";
       }
     });
   }
