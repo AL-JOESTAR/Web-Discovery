@@ -14,14 +14,16 @@ const HTTP_URL_RE = /^https?:\/\/.+/i;
 export function AffiliateForm({
   link,
   kategoriOptions = [],
+  prefillUrl = "",
 }: {
   link?: AffiliateLink;
   kategoriOptions?: string[];
+  prefillUrl?: string;
 }) {
   const router = useRouter();
   const uid = useId();
   const [nama, setNama] = useState(link?.nama ?? "");
-  const [url, setUrl] = useState(link?.url ?? "");
+  const [url, setUrl] = useState(link?.url ?? prefillUrl);
   const [kategori, setKategori] = useState(link?.kategori ?? "");
   const [marketplace, setMarketplace] = useState(link?.marketplace ?? "");
   const [gambar, setGambar] = useState(link?.gambar ?? "");
