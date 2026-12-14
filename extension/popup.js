@@ -205,9 +205,16 @@ async function main() {
         if (injected && injected.result) {
           readOk = true;
           const raw = injected.result;
-          const fromMeta = ShopeeParse.extractFromMeta(raw.metas);
-          const fromLd = ShopeeParse.extractFromLd(raw.ld);
-          fields = Object.assign({}, fromMeta, fromLd); // JSON-LD menang
+          const ld = ShopeeParse.extractFromLd(raw.ld, tab.url);
+          const meta = ShopeeParse.extractFromMeta(raw.metas, tab.url);
+          if (Object.keys(ld).length > 0) {
+            // Blok JSON-LD cocok dengan halaman: LD menang, meta melengkapi.
+            fields = Object.assign({}, meta, ld);
+          } else {
+            // Tidak ada blok cocok (produk lama menumpuk): ?url= saja —
+            // kecuali gambar og:image bila og:url cocok dengan URL tab.
+            fields = meta.gambar ? { gambar: meta.gambar } : {};
+          }
         }
       } catch {
         readOk = false;

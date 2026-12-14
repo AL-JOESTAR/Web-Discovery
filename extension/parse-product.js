@@ -1,9 +1,17 @@
 // Parser data produk Shopee dari JSON-LD dan meta — tanpa DOM, tanpa jaringan.
 //
 // Dipakai popup.js (hasil executeScript) dan bisa di-require() dari skrip uji
-// node (extension/test-parse-product.mjs). Sumber urut: JSON-LD Product lalu
-// meta og:*/product:price:*. Field yang gagal diparse TIDAK dimasukkan
-// (dilewati, bukan ditebak). DOM = Tahap 2 setelah diagnosis halaman nyata.
+// node (extension/test-parse-product.mjs).
+//
+// Temuan diagnosis halaman nyata (Tahap 2):
+// - SPA Shopee menumpuk beberapa blok JSON-LD Product dari halaman
+//   sebelumnya → blok dipilih dengan mencocokkan productID (pola
+//   i.<shopid>.<itemid>) atau url blok dengan URL tab. Tanpa kecocokan,
+//   field JSON-LD tidak diisi sama sekali.
+// - Rating/ulasan HANYA dari Product.aggregateRating langsung;
+//   offers.seller.aggregateRating = rating TOKO, dilarang dipakai.
+// - Harga: Offer.price ("45999.00") atau AggregateOffer.lowPrice (varian).
+// - Tidak ada selektor DOM di jalur Kirim ke Admin.
 
 (function (global) {
   "use strict";
@@ -12,16 +20,18 @@
   const MAX_GAMBAR = 2048;
 
   /**
-   * "Rp1.299.000" -> 1299000; "Rp100.000 - Rp150.000" -> 100000 (terendah);
-   * selain itu null. Harga IDR selalu bilangan bulat — pecahan desimal
-   * tidak diharapkan dari Shopee.
+   * "45999.00" (gaya Offer) -> 45999; "Rp1.299.000" (gaya tampilan) ->
+   * 1299000; "Rp100.000 - Rp150.000" -> 100000 (terendah). Selain itu null.
    */
   function parseHarga(raw) {
     if (raw == null) return null;
     let s = String(raw).trim();
     if (!s) return null;
     s = s.split(/[-\u2013\u2014]/)[0]; // rentang: ambil bagian pertama
-    s = s.replace(/rp/gi, "").replace(/[^\d]/g, "");
+    s = s.replace(/rp/gi, "").trim();
+    const desimal = s.match(/^(\d+)\.\d{2}$/); // "45999.00"
+    if (desimal) s = desimal[1];
+    else s = s.replace(/[^\d]/g, "");
     if (!s) return null;
     const n = Number(s);
     return Number.isFinite(n) && n > 0 ? n : null;
@@ -60,10 +70,7 @@
     return Math.round(scaled);
   }
 
-  /**
-   * Rapikan judul: buang sufiks "| Shopee …" / "- Shopee …" pada og:title,
-   * normalisasi spasi, potong maks 200. "" bila kosong.
-   */
+  /** Rapikan nama: trim + rapatkan spasi, buang sufiks "| Shopee …", maks 200. */
   function parseNama(raw) {
     if (raw == null) return "";
     let s = String(raw).replace(/\s+/g, " ").trim();
@@ -82,74 +89,130 @@
     return s;
   }
 
+  /** URL tanpa query/hash/trailing slash — untuk perbandingan kecocokan. */
+  function canonicalUrl(raw) {
+    try {
+      const u = new URL(String(raw));
+      u.search = "";
+      u.hash = "";
+      return u.toString().replace(/\/+$/, "");
+    } catch {
+      return null;
+    }
+  }
+
   /**
-   * Ambil field dari daftar string JSON-LD. Mencari objek @type Product
-   * (termasuk dalam array / @graph). Harga diambil hanya bila priceCurrency
-   * kosong atau IDR.
+   * itemid dari URL halaman: pola path `/i.<shopid>.<itemid>` lalu
+   * cadangan `/product/<shopid>/<itemid>`. null bila tidak terbaca.
    */
-  function extractFromLd(jsonStrings) {
-    const out = {};
-    if (!Array.isArray(jsonStrings)) return out;
+  function itemIdFromUrl(raw) {
+    try {
+      const path = new URL(String(raw)).pathname;
+      let m = path.match(/\/i\.(\d+)\.(\d+)(?:\/|$)/);
+      if (m) return m[2];
+      m = path.match(/\/product\/(\d+)\/(\d+)(?:\/|$)/);
+      if (m) return m[2];
+    } catch {
+      /* bukan URL */
+    }
+    return null;
+  }
+
+  /** Kumpulkan SEMUA objek @type Product (array / @graph) urut dokumen. */
+  function collectProductBlocks(jsonStrings) {
+    const blocks = [];
     for (const raw of jsonStrings) {
       let data;
       try {
         data = JSON.parse(String(raw));
       } catch {
-        continue;
+        continue; // JSON-LD rusak/terpotong: lewati tanpa error
       }
-      const nodes = [];
       (function push(v) {
         if (Array.isArray(v)) v.forEach(push);
         else if (v && typeof v === "object") {
-          nodes.push(v);
+          const t = v["@type"];
+          const types = Array.isArray(t) ? t : [t];
+          if (types.includes("Product")) blocks.push(v);
           if (v["@graph"]) push(v["@graph"]);
         }
       })(data);
-      for (const n of nodes) {
-        const t = n["@type"];
-        const types = Array.isArray(t) ? t : [t];
-        if (!types.includes("Product")) continue;
-        if (!out.nama) {
-          const v = parseNama(n.name);
-          if (v) out.nama = v;
-        }
-        if (!out.gambar) {
-          const img = Array.isArray(n.image) ? n.image[0] : n.image;
-          const v = parseGambar(typeof img === "string" ? img : img && img.url);
-          if (v) out.gambar = v;
-        }
-        if (out.harga == null && n.offers) {
-          const offers = Array.isArray(n.offers) ? n.offers[0] : n.offers;
-          const cur = offers && offers.priceCurrency
-            ? String(offers.priceCurrency).toUpperCase()
-            : "";
-          if (!cur || cur === "IDR") {
-            const rawPrice =
-              offers && offers.price != null ? offers.price : offers && offers.lowPrice;
-            const v = parseHarga(rawPrice);
-            if (v != null) out.harga = v;
-          }
-        }
-        if (n.aggregateRating) {
-          const ar = n.aggregateRating;
-          if (out.rating == null) {
-            const v = parseRating(ar.ratingValue);
-            if (v != null) out.rating = v;
-          }
-          if (out.ratingCount == null) {
-            const v = parseUlasan(
-              ar.reviewCount != null ? ar.reviewCount : ar.ratingCount
-            );
-            if (v != null) out.ratingCount = v;
-          }
-        }
+    }
+    return blocks;
+  }
+
+  /** Blok cocok bila productID mengandung itemid URL, atau url == URL tab. */
+  function blockMatches(n, pageUrl, itemId) {
+    if (itemId) {
+      const pid = n.productID != null ? String(n.productID).trim() : "";
+      if (pid && (pid === itemId || pid.endsWith("." + itemId))) return true;
+    }
+    if (n.url && pageUrl) {
+      const a = canonicalUrl(n.url);
+      const b = canonicalUrl(pageUrl);
+      if (a && b && a === b) return true;
+    }
+    return false;
+  }
+
+  /**
+   * Field dari blok Product yang COCOK dengan halaman aktif. Jika tidak ada
+   * satu pun yang cocok: kembalikan {} (jangan isi dari produk lama).
+   * Bila lebih dari satu cocok: pakai yang terakhir di dokumen.
+   * Rating/ulasan hanya dari Product.aggregateRating langsung —
+   * offers.seller.aggregateRating tidak pernah dibaca.
+   */
+  function extractFromLd(jsonStrings, pageUrl) {
+    const out = {};
+    if (!Array.isArray(jsonStrings)) return out;
+    const itemId = pageUrl ? itemIdFromUrl(pageUrl) : null;
+    const matched = collectProductBlocks(jsonStrings).filter((n) =>
+      blockMatches(n, pageUrl, itemId)
+    );
+    if (matched.length === 0) return out;
+    const n = matched[matched.length - 1];
+
+    if (typeof n.name === "string") {
+      const v = parseNama(n.name);
+      if (v) out.nama = v;
+    }
+    if (!out.gambar) {
+      const img = Array.isArray(n.image) ? n.image[0] : n.image;
+      const v = parseGambar(typeof img === "string" ? img : img && img.url);
+      if (v) out.gambar = v;
+    }
+    if (n.offers) {
+      const offers = Array.isArray(n.offers) ? n.offers[0] : n.offers;
+      const cur = offers && offers.priceCurrency
+        ? String(offers.priceCurrency).toUpperCase()
+        : "";
+      if (!cur || cur === "IDR") {
+        // Offer.price (produk tunggal) lalu AggregateOffer.lowPrice (varian).
+        const rawPrice =
+          offers && offers.price != null ? offers.price : offers && offers.lowPrice;
+        const v = parseHarga(rawPrice);
+        if (v != null) out.harga = v;
       }
+    }
+    // HANYA aggregateRating langsung di Product — bukan di offers.seller.
+    if (n.aggregateRating) {
+      const ar = n.aggregateRating;
+      const rv = parseRating(ar.ratingValue);
+      if (rv != null) out.rating = rv;
+      const rc = parseUlasan(
+        ar.reviewCount != null ? ar.reviewCount : ar.ratingCount
+      );
+      if (rc != null) out.ratingCount = rc;
     }
     return out;
   }
 
-  /** Ambil field dari record meta property->content. Harga butuh IDR/kosong. */
-  function extractFromMeta(metas) {
+  /**
+   * Field dari meta halaman saat ini. Gambar hanya bila og:url cocok dengan
+   * URL tab. og:title dibersihkan dari awalan "Jual " dan akhiran
+   * "| Shopee Indonesia". Harga butuh mata uang IDR/kosong.
+   */
+  function extractFromMeta(metas, pageUrl) {
     const out = {};
     if (!metas || typeof metas !== "object") return out;
     const get = (keys) => {
@@ -159,16 +222,24 @@
       }
       return null;
     };
+
     const title = get(["og:title", "twitter:title"]);
     if (title) {
-      const v = parseNama(title);
+      const v = parseNama(title).replace(/^Jual\s+/i, "").trim();
       if (v) out.nama = v;
     }
-    const img = get(["og:image", "og:image:secure_url", "twitter:image"]);
-    if (img) {
-      const v = parseGambar(img);
-      if (v) out.gambar = v;
+
+    const ogUrl = get(["og:url"]);
+    const urlMatch =
+      !!ogUrl && !!pageUrl && canonicalUrl(ogUrl) === canonicalUrl(pageUrl);
+    if (urlMatch) {
+      const img = get(["og:image", "og:image:secure_url", "twitter:image"]);
+      if (img) {
+        const v = parseGambar(img);
+        if (v) out.gambar = v;
+      }
     }
+
     const cur = get(["product:price:currency"]);
     if (!cur || cur.toUpperCase() === "IDR") {
       const p = get(["product:price:amount", "og:price:amount"]);
@@ -176,11 +247,6 @@
         const v = parseHarga(p);
         if (v != null) out.harga = v;
       }
-    }
-    const r = get(["product:rating"]);
-    if (r) {
-      const v = parseRating(r);
-      if (v != null) out.rating = v;
     }
     return out;
   }
@@ -193,6 +259,7 @@
     parseUlasan,
     parseNama,
     parseGambar,
+    itemIdFromUrl,
     extractFromLd,
     extractFromMeta,
   };

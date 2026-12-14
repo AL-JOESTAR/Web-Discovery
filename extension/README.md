@@ -60,8 +60,16 @@ atau data pribadi.
    (JSON-LD Product, lalu meta `og:`/`product:price:`) **tanpa request
    tambahan ke Shopee**, lalu membuka tab baru:
    `<alamat-admin>/admin/affiliate/baru?url=<URL bersih>&nama=...&harga=...&gambar=...&rating=...&rating_count=...`
+   - **Pencocokan produk**: SPA Shopee menumpuk blok JSON-LD produk
+     sebelumnya. Blok dipilih dengan mencocokkan `productID`
+     (`i.<shopid>.<itemid>`) atau `url` blok terhadap URL tab; jika tidak
+     ada yang cocok, field JSON-LD tidak dipakai (hanya `?url=` saja, plus
+     `og:image` bila `og:url` cocok).
    - URL yang dikirim adalah URL **bersih** (param pelacak dibuang) — server
      yang mengonversi jadi link afiliasi saat disimpan.
+   - Rating/jumlah ulasan hanya dari `aggregateRating` **produk**;
+     `offers.seller.aggregateRating` (rating toko) tidak pernah dipakai.
+   - Harga varian memakai harga terendah (`lowPrice`).
    - Field yang tidak terbaca atau tidak valid **tidak dikirim** (kolom
      dibiarkan kosong) — bukan tebakan.
    - Jika JSON-LD dan meta kosong/gagal dibaca: form tetap terbuka dengan
@@ -85,8 +93,9 @@ node extension/test-parse-product.mjs
 ```
 
 Harus menghasilkan `39 pass, 0 fail`, `29 pass, 0 fail`, dan
-`44 pass, 0 fail`. Skrip pertama juga membandingkan `extension/shopee.js`
-dengan `src/lib/shopee.ts` pada input yang sama.
+`64 pass, 0 fail`. Skrip pertama juga membandingkan `extension/shopee.js`
+dengan `src/lib/shopee.ts` pada input yang sama. Skrip parser memakai
+fixture hasil diagnosis halaman nyata (blok JSON-LD menumpuk, rating toko).
 
 ## Cara menghapus
 
@@ -97,11 +106,18 @@ dengan `src/lib/shopee.ts` pada input yang sama.
 
 ## Catatan perilaku (v2)
 
-- Sumber data per field, urut: **JSON-LD `Product`** lalu **meta**
-  (`og:title`, `og:image`, `product:price:amount` dengan mata uang
-  IDR/kosong). **DOM belum dipakai** — menunggu hasil Diagnosis halaman
-  dari halaman nyata (Tahap 2).
-- Harga: "Rp1.299.000" → 1299000; rentang "Rp100.000 - Rp150.000" →
+- Sumber data per field, urut: **JSON-LD `Product` yang cocok dengan
+  halaman** (dicek lewat `productID` = `i.<shopid>.<itemid>` URL, cadangan
+  `url` blok == URL tab; bila lebih dari satu cocok, yang terakhir; tanpa
+  kecocokan → field JSON-LD tidak diisi) lalu **meta** (`og:title` dengan
+  awalan "Jual " dibuang, `og:image` hanya bila `og:url` cocok,
+  `product:price:amount` dengan mata uang IDR/kosong). **DOM tidak dipakai**
+  — kandidat rating/Rp dari diagnosis hanya menu navigasi & produk
+  rekomendasi.
+- Rating/jumlah ulasan **hanya** dari `Product.aggregateRating` —
+  `offers.seller.aggregateRating` (rating toko) dilarang dipakai.
+- Harga: `Offer.price` ("45999.00" → 45999) atau `AggregateOffer.lowPrice`
+  (varian, harga terendah); rentang tampilan "Rp100.000 - Rp150.000" →
   100000. Ulasan: "1,1rb" → 1100, "10rb+" → 10000. Rating di luar 0–5
   diabaikan.
 - Total URL tujuan maksimal 2000 karakter: gambar dibuang dulu, lalu nama
